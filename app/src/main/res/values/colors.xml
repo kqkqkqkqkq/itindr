@@ -2,7 +2,20 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="splashScreenBackground">#5A01FF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="red">#FFD4023A</color>
+    <color name="green">#FF00C493</color>
+    <color name="splash_screen_background">#5A01FF</color>
 
-    <color name="primaryLight">#FFFFFFFF</color>
+    <color name="purple">#FF5A01FF</color>
+    <color name="pink">#FFAF01FF</color>
+
+    <color name="primary_light">#FFFFFFFF</color>
+    <color name="on_primary_light">#FF000000</color>
+    <color name="surface_light">#FF35373B</color>
+    <color name="on_surface_light">#FFFFFFFF</color>
+    <color name="background_light">#5A01FF</color>
+    <color name="on_background_light">#FFFFFFFF</color>
+    <color name="error">#FFD4023A</color>
+    <color name="on_error">#FFFFFFFF</color>
 </resources>

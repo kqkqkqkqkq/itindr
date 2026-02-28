@@ -42,11 +42,8 @@ dokka {
     dokkaSourceSets {
         register("androidMain") {
             moduleName.set("itindr")
-            sourceRoots.from(
-                file("src/main/kotlin"),
-                file("src/main/java")
-            )
-            basePublicationsDirectory.set(file("../docs"))
+            sourceRoots.from(file("src/main/java"))
+            basePublicationsDirectory.set(file("${rootDir}/docs"))
             skipEmptyPackages.set(true)
         }
     }
@@ -54,7 +51,7 @@ dokka {
 
 detekt {
     autoCorrect = true
-    config.setFrom("../config/detekt/detekt.yml")
+    config.setFrom("${rootDir}/config/detekt/detekt.yml")
 }
 
 dependencies {
