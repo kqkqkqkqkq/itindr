@@ -14,4 +14,5 @@
     <string name="repeat_password_hint">Repeat password</string>
 
     <string name="start_text">You will find someone who will review your code</string>
+    <string name="save">Save</string>
 </resources>

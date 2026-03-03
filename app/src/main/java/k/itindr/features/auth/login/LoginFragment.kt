@@ -11,6 +11,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import k.itindr.R
 import k.itindr.databinding.FragmentLoginBinding
+import k.itindr.features.about.AboutFragment
 import k.itindr.features.auth.start.StartFragment
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
@@ -34,7 +35,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
     }
 
     private fun setupPadding() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val mask =
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             val bars = insets.getInsets(mask)
@@ -48,22 +49,24 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.loginButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
+            navigateTo(AboutFragment.newInstance(), AboutFragment.TAG)
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(StartFragment.newInstance())
+            navigateTo(StartFragment.newInstance(), StartFragment.TAG)
         }
     }
 
-    private fun navigateTo(fragment: Fragment) {
+    private fun navigateTo(fragment: Fragment, tag: String) {
         parentFragmentManager
             .beginTransaction()
             .replace(R.id.fragment_container, fragment)
-            .addToBackStack(null)
+            .addToBackStack(tag)
             .commit()
     }
 
     companion object {
+        const val TAG = "LOGIN"
         fun newInstance() = LoginFragment()
     }
 }

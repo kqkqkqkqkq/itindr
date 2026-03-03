@@ -34,7 +34,7 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
     }
 
     private fun setupPadding() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val mask =
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             val bars = insets.getInsets(mask)
@@ -48,18 +48,19 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.registerButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
+            // TODO("Navigate to ...")
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(StartFragment.newInstance())
+            navigateTo(StartFragment.newInstance(), StartFragment.TAG)
         }
     }
 
-    private fun navigateTo(fragment: Fragment) {
+    private fun navigateTo(fragment: Fragment, tag: String) {
         parentFragmentManager
             .beginTransaction()
             .replace(R.id.fragment_container, fragment)
-            .addToBackStack(null)
+            .addToBackStack(tag)
             .commit()
     }
 
@@ -69,6 +70,7 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
     }
 
     companion object {
+        const val TAG = "REGISTER"
         fun newInstance() = RegisterFragment()
     }
 }

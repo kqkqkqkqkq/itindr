@@ -1,12 +1,12 @@
 package k.itindr.features.auth.start
 
+import android.os.Build
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
+import androidx.annotation.RequiresApi
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -15,32 +15,24 @@ import k.itindr.R
 import k.itindr.databinding.FragmentStartBinding
 import k.itindr.features.auth.login.LoginFragment
 import k.itindr.features.auth.register.RegisterFragment
+import k.itindr.utils.ui.FragmentViewBindingDelegate
 
 class StartFragment : Fragment(R.layout.fragment_start) {
 
-    private var _binding: FragmentStartBinding? = null
-    private val binding get() = _binding!!
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
-        _binding = FragmentStartBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+    private val binding by FragmentViewBindingDelegate(FragmentStartBinding::bind)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupPadding()
         view.post {
+            startFadeAnimation()
             startSlideAnimations()
         }
         setupButtons()
     }
 
     private fun setupPadding() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val mask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             val bars = insets.getInsets(mask)
             binding.textLogoImage.updatePadding(top = bars.top)
@@ -49,19 +41,27 @@ class StartFragment : Fragment(R.layout.fragment_start) {
         }
     }
 
+    private fun startFadeAnimation() {
+        val fadeAnimation = AnimationUtils.loadAnimation(context, R.anim.backgorund_fade)
+        binding.backgroundImage.startAnimation(fadeAnimation)
+    }
+
     private fun startSlideAnimations() {
         val slideDownAnimation = AnimationUtils.loadAnimation(context, R.anim.slide_down)
         val slideUpAnimation = AnimationUtils.loadAnimation(context, R.anim.slide_up)
 
-        slideUpAnimation.setAnimationListener(object : Animation.AnimationListener {
-            override fun onAnimationStart(animation: Animation?) = Unit
+        slideUpAnimation.setAnimationListener(
+            object : Animation.AnimationListener {
+                override fun onAnimationStart(animation: Animation?) = Unit
 
-            override fun onAnimationEnd(animation: Animation?) {
-                binding.root.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
-            }
+                @RequiresApi(Build.VERSION_CODES.R)
+                override fun onAnimationEnd(animation: Animation?) {
+                    binding.root.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+                }
 
-            override fun onAnimationRepeat(animation: Animation?) = Unit
-        })
+                override fun onAnimationRepeat(animation: Animation?) = Unit
+            },
+        )
 
         binding.textLogoImage.startAnimation(slideDownAnimation)
         binding.startText.startAnimation(slideDownAnimation)
@@ -74,28 +74,24 @@ class StartFragment : Fragment(R.layout.fragment_start) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.registerButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(RegisterFragment.newInstance())
+            navigateTo(RegisterFragment.newInstance(), RegisterFragment.TAG)
         }
         binding.loginButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(LoginFragment.newInstance())
+            navigateTo(LoginFragment.newInstance(), LoginFragment.TAG)
         }
     }
 
-    private fun navigateTo(fragment: Fragment) {
+    private fun navigateTo(fragment: Fragment, tag: String) {
         parentFragmentManager
             .beginTransaction()
             .replace(R.id.fragment_container, fragment)
-            .addToBackStack(null)
+            .addToBackStack(tag)
             .commit()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
-    }
-
     companion object {
+        const val TAG = "START"
         fun newInstance() = StartFragment()
     }
 }
