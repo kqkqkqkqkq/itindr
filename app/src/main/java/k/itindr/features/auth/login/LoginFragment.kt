@@ -71,6 +71,15 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
             .commit()
     }
 
+//    private fun navigateBack() {
+//        parentFragmentManager.popBackStack()
+//    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
     companion object {
         const val TAG = "LOGIN"
         fun newInstance() = LoginFragment()
