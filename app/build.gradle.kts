@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.dokka)
     alias(libs.plugins.detekt)
 }
 
@@ -35,17 +34,6 @@ android {
     }
     buildFeatures {
         viewBinding = true
-    }
-}
-
-dokka {
-    dokkaSourceSets {
-        register("androidMain") {
-            moduleName.set("itindr")
-            sourceRoots.from(file("src/main/java"))
-            basePublicationsDirectory.set(file("${rootDir}/docs"))
-            skipEmptyPackages.set(true)
-        }
     }
 }
 

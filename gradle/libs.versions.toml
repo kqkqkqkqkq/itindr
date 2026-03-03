@@ -11,7 +11,6 @@ constraintlayout = "2.2.1"
 
 splashScreen = "1.2.0"
 
-dokka = "2.1.0"
 detekt = "1.23.8"
 detektCompose = "1.4.0"
 
@@ -33,5 +32,4 @@ detekt-cli = { module = "io.gitlab.arturbosch.detekt:detekt-cli", version.ref = 
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
