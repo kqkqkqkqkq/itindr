@@ -11,6 +11,8 @@ constraintlayout = "2.2.1"
 
 splashScreen = "1.2.0"
 
+
+kaspresso = "1.6.0"
 detekt = "1.23.8"
 detektCompose = "1.4.0"
 
@@ -29,6 +31,9 @@ splashscreen = { group = "androidx.core", name = "core-splashscreen", version.re
 detekt-rules-compose = { module = "ru.kode:detekt-rules-compose", version.ref = "detektCompose" }
 detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
 detekt-cli = { module = "io.gitlab.arturbosch.detekt:detekt-cli", version.ref = "detekt" }
+
+kaspresso = { group = "com.kaspersky.android-components", name = "kaspresso", version.ref = "kaspresso" }
+kaspresso-compose = { group = "com.kaspersky.android-components", name = "kaspresso-compose-support", version.ref = "kaspresso" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

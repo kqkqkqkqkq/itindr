@@ -54,6 +54,9 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
+    androidTestImplementation(libs.kaspresso)
+    androidTestImplementation(libs.kaspresso.compose)
+
     detektPlugins(libs.detekt.formatting)
     detekt(libs.detekt.cli)
     detekt(libs.detekt.rules.compose)
