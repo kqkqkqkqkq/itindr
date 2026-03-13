@@ -15,4 +15,8 @@
 
     <string name="start_text">Ты найдешь того, кто поревьюит твой код</string>
     <string name="save">Сохранить</string>
+
+    <!--  Content description  -->
+    <string name="back_button_register_content_description">back button register screen</string>
+    <string name="back_button_login_content_description">back button login screen</string>
 </resources>

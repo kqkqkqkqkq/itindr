@@ -1,9 +1,7 @@
 package k.itindr.features.auth.login
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -11,8 +9,6 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import k.itindr.R
 import k.itindr.databinding.FragmentLoginBinding
-import k.itindr.features.about.AboutFragment
-import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
@@ -40,26 +36,11 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.loginButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(StartFragment.newInstance(), StartFragment.TAG)
+            parentFragmentManager.popBackStack()
         }
-    }
-
-    private fun navigateTo(fragment: Fragment, tag: String) {
-        parentFragmentManager
-            .beginTransaction()
-            .setCustomAnimations(
-                R.anim.slide_in_right,
-                R.anim.slide_out_left,
-                R.anim.slide_in_left,
-                R.anim.slide_out_right,
-            )
-            .replace(R.id.fragment_container, fragment)
-            .addToBackStack(tag)
-            .commit()
     }
 
     companion object {

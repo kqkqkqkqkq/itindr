@@ -1,9 +1,7 @@
 package k.itindr.features.auth.register
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -12,7 +10,6 @@ import androidx.fragment.app.Fragment
 import k.itindr.R
 import k.itindr.databinding.FragmentRegisterBinding
 import k.itindr.features.about.AboutFragment
-import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 
 class RegisterFragment : Fragment(R.layout.fragment_register) {
@@ -39,15 +36,15 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.registerButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(AboutFragment.newInstance(), AboutFragment.TAG)
+            navigateToAbout()
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(StartFragment.newInstance(), StartFragment.TAG)
+            parentFragmentManager.popBackStack()
         }
     }
 
-    private fun navigateTo(fragment: Fragment, tag: String) {
+    private fun navigateToAbout() {
         parentFragmentManager
             .beginTransaction()
             .setCustomAnimations(
@@ -56,8 +53,8 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
                 R.anim.slide_in_left,
                 R.anim.slide_out_right,
             )
-            .replace(R.id.fragment_container, fragment)
-            .addToBackStack(tag)
+            .add(R.id.fragment_container, AboutFragment.newInstance())
+            .addToBackStack(AboutFragment.TAG)
             .commit()
     }
 

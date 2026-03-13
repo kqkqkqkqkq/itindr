@@ -15,4 +15,8 @@
 
     <string name="start_text">You will find someone who will review your code</string>
     <string name="save">Save</string>
+
+    <!--  Content description  -->
+    <string name="back_button_register_content_description">back button register screen</string>
+    <string name="back_button_login_content_description">back button login screen</string>
 </resources>
