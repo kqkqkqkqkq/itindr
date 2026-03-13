@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.dokka)
     alias(libs.plugins.detekt)
 }
 
@@ -38,23 +37,9 @@ android {
     }
 }
 
-dokka {
-    dokkaSourceSets {
-        register("androidMain") {
-            moduleName.set("itindr")
-            sourceRoots.from(
-                file("src/main/kotlin"),
-                file("src/main/java")
-            )
-            basePublicationsDirectory.set(file("../docs"))
-            skipEmptyPackages.set(true)
-        }
-    }
-}
-
 detekt {
     autoCorrect = true
-    config.setFrom("../config/detekt/detekt.yml")
+    config.setFrom("${rootDir}/config/detekt/detekt.yml")
 }
 
 dependencies {
@@ -63,6 +48,8 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.splashscreen)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
