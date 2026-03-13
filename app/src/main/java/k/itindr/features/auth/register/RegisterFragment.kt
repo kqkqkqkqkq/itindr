@@ -11,21 +11,12 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import k.itindr.R
 import k.itindr.databinding.FragmentRegisterBinding
+import k.itindr.features.about.AboutFragment
 import k.itindr.features.auth.start.StartFragment
+import k.itindr.utils.ui.FragmentViewBindingDelegate
 
 class RegisterFragment : Fragment(R.layout.fragment_register) {
-
-    private var _binding: FragmentRegisterBinding? = null
-    private val binding get() = _binding!!
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
-        _binding = FragmentRegisterBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+    private val binding by FragmentViewBindingDelegate(FragmentRegisterBinding::bind)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -48,7 +39,7 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.registerButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            // TODO("Navigate to ...")
+            navigateTo(AboutFragment.newInstance(), AboutFragment.TAG)
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
@@ -68,11 +59,6 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
             .replace(R.id.fragment_container, fragment)
             .addToBackStack(tag)
             .commit()
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 
     companion object {

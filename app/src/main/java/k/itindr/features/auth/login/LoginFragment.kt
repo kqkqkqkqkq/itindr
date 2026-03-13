@@ -13,20 +13,11 @@ import k.itindr.R
 import k.itindr.databinding.FragmentLoginBinding
 import k.itindr.features.about.AboutFragment
 import k.itindr.features.auth.start.StartFragment
+import k.itindr.utils.ui.FragmentViewBindingDelegate
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
 
-    private var _binding: FragmentLoginBinding? = null
-    private val binding get() = _binding!!
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
-        _binding = FragmentLoginBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+    private val binding by FragmentViewBindingDelegate(FragmentLoginBinding::bind)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -49,7 +40,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.loginButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(AboutFragment.newInstance(), AboutFragment.TAG)
+
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
@@ -69,15 +60,6 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
             .replace(R.id.fragment_container, fragment)
             .addToBackStack(tag)
             .commit()
-    }
-
-//    private fun navigateBack() {
-//        parentFragmentManager.popBackStack()
-//    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 
     companion object {
