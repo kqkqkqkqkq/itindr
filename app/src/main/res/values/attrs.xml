@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="FlowLayout">
+        <attr name="flowMaxLines" format="integer" />
+        <attr name="flowMaxSelectedItems" format="integer" />
+        <attr name="flowSelectType" format="enum">
+            <enum name="singleSelect" value="0" />
+            <enum name="multiSelect" value="1" />
+        </attr>
+        <attr name="flowGravity" format="enum">
+            <enum name="left" value="0" />
+            <enum name="center" value="1" />
+            <enum name="right" value="2" />
+        </attr>
+        <attr name="flowHorizontalSpacing" format="dimension" />
+        <attr name="flowVerticalSpacing" format="dimension" />
+    </declare-styleable>
+</resources>
