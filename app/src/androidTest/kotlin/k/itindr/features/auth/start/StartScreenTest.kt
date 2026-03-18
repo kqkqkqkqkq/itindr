@@ -1,87 +1,95 @@
 package k.itindr.features.auth.start
 
-import androidx.test.ext.junit.rules.ActivityScenarioRule
+import androidx.test.core.app.ActivityScenario
 import com.kaspersky.kaspresso.testcases.api.testcase.TestCase
 import k.itindr.AuthActivity
 import k.itindr.R
 import org.junit.Ignore
-import org.junit.Rule
 import org.junit.Test
 
 
 class StartScreenTest : TestCase() {
 
-    @get:Rule
-    val activityRule = ActivityScenarioRule(AuthActivity::class.java)
+    @Test
+    fun testTopSection() =
+        run("Verify the top section is displayed") {
+
+            ActivityScenario.launch(AuthActivity::class.java)
+
+            step("1. Checking the logo is visible") {
+                StartScreen {
+                    textLogoImage {
+                        isCompletelyDisplayed()
+                        hasDrawable(R.drawable.ic_text_logo)
+                    }
+                }
+            }
+            step("2. Checking the start text is visible") {
+                StartScreen {
+                    startText {
+                        isCompletelyDisplayed()
+                        hasText(R.string.start_text)
+                    }
+                }
+            }
+        }
 
     @Test
-    fun testTopSection() = run {
-        step("1. Checking the logo is visible") {
-            StartScreen {
-                textLogoImage {
-                    isVisible()
-                    isCompletelyDisplayed()
-                    hasDrawable(R.drawable.ic_text_logo)
-                }
-            }
-        }
-        step("2. Checking the start text is visible") {
-            StartScreen {
-                startText {
-                    isVisible()
-                    isCompletelyDisplayed()
-                    hasText(R.string.start_text)
-                }
-            }
-        }
-    }
+    fun testBottomSection() =
+        run("Verify the bottom section is displayed") {
 
-    @Test
-    fun testBottomSection() = run {
-        step("1. Checking the register button is visible and clickable") {
-            StartScreen {
-                registerButton {
-                    isVisible()
-                    isClickable()
-                    isCompletelyDisplayed()
-                    hasText(R.string.register)
-                }
-            }
-        }
+            ActivityScenario.launch(AuthActivity::class.java)
 
-        step("2. Checking the login button is visible and clickable") {
-            StartScreen {
-                loginButton {
-                    isVisible()
-                    isClickable()
-                    isCompletelyDisplayed()
-                    hasText(R.string.login)
+            step("1. Checking the register button is visible and clickable") {
+                StartScreen {
+                    registerButton {
+                        isClickable()
+                        isCompletelyDisplayed()
+                        hasText(R.string.register)
+                    }
+                }
+            }
+
+            step("2. Checking the login button is visible and clickable") {
+                StartScreen {
+                    loginButton {
+                        isClickable()
+                        isCompletelyDisplayed()
+                        hasText(R.string.login)
+                    }
                 }
             }
         }
-    }
 
     @Test
-    fun testBackgroundImage() = run {
-        step("1. Checking the background image is visible") {
-            StartScreen {
-                backgroundImage {
-                    isVisible()
-                    hasDrawable(R.drawable.ic_start_background)
+    fun testBackgroundImage() =
+        run("Verify the background image is displayed") {
+
+            ActivityScenario.launch(AuthActivity::class.java)
+
+            step("1. Checking the background image is visible") {
+                StartScreen {
+                    backgroundImage {
+                        isCompletelyDisplayed()
+                        hasDrawable(R.drawable.ic_start_background)
+                    }
                 }
             }
         }
-    }
 
     @Test
     @Ignore("Checking if the tests are working")
-    fun testBackgroundImageFail() = run {
-        step("1. Checking the background is not visible") {
-            StartScreen {
-                backgroundImage {
-                    isInvisible()
+    fun testBackgroundImageFail() =
+        run("Verify the background image is NOT displayed") {
+
+            ActivityScenario.launch(AuthActivity::class.java)
+
+            step("1. Checking the background is NOT visible") {
+                StartScreen {
+                    backgroundImage {
+                        isInvisible()
+                    }
                 }
             }
         }
-    }
 }

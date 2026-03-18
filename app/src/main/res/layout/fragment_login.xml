@@ -104,6 +104,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/login_button"
+        android:contentDescription="@string/login_button_login_content_description"
         style="@style/PrimaryButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

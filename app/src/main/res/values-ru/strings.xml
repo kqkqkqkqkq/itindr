@@ -19,4 +19,8 @@
     <!--  Content description  -->
     <string name="back_button_register_content_description">back button register screen</string>
     <string name="back_button_login_content_description">back button login screen</string>
+    <string name="register_button_register_content_description">register button register screen</string>
+    <string name="register_button_start_content_description">register button start screen</string>
+    <string name="login_button_login_content_description">login button login screen</string>
+    <string name="login_button_start_content_description">login button start screen</string>
 </resources>

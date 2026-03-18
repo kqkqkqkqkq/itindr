@@ -14,6 +14,6 @@ object StartScreen : KScreen<StartScreen>() {
     val backgroundImage = KImageView { withId(R.id.background_image) }
     val textLogoImage = KImageView { withId(R.id.text_logo_image) }
     val startText = KTextView { withId(R.id.start_text) }
-    val registerButton = KButton { withId(R.id.register_button) }
+    val registerButton = KButton { withContentDescription(R.string.register_button_start_content_description) }
     val loginButton = KButton { withId(R.id.login_button) }
 }

@@ -135,6 +135,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/register_button"
+        android:contentDescription="@string/register_button_register_content_description"
         style="@style/PrimaryButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
