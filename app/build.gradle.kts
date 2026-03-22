@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.detekt)
 }
 
@@ -50,21 +51,23 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    // SplashScreen
     implementation(libs.splashscreen)
-
     // Compose
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
     implementation(libs.compose.activity)
     implementation(libs.compose.ui.tooling.preview)
     debugImplementation(libs.compose.ui.tooling)
-
+    // Navigation
     implementation(libs.androidx.navigation)
-
+    // Serialization
+    implementation(libs.kotlinx.serialization)
+    // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-
+    // Detekt
     detektPlugins(libs.detekt.formatting)
     detekt(libs.detekt.cli)
     detekt(libs.detekt.rules.compose)

@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -33,23 +34,23 @@ fun BottomNavigationItem(
     currentDestination: NavDestination?,
     navController: NavHostController,
 ) {
-    val selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
+    val isSelected = currentDestination?.hierarchy?.any { it.hasRoute(screen::class) } == true
 
-    val background = if (selected) MaterialTheme.colorScheme.onSurface else Color.Transparent
+    val backgroundColor = if (isSelected) MaterialTheme.colorScheme.onSurface else Color.Transparent
 
-    val contentColor =
-        if (selected) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface
+    val contentColor = if (isSelected) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface
 
     Box(
         modifier = Modifier
             .height(48.dp)
             .clip(CircleShape)
-            .background(background)
+            .background(backgroundColor)
             .clickable(
                 onClick = {
-                    navController.navigate(screen.route) {
+                    navController.navigate(screen) {
                         popUpTo(navController.graph.findStartDestination().id)
                         launchSingleTop = true
+                        // TODO("find flags to improve back stack management")
                     }
                 },
             ),
@@ -66,7 +67,7 @@ fun BottomNavigationItem(
                 tint = contentColor,
                 modifier = Modifier.size(24.dp),
             )
-            AnimatedVisibility(visible = selected) {
+            AnimatedVisibility(visible = isSelected) {
                 Text(
                     text = stringResource(screen.titleResId),
                     color = contentColor,

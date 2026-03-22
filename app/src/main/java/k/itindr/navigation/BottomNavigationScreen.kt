@@ -1,32 +1,33 @@
 package k.itindr.navigation
 
 import k.itindr.R
+import kotlinx.serialization.Serializable
 
+@Serializable
 sealed class BottomNavigationScreen(
-    val route: String,
     val titleResId: Int,
     val iconResId: Int,
 ) {
-    object Flow : BottomNavigationScreen(
-        route = "FLOW",
+    @Serializable
+    data object Flow : BottomNavigationScreen(
         titleResId = R.string.flow_screen_name,
         iconResId = R.drawable.ic_flow,
     )
 
-    object People : BottomNavigationScreen(
-        route = "PEOPLE",
+    @Serializable
+    data object People : BottomNavigationScreen(
         titleResId = R.string.people_screen_name,
         iconResId = R.drawable.ic_people,
     )
 
-    object Chats : BottomNavigationScreen(
-        route = "CHATS",
+    @Serializable
+    data object Chats : BottomNavigationScreen(
         titleResId = R.string.chats_screen_name,
         iconResId = R.drawable.ic_chat,
     )
 
-    object Profile : BottomNavigationScreen(
-        route = "PROFILE",
+    @Serializable
+    data object Profile : BottomNavigationScreen(
         titleResId = R.string.profile_screen_name,
         iconResId = R.drawable.ic_profile,
     )

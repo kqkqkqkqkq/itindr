@@ -15,18 +15,18 @@ fun BottomNavGraph(
 ) {
     NavHost(
         navController = navController,
-        startDestination = BottomNavigationScreen.Flow.route
+        startDestination = BottomNavigationScreen.Flow
     ) {
-        composable(BottomNavigationScreen.Flow.route) {
+        composable<BottomNavigationScreen.Flow> {
             FlowScreen()
         }
-        composable(BottomNavigationScreen.People.route) {
+        composable<BottomNavigationScreen.People> {
             PeopleScreen()
         }
-        composable(BottomNavigationScreen.Chats.route) {
+        composable<BottomNavigationScreen.Chats> {
             ChatsScreen()
         }
-        composable(BottomNavigationScreen.Profile.route) {
+        composable<BottomNavigationScreen.Profile> {
             ProfileScreen()
         }
     }
