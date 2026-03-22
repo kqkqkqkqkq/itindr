@@ -18,4 +18,9 @@
 
     <string name="snackbar_max_interests">Cannot select more than %d interests</string>
     <string name="snackbar_action_text">Ok</string>
+
+    <string name="flow_screen_name">Flow</string>
+    <string name="people_screen_name">People</string>
+    <string name="chats_screen_name">Chats</string>
+    <string name="profile_screen_name">Profile</string>
 </resources>

@@ -1,5 +1,6 @@
 package k.itindr.theme
 
+import android.R.attr.fontFamily
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -17,53 +18,46 @@ val inter = FontFamily(
 )
 
 val Typography = Typography(
-    titleLarge = TextStyle(
+    headlineLarge = TextStyle(
         fontFamily = inter,
         fontWeight = FontWeight.Bold,
-        fontSize = 36.sp,
-        lineHeight = 40.sp,
-        letterSpacing = 0.5.sp,
+        fontSize = 40.sp,
+        lineHeight = 48.sp,
     ),
-    titleMedium = TextStyle(
+    titleLarge = TextStyle(
         fontFamily = inter,
         fontWeight = FontWeight.Bold,
         fontSize = 24.sp,
         lineHeight = 28.sp,
-        letterSpacing = 0.5.sp,
+    ),
+    titleMedium = TextStyle(
+        fontFamily = inter,
+        fontWeight = FontWeight.Bold,
+        fontSize = 20.sp,
+        lineHeight = 24.sp,
     ),
     titleSmall = TextStyle(
         fontFamily = inter,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.Bold,
         fontSize = 16.sp,
         lineHeight = 20.sp,
-        letterSpacing = 0.5.sp,
     ),
     bodyMedium = TextStyle(
         fontFamily = inter,
         fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        lineHeight = 18.sp,
-        letterSpacing = 0.5.sp,
-    ),
-    bodySmall = TextStyle(
-        fontFamily = inter,
-        fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
+        fontSize = 16.sp,
+        lineHeight = 20.sp,
     ),
     labelLarge = TextStyle(
         fontFamily = inter,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
+        fontWeight = FontWeight.Bold,
+        fontSize = 14.sp,
+        lineHeight = 18.sp,
     ),
     labelMedium = TextStyle(
         fontFamily = inter,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 12.sp,
-        letterSpacing = 0.5.sp,
     ),
 )

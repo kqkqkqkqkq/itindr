@@ -18,4 +18,9 @@
 
     <string name="snackbar_max_interests">Можно выбрать не более %d интересов</string>
     <string name="snackbar_action_text">Ок</string>
+
+    <string name="flow_screen_name">Поток</string>
+    <string name="people_screen_name">Люди</string>
+    <string name="chats_screen_name">Чаты</string>
+    <string name="profile_screen_name">Профиль</string>
 </resources>
