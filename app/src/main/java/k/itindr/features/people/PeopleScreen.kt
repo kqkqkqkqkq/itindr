@@ -18,13 +18,13 @@ import androidx.compose.ui.unit.dp
 import k.itindr.theme.ITindrTheme
 
 @Composable
-fun PeopleScreen(navigateToPeopleDetails: (Int) -> Unit) {
-    PeopleScreenUi(navigateToPeopleDetails)
+fun PeopleScreen(onNavigateToPeopleDetails: (Int) -> Unit) {
+    PeopleScreenUi(onNavigateToPeopleDetails)
 }
 
 @Composable
 fun PeopleScreenUi(
-    navigateToPeopleDetails: (Int) -> Unit
+    onNavigateToPeopleDetails: (Int) -> Unit
 ) {
     val people = listOf(1, 2, 3)
 
@@ -45,7 +45,7 @@ fun PeopleScreenUi(
             )
             people.forEach { id ->
                 Button(
-                    onClick = { navigateToPeopleDetails(id) }
+                    onClick = { onNavigateToPeopleDetails(id) }
                 ) {
                     Text(
                         text = "People $id",

@@ -18,13 +18,12 @@ import androidx.compose.ui.unit.dp
 import k.itindr.theme.ITindrTheme
 
 @Composable
-fun ChatsScreen(navigateToChat: (Int) -> Unit) {
-    ChatScreenUi(navigateToChat)
+fun ChatsScreen(onNavigateToChat: (Int) -> Unit) {
+    ChatScreenUi(onNavigateToChat)
 }
 
 @Composable
-fun ChatScreenUi(navigateToChat: (Int) -> Unit) {
-
+fun ChatScreenUi(onNavigateToChat: (Int) -> Unit) {
     val chats = listOf(1, 2, 3)
 
     Scaffold(
@@ -44,7 +43,7 @@ fun ChatScreenUi(navigateToChat: (Int) -> Unit) {
             )
             chats.forEach { id ->
                 Button(
-                    onClick = { navigateToChat(id) }
+                    onClick = { onNavigateToChat(id) }
                 ) {
                     Text(
                         text = "Chat $id",

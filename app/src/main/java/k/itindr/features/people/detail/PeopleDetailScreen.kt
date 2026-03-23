@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 @Composable
 fun PeopleDetailScreen(
     id: Int,
-    navigateBack: () -> Unit,
+    onNavigateBack: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -27,7 +27,7 @@ fun PeopleDetailScreen(
             style = MaterialTheme.typography.titleMedium,
         )
         Button(
-            onClick = navigateBack,
+            onClick = onNavigateBack,
         ) {
             Text(
                 text = "Navigate back",

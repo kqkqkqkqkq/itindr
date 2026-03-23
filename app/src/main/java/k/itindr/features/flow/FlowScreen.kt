@@ -38,7 +38,6 @@ fun FlowScreen() {
 
 @Composable
 fun FlowScreenUi() {
-
     var isLoading by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
@@ -90,7 +89,6 @@ fun EmptyFlowStack() {
         )
     }
 }
-
 
 @Preview(showBackground = true, device = Devices.PIXEL_9)
 @Composable

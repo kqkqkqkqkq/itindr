@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun EditProfileScreen(
-    navigateBack: () -> Unit,
+    onNavigateBack: () -> Unit,
 ) {
     Box(
         modifier = Modifier
@@ -19,7 +19,7 @@ fun EditProfileScreen(
         contentAlignment = Alignment.Center,
     ) {
         Button(
-            onClick = navigateBack,
+            onClick = onNavigateBack,
         ) {
             Text(
                 text = "Back",

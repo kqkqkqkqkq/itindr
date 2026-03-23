@@ -18,7 +18,6 @@ sealed class Screen {
     @Serializable
     data object Match : Screen()
 
-
     @Serializable
     data object Flow : Screen(), BottomNavigationScreen {
         override val titleResId: Int = R.string.flow_screen_name

@@ -3,13 +3,13 @@ package k.itindr.navigation
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import k.itindr.features.profile.edit.navigation.editProfileScreen
 import k.itindr.features.chats.chat.navigation.chatScreen
 import k.itindr.features.chats.navigation.bottomChatsNavigation
 import k.itindr.features.flow.navigation.bottomFlowNavigation
 import k.itindr.features.match.navigation.matchScreen
 import k.itindr.features.people.detail.navigation.peopleDetailScreen
 import k.itindr.features.people.navigation.bottomPeopleNavigation
+import k.itindr.features.profile.edit.navigation.editProfileScreen
 import k.itindr.features.profile.navigation.bottomProfileNavigation
 
 @Composable

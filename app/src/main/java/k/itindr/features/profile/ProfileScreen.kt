@@ -58,6 +58,6 @@ fun ProfileScreenUi(
 @Composable
 private fun ProfileScreenUiPreview() {
     ITindrTheme {
-        ProfileScreenUi{}
+        ProfileScreenUi {}
     }
 }

@@ -14,12 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.tooling.preview.Devices
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import k.itindr.shared.ui.components.skeleton.shimmerLoading
 
-@Preview(showBackground = true, device = Devices.PIXEL_9)
 @Composable
 fun FlowItemSkeleton() {
     Box(

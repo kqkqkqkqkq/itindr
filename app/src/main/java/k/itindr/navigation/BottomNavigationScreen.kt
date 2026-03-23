@@ -4,4 +4,3 @@ interface BottomNavigationScreen {
     val titleResId: Int
     val iconResId: Int
 }
-
