@@ -23,4 +23,6 @@
     <string name="people_screen_name">Люди</string>
     <string name="chats_screen_name">Чаты</string>
     <string name="profile_screen_name">Профиль</string>
+
+    <string name="empty_flow_list">Вы посмотрели всех кандидатов</string>
 </resources>

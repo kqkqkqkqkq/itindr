@@ -23,4 +23,6 @@
     <string name="people_screen_name">People</string>
     <string name="chats_screen_name">Chats</string>
     <string name="profile_screen_name">Profile</string>
+
+    <string name="empty_flow_list">Have you looked at all the candidates</string>
 </resources>
