@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -17,12 +18,14 @@ import androidx.compose.ui.unit.dp
 import k.itindr.theme.ITindrTheme
 
 @Composable
-fun ProfileScreen() {
-    ProfileScreenUi()
+fun ProfileScreen(onEditNavigate: () -> Unit) {
+    ProfileScreenUi(onEditNavigate)
 }
 
 @Composable
-fun ProfileScreenUi() {
+fun ProfileScreenUi(
+    onEditNavigate: () -> Unit
+) {
     Scaffold(
         containerColor = Color.Transparent,
     ) { paddingValues ->
@@ -38,6 +41,15 @@ fun ProfileScreenUi() {
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.titleMedium
             )
+            Button(
+                onClick = onEditNavigate,
+            ) {
+                Text(
+                    text = "Edit",
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
         }
     }
 }
@@ -46,6 +58,6 @@ fun ProfileScreenUi() {
 @Composable
 private fun ProfileScreenUiPreview() {
     ITindrTheme {
-        ProfileScreenUi()
+        ProfileScreenUi{}
     }
 }

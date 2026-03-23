@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -17,12 +18,16 @@ import androidx.compose.ui.unit.dp
 import k.itindr.theme.ITindrTheme
 
 @Composable
-fun PeopleScreen() {
-    PeopleScreenUi()
+fun PeopleScreen(navigateToPeopleDetails: (Int) -> Unit) {
+    PeopleScreenUi(navigateToPeopleDetails)
 }
 
 @Composable
-fun PeopleScreenUi() {
+fun PeopleScreenUi(
+    navigateToPeopleDetails: (Int) -> Unit
+) {
+    val people = listOf(1, 2, 3)
+
     Scaffold(
         containerColor = Color.Transparent,
     ) { paddingValues ->
@@ -38,6 +43,17 @@ fun PeopleScreenUi() {
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.titleMedium
             )
+            people.forEach { id ->
+                Button(
+                    onClick = { navigateToPeopleDetails(id) }
+                ) {
+                    Text(
+                        text = "People $id",
+                        color = MaterialTheme.colorScheme.onBackground,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+            }
         }
     }
 }
@@ -46,6 +62,6 @@ fun PeopleScreenUi() {
 @Composable
 private fun PeopleScreenUiPreview() {
     ITindrTheme {
-        PeopleScreenUi()
+        PeopleScreenUi {}
     }
 }

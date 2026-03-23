@@ -1,0 +1,45 @@
+package k.itindr.navigation
+
+import k.itindr.R
+import kotlinx.serialization.Serializable
+
+@Serializable
+sealed class Screen {
+
+    @Serializable
+    data class PeopleDetails(val id: Int) : Screen()
+
+    @Serializable
+    data class Chat(val id: Int) : Screen()
+
+    @Serializable
+    data object EditProfile : Screen()
+
+    @Serializable
+    data object Match : Screen()
+
+
+    @Serializable
+    data object Flow : Screen(), BottomNavigationScreen {
+        override val titleResId: Int = R.string.flow_screen_name
+        override val iconResId: Int = R.drawable.ic_flow
+    }
+
+    @Serializable
+    data object People : Screen(), BottomNavigationScreen {
+        override val titleResId = R.string.people_screen_name
+        override val iconResId = R.drawable.ic_people
+    }
+
+    @Serializable
+    data object Chats : Screen(), BottomNavigationScreen {
+        override val titleResId = R.string.chats_screen_name
+        override val iconResId = R.drawable.ic_chat
+    }
+
+    @Serializable
+    data object Profile : Screen(), BottomNavigationScreen {
+        override val titleResId = R.string.profile_screen_name
+        override val iconResId = R.drawable.ic_profile
+    }
+}

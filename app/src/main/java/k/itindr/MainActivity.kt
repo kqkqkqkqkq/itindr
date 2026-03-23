@@ -16,7 +16,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.rememberNavController
-import k.itindr.navigation.BottomNavGraph
+import k.itindr.navigation.RootNavGraph
 import k.itindr.shared.ui.components.navbar.BottomNavigationBar
 import k.itindr.theme.ITindrTheme
 
@@ -51,7 +51,7 @@ fun MainUi() {
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,
             )
-            BottomNavGraph(navController)
+            RootNavGraph(navController)
         }
     }
 }

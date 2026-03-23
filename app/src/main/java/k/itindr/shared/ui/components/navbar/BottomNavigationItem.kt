@@ -50,7 +50,6 @@ fun BottomNavigationItem(
                     navController.navigate(screen) {
                         popUpTo(navController.graph.findStartDestination().id)
                         launchSingleTop = true
-                        // TODO("find flags to improve back stack management")
                     }
                 },
             ),

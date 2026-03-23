@@ -15,15 +15,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import k.itindr.navigation.BottomNavigationScreen
+import k.itindr.navigation.Screen
 
 @Composable
 fun BottomNavigationBar(navController: NavHostController) {
     val screens = listOf(
-        BottomNavigationScreen.Flow,
-        BottomNavigationScreen.People,
-        BottomNavigationScreen.Chats,
-        BottomNavigationScreen.Profile,
+        Screen.Flow,
+        Screen.People,
+        Screen.Chats,
+        Screen.Profile,
     )
 
     val navStackBackEntry by navController.currentBackStackEntryAsState()

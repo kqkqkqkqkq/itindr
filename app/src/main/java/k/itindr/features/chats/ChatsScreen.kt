@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -17,12 +18,15 @@ import androidx.compose.ui.unit.dp
 import k.itindr.theme.ITindrTheme
 
 @Composable
-fun ChatsScreen() {
-    ChatScreenUi()
+fun ChatsScreen(navigateToChat: (Int) -> Unit) {
+    ChatScreenUi(navigateToChat)
 }
 
 @Composable
-fun ChatScreenUi() {
+fun ChatScreenUi(navigateToChat: (Int) -> Unit) {
+
+    val chats = listOf(1, 2, 3)
+
     Scaffold(
         containerColor = Color.Transparent,
     ) { paddingValues ->
@@ -38,6 +42,17 @@ fun ChatScreenUi() {
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.titleMedium
             )
+            chats.forEach { id ->
+                Button(
+                    onClick = { navigateToChat(id) }
+                ) {
+                    Text(
+                        text = "Chat $id",
+                        color = MaterialTheme.colorScheme.onBackground,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+            }
         }
     }
 }
@@ -46,6 +61,6 @@ fun ChatScreenUi() {
 @Composable
 private fun ChatScreenUiPreview() {
     ITindrTheme {
-        ChatScreenUi()
+        ChatScreenUi {}
     }
 }
