@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -23,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -30,14 +32,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import k.itindr.R
-import k.itindr.mock.flow.FlowCardUi
+import k.itindr.mock.flow.PeopleUi
 import k.itindr.shared.ui.components.card.SwipeCard
 import k.itindr.shared.ui.components.chip.InterestChip
 import k.itindr.theme.BlackColor
@@ -47,7 +48,7 @@ import k.itindr.theme.WhiteColor
 
 @Composable
 fun FlowItem(
-    currentUser: FlowCardUi,
+    currentUser: PeopleUi,
     onLike: () -> Unit,
     onDislike: () -> Unit,
 ) {
@@ -66,9 +67,8 @@ fun FlowItem(
         animationSpec = tween(200),
     )
 
-    val overlayColorBackground = when {
-        verticalSwipeProgress > swipeTarget -> BlackColor.copy(verticalSwipeProgress * 0.2f)
-        else -> Color.Transparent
+    LaunchedEffect(currentUser) {
+        offsetY = 0f
     }
 
     SwipeCard(
@@ -104,12 +104,14 @@ fun FlowItem(
                         ),
                     ),
             )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(overlayColorBackground),
-            )
         }
+        SwipeIndicator(
+            verticalSwipeProgress = verticalSwipeProgress,
+            swipeTarget = swipeTarget,
+            modifier = Modifier
+                .padding(end = 8.dp)
+                .align(Alignment.CenterEnd),
+        )
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -147,6 +149,8 @@ fun FlowItem(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .heightIn(max = 256.dp),
                     )
                 }
             }

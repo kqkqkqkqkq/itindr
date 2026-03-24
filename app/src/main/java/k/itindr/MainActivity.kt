@@ -20,7 +20,6 @@ import k.itindr.navigation.RootNavGraph
 import k.itindr.shared.ui.components.navbar.BottomNavigationBar
 import k.itindr.theme.ITindrTheme
 
-// TODO("mr: feature-main-compose -> hw-main-compose")
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

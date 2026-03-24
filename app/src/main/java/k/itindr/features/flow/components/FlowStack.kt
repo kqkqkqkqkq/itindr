@@ -1,46 +1,33 @@
 package k.itindr.features.flow.components
 
-import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import k.itindr.mock.flow.FlowCardUi
+import k.itindr.mock.flow.PeopleUi
 
 // TODO(show next candidate in the stack)
 
 @Composable
 inline fun FlowStack(
-    users: List<FlowCardUi>,
+    users: List<PeopleUi>,
+    crossinline onUserLike: (PeopleUi) -> Unit,
+    crossinline onUserDislike: (PeopleUi) -> Unit,
     onEmptyList: @Composable (() -> Unit),
 ) {
-    val liked = mutableListOf<FlowCardUi>()
-    val disliked = mutableListOf<FlowCardUi>()
-
-    val usersFlow = remember { users.toMutableList() }
     var currentIndex by remember { mutableIntStateOf(0) }
 
-    if (currentIndex < usersFlow.size) {
+    if (currentIndex < users.size) {
         FlowItem(
-            currentUser = usersFlow[currentIndex],
+            currentUser = users[currentIndex],
             onLike = {
-                liked.add(usersFlow[currentIndex])
-                if (currentIndex < usersFlow.size - 1) {
-                    currentIndex++
-                } else {
-                    currentIndex = usersFlow.size
-                }
-                Log.i("LIKED", "$liked")
+                onUserLike(users[currentIndex])
+                currentIndex++
             },
             onDislike = {
-                disliked.add(usersFlow[currentIndex])
-                if (currentIndex < usersFlow.size - 1) {
-                    currentIndex++
-                } else {
-                    currentIndex = usersFlow.size
-                }
-                Log.i("DISLIKED", "$disliked")
+                onUserDislike(users[currentIndex])
+                currentIndex++
             },
         )
     } else {

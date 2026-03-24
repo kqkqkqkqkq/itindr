@@ -2,9 +2,8 @@ package k.itindr.shared.ui.components.card
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
@@ -15,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,7 +23,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import k.itindr.theme.GreenColor
 import k.itindr.theme.RedColor
-import kotlinx.coroutines.launch
 
 @Composable
 inline fun SwipeCard(
@@ -35,21 +32,24 @@ inline fun SwipeCard(
     crossinline onSwipeLeft: () -> Unit,
     content: @Composable (BoxScope.() -> Unit),
 ) {
-    val scope = rememberCoroutineScope()
-    val offsetX = remember { Animatable(0f) }
+    var offsetX by remember { mutableFloatStateOf(0f) }
+    val position by animateFloatAsState(
+        targetValue = offsetX,
+        animationSpec = tween(300),
+    )
 
     val horizontalSwipeThreshold = 250f
+    val rotationThreshold = 30
 
     var horizontalSwipeProgress by remember { mutableFloatStateOf(0f) }
 
     val overlayColor by animateColorAsState(
         targetValue = when {
-            horizontalSwipeProgress > 0.15f -> GreenColor.copy(0.2f)
-            horizontalSwipeProgress < -0.15f -> RedColor.copy(0.2f)
+            horizontalSwipeProgress > 0.1f -> GreenColor.copy(0.25f)
+            horizontalSwipeProgress < -0.1f -> RedColor.copy(0.25f)
             else -> Color.Transparent
         },
-        animationSpec = tween(800),
-        label = "Overlay color",
+        animationSpec = tween(500),
     )
 
     Box(
@@ -57,43 +57,31 @@ inline fun SwipeCard(
             .fillMaxSize()
             .clip(shape)
             .graphicsLayer {
-                translationX = offsetX.value
-                rotationZ = offsetX.value / 25
+                translationX = position
+                rotationZ = position / rotationThreshold
             }
             .pointerInput(Unit) {
                 detectHorizontalDragGestures(
                     onHorizontalDrag = { change, dragAmount ->
                         change.consume()
-                        scope.launch {
-                            offsetX.snapTo(offsetX.value + dragAmount)
-                            horizontalSwipeProgress =
-                                (offsetX.value / horizontalSwipeThreshold).coerceIn(-1f, 1f)
-                        }
+                        offsetX += dragAmount
+                        horizontalSwipeProgress =
+                            (offsetX / horizontalSwipeThreshold).coerceIn(-1f, 1f)
                     },
                     onDragEnd = {
-                        scope.launch {
-                            if (offsetX.value > horizontalSwipeThreshold) {
-                                offsetX.animateTo(1000f, tween(300))
-                                onSwipeRight()
-                                offsetX.snapTo(0f)
-                            } else if (offsetX.value < -horizontalSwipeThreshold) {
-                                offsetX.animateTo(-1000f, tween(300))
-                                onSwipeLeft()
-                                offsetX.snapTo(0f)
-                            } else {
-                                offsetX.animateTo(0f)
-                            }
-                            horizontalSwipeProgress = 0f
+                        if (offsetX > horizontalSwipeThreshold) {
+                            onSwipeRight()
+                        } else if (offsetX < -horizontalSwipeThreshold) {
+                            onSwipeLeft()
                         }
+                        offsetX = 0f
+                        horizontalSwipeProgress = 0f
                     },
                 )
             },
     ) {
         content()
-        AnimatedVisibility(
-            visible = horizontalSwipeProgress != 0f,
-            enter = fadeIn(),
-        ) {
+        AnimatedVisibility(horizontalSwipeProgress != 0f) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()

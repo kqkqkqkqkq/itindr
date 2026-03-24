@@ -2,7 +2,7 @@ package k.itindr.mock.flow
 
 import k.itindr.R
 
-data class FlowCardUi(
+data class PeopleUi(
     val id: Int, // it needs to recognize an item
     val picture: Int, // resId, but in production it will be a string url
     val name: String,
@@ -12,20 +12,30 @@ data class FlowCardUi(
 )
 
 object FlowMock {
-    val peopleUi = listOf(
-        FlowCardUi(0, R.drawable.mock_portrait_1, "Денис",
+    val peopleUiList = listOf(
+        PeopleUi(
+            0, R.drawable.mock_portrait_1, "Денис",
             false, listOf("Python", "REST", "Django", "HTML", "CSS"),
-            "Твой бэкенд не устоит перед моими запросами и плюнет в меня пятисотой"
+            "Люблю программировать на питоне. Люблю изучать питон. " +
+                "Люблю всё, что угодно, связанное с питоном. А еще я люблю перл.",
         ),
-        FlowCardUi(1, R.drawable.mock_portrait_2, "Вика",
-            false, listOf("Python", "Delphi"), "Я люблю Влада Нетаева"),
-        FlowCardUi(2, R.drawable.mock_portrait_3, "Влад",
-            false, listOf("Python", "Fortran"),
-            "Я писал на питоне, но разработчик на дельфи в нашей умер, поэтому мне пришлось перейти на дельфи"
+        PeopleUi(
+            1, R.drawable.mock_portrait_2, "Вика",
+            false, listOf("Python", "Delphi"),
+            "Пишу на питоне с 2022 года, училась в ТУСУРе. " +
+                "Получила дипмлом с отличием по бурению нефтяных скважин",
         ),
-        FlowCardUi(3, R.drawable.mock_portrait_1, "Андрей",
-            false, listOf("Python", "Trun"),
-            "Твой бэкенд не устоит перед моими запросами и плюнет в меня пятисотой"
+        PeopleUi(
+            2, R.drawable.mock_portrait_3, "Влад",
+            false, listOf("Python", "Fortran", "Minecraft"),
+            "Твой бэкенд не устоит перед моими запросами и плюнет в меня пятисотой" +
+                " Твой бэкенд не устоит перед моими запросами и плюнет в меня пятисотой" +
+                " Твой бэкенд не устоит перед моими запросами и плюнет в меня пятисотой",
+        ),
+        PeopleUi(
+            3, R.drawable.mock_portrait_4, "Трунов Андрей",
+            false, listOf("Python", "Delphi", "Go", "gRPC"),
+            "Твой бэкенд не устоит перед моими запросами и плюнет в меня пятисотой",
         ),
     )
 }

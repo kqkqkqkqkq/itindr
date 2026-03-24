@@ -2,7 +2,6 @@ package k.itindr.features.flow
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -28,6 +27,7 @@ import k.itindr.R
 import k.itindr.features.flow.components.FlowItemSkeleton
 import k.itindr.features.flow.components.FlowStack
 import k.itindr.mock.flow.FlowMock
+import k.itindr.mock.flow.PeopleUi
 import k.itindr.theme.ITindrTheme
 import kotlinx.coroutines.delay
 
@@ -38,10 +38,13 @@ fun FlowScreen() {
 
 @Composable
 fun FlowScreenUi() {
-    var isLoading by remember { mutableStateOf(true) }
+    var isLoading by remember { mutableStateOf(false) }
+
+    val liked = mutableListOf<PeopleUi>()
+    val disliked = mutableListOf<PeopleUi>()
 
     LaunchedEffect(Unit) {
-        delay(6000)
+        delay(3000)
         isLoading = false
     }
 
@@ -66,9 +69,15 @@ fun FlowScreenUi() {
                 FlowItemSkeleton()
             } else {
                 FlowStack(
-                    users = FlowMock.peopleUi,
+                    users = FlowMock.peopleUiList,
+                    onUserLike = { user ->
+                        liked.add(user)
+                    },
+                    onUserDislike = { user ->
+                        disliked.add(user)
+                    },
                     onEmptyList = {
-                        EmptyFlowStack()
+                        EmptyFlowStack(liked, disliked)
                     },
                 )
             }
@@ -77,14 +86,28 @@ fun FlowScreenUi() {
 }
 
 @Composable
-fun EmptyFlowStack() {
-    Box(
+fun EmptyFlowStack(
+    liked: List<PeopleUi>,
+    disliked: List<PeopleUi>,
+) {
+    Column(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = stringResource(R.string.empty_flow_list),
             style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(32.dp),
+        )
+        Text(
+            text = "People you like: ${liked.joinToString(", ") { it.name }}",
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(32.dp),
+        )
+        Text(
+            text = "People you dislike: ${disliked.joinToString(", ") { it.name }}",
+            style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(32.dp),
         )
     }

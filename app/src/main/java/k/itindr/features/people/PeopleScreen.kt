@@ -26,7 +26,7 @@ fun PeopleScreen(onNavigateToPeopleDetails: (Int) -> Unit) {
 fun PeopleScreenUi(
     onNavigateToPeopleDetails: (Int) -> Unit
 ) {
-    val people = listOf(1, 2, 3)
+    val people = (1..2)
 
     Scaffold(
         containerColor = Color.Transparent,

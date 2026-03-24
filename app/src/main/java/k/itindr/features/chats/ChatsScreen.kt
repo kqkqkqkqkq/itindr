@@ -24,7 +24,7 @@ fun ChatsScreen(onNavigateToChat: (Int) -> Unit) {
 
 @Composable
 fun ChatScreenUi(onNavigateToChat: (Int) -> Unit) {
-    val chats = listOf(1, 2, 3)
+    val chats = (1..2)
 
     Scaffold(
         containerColor = Color.Transparent,
