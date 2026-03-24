@@ -38,7 +38,7 @@ fun FlowScreen() {
 
 @Composable
 fun FlowScreenUi() {
-    var isLoading by remember { mutableStateOf(false) }
+    var isLoading by remember { mutableStateOf(true) }
 
     val liked = mutableListOf<PeopleUi>()
     val disliked = mutableListOf<PeopleUi>()
