@@ -5,7 +5,7 @@ import androidx.navigation.compose.composable
 import k.itindr.features.people.PeopleScreen
 import k.itindr.navigation.Screen
 
-fun NavGraphBuilder.bottomPeopleNavigation(navigateToDetails: (Int) -> Unit) {
+fun NavGraphBuilder.peopleNavigation(navigateToDetails: (Int) -> Unit) {
     composable<Screen.People> {
         PeopleScreen { id ->
             navigateToDetails(id)

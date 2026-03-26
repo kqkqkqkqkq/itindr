@@ -5,7 +5,7 @@ import androidx.navigation.compose.composable
 import k.itindr.features.profile.ProfileScreen
 import k.itindr.navigation.Screen
 
-fun NavGraphBuilder.bottomProfileNavigation(navigateToEdit: () -> Unit) {
+fun NavGraphBuilder.profileNavigation(navigateToEdit: () -> Unit) {
     composable<Screen.Profile> {
         ProfileScreen {
             navigateToEdit()

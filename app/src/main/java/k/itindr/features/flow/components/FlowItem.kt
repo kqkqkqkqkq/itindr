@@ -136,7 +136,7 @@ fun FlowItem(
                 FlowRow(
                     modifier = Modifier,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy((-8).dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                     itemVerticalAlignment = Alignment.Top,
                 ) {
                     currentUser.interests.forEach { interest ->

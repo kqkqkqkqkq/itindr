@@ -5,7 +5,7 @@ import androidx.navigation.compose.composable
 import k.itindr.features.flow.FlowScreen
 import k.itindr.navigation.Screen
 
-fun NavGraphBuilder.bottomFlowNavigation() {
+fun NavGraphBuilder.flowNavigation() {
     composable<Screen.Flow> {
         FlowScreen()
     }

@@ -48,8 +48,11 @@ fun BottomNavigationItem(
             .clickable(
                 onClick = {
                     navController.navigate(screen) {
-                        popUpTo(navController.graph.findStartDestination().id)
                         launchSingleTop = true
+                        restoreState = true
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = true
+                        }
                     }
                 },
             ),
