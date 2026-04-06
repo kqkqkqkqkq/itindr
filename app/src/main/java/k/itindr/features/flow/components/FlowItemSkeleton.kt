@@ -14,7 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import k.itindr.features.flow.FlowScreenTestTag
 import k.itindr.shared.ui.components.skeleton.shimmerLoading
 
 @Composable
@@ -24,7 +26,8 @@ fun FlowItemSkeleton() {
             .padding(horizontal = 24.dp)
             .clip(MaterialTheme.shapes.large)
             .shimmerLoading(1500f, 3000)
-            .fillMaxSize(),
+            .fillMaxSize()
+            .testTag(FlowScreenTestTag.FLOW_ITEM_SKELETON),
     ) {
         Column(
             modifier = Modifier
