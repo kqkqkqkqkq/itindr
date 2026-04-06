@@ -11,10 +11,14 @@ import k.itindr.R
 import k.itindr.databinding.FragmentLoginBinding
 import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
+import javax.inject.Inject
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
 
     private val binding by FragmentViewBindingDelegate(FragmentLoginBinding::bind)
+
+    @Inject
+    private lateinit var loginViewModel: LoginViewModel
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

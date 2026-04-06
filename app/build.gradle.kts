@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.detekt)
 }
 
@@ -63,6 +64,11 @@ dependencies {
     implementation(libs.androidx.navigation)
     // Serialization
     implementation(libs.kotlinx.serialization)
+    // DI
+    implementation(libs.dagger)
+    implementation(libs.dagger.compiler)
+    // Coroutines
+    implementation(libs.kotlinx.coroutines.core)
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
