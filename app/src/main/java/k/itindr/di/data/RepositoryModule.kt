@@ -7,9 +7,8 @@ import k.itindr.domain.auth.AuthRepository
 
 
 @Module
-abstract class RepositoryModule {
+interface RepositoryModule {
 
     @Binds
-    abstract fun bindsAuthRepository(repository: AuthRepositoryImpl): AuthRepository
-
+    fun bindsAuthRepository(repository: AuthRepositoryImpl): AuthRepository
 }

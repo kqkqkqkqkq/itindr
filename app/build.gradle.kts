@@ -66,7 +66,7 @@ dependencies {
     implementation(libs.kotlinx.serialization)
     // DI
     implementation(libs.dagger)
-    implementation(libs.dagger.compiler)
+    ksp(libs.dagger.compiler)
     // Coroutines
     implementation(libs.kotlinx.coroutines.core)
     // Testing

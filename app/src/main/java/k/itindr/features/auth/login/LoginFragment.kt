@@ -7,10 +7,16 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import k.itindr.R
 import k.itindr.databinding.FragmentLoginBinding
+import k.itindr.features.auth.model.LoginFormUio
 import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
@@ -18,12 +24,16 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
     private val binding by FragmentViewBindingDelegate(FragmentLoginBinding::bind)
 
     @Inject
-    private lateinit var loginViewModel: LoginViewModel
+    lateinit var loginViewModel: LoginViewModel
+    // TODO("create viewModel factory")
+    // TODO("multibindings")
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupPadding()
         setupButtons()
+        observeUi()
+        // TODO("add edittext listeners")
     }
 
     private fun setupPadding() {
@@ -41,10 +51,27 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.loginButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
+            loginViewModel.onEvent(LoginEvent.OnLogin(LoginFormUio("kizaru@mail.ru", "123123")))
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
             navigateTo(StartFragment.newInstance(), StartFragment.TAG)
+        }
+    }
+
+    private fun observeUi() {
+        val observer = Observer<LoginState> { state ->
+            when (state) {
+                is LoginState.Content -> TODO()
+                is LoginState.Error -> TODO()
+                LoginState.Initial -> TODO()
+                LoginState.Loading -> TODO()
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                loginViewModel.loginState.observe(viewLifecycleOwner, observer)
+            }
         }
     }
 

@@ -1,6 +1,7 @@
 package k.itindr.features.auth.login
 
+import k.itindr.features.auth.model.LoginFormUio
+
 data class LoginContent(
-    val id: String,
-    val email: String,
+    val loginForm: LoginFormUio,
 )

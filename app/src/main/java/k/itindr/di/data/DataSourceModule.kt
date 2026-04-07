@@ -6,8 +6,8 @@ import k.itindr.data.auth.remote.RemoteDataSource
 import k.itindr.data.auth.remote.RemoteRemoteDataSourceImpl
 
 @Module
-abstract class DataSourceModule {
+interface DataSourceModule {
 
     @Binds
-    abstract fun bindDataSource(dataSource: RemoteRemoteDataSourceImpl): RemoteDataSource
+    fun bindDataSource(dataSource: RemoteRemoteDataSourceImpl): RemoteDataSource
 }
