@@ -19,12 +19,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import k.itindr.R
 import k.itindr.appComponent
 import k.itindr.databinding.FragmentRegisterBinding
-import k.itindr.domain.auth.models.RegisterForm
 import k.itindr.features.about.AboutFragment
-import k.itindr.features.auth.login.LoginFragment
-import k.itindr.features.auth.login.LoginState
-import k.itindr.features.auth.login.LoginViewModel
-import k.itindr.features.auth.model.LoginFormUio
 import k.itindr.features.auth.model.RegisterFormUio
 import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate

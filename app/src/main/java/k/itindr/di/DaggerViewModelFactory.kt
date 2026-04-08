@@ -13,7 +13,7 @@ class DaggerViewModelFactory @Inject constructor(
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         val creator = creators[modelClass] ?: creators.entries
             .firstOrNull { modelClass.isAssignableFrom(it.key) }?.value
-        ?: throw IllegalArgumentException("Unknown Model class $modelClass")
+            ?: throw IllegalArgumentException("Unknown Model class $modelClass")
         return creator.get() as T
     }
 }

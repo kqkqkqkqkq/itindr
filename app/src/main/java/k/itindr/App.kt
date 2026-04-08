@@ -5,7 +5,7 @@ import android.content.Context
 import k.itindr.di.AppComponent
 import k.itindr.di.DaggerAppComponent
 
-class App: Application() {
+class App : Application() {
     lateinit var appComponent: AppComponent
         private set
 
@@ -22,8 +22,8 @@ class App: Application() {
     }
 }
 
-val Context.appComponent : AppComponent
-    get() = when(this) {
+val Context.appComponent: AppComponent
+    get() = when (this) {
         is App -> this.appComponent
         else -> (this.applicationContext as App).appComponent
     }

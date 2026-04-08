@@ -9,4 +9,3 @@ class RegisterUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(registerForm: RegisterForm) = repository.register(registerForm)
 }
-

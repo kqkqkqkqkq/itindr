@@ -5,7 +5,6 @@ import dagger.Module
 import k.itindr.data.auth.AuthRepositoryImpl
 import k.itindr.domain.auth.AuthRepository
 
-
 @Module
 interface RepositoryModule {
 

@@ -6,7 +6,6 @@ import android.util.Log
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.Toast
-import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -19,7 +18,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import k.itindr.R
 import k.itindr.appComponent
 import k.itindr.databinding.FragmentLoginBinding
-import k.itindr.features.about.AboutFragment
 import k.itindr.features.auth.model.LoginFormUio
 import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
