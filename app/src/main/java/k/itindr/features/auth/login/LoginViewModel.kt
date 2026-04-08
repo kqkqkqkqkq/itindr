@@ -32,18 +32,25 @@ class LoginViewModel @Inject constructor(
 
     fun login(loginForm: LoginFormUio) {
         viewModelScope.launch(dispatcherProvider.default) {
-            val validationResult = validateLoginFormUseCase(loginForm.toLoginForm(), Patterns.EMAIL_ADDRESS)
+            val validationResult =
+                validateLoginFormUseCase(loginForm.toLoginForm(), Patterns.EMAIL_ADDRESS)
             if (validationResult.isSuccess) {
                 loginUseCase(loginForm.toLoginForm())
                     .onSuccess { user ->
                         // TODO("Put user on storage and open main activity")
                     }
                     .onFailure { exception ->
-                        _loginState.value = LoginState.Error(exception.message ?: "Unknown error")
+                        _loginState.postValue(
+                            LoginState.Error(
+                                exception.message ?: "Unknown error",
+                            ),
+                        )
                     }
             } else {
-                _loginState.value = LoginState.Error(
-                    validationResult.exceptionOrNull()?.message ?: "Validation failed",
+                _loginState.postValue(
+                    LoginState.Error(
+                        validationResult.exceptionOrNull()?.message ?: "Validation failed",
+                    ),
                 )
             }
         }

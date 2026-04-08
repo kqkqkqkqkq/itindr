@@ -20,4 +20,6 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun register(registerForm: RegisterForm): Result<User> = runCatching {
         localRemoteDataSource.register(registerForm.toRegisterRequest()).toUser()
     }
+
+    // TODO("There may be a logout method here")
 }

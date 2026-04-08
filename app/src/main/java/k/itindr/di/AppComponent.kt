@@ -9,6 +9,7 @@ import k.itindr.di.data.RepositoryModule
 import k.itindr.di.domain.UseCaseModule
 import k.itindr.di.presentation.ViewModelModule
 import k.itindr.features.auth.login.LoginFragment
+import k.itindr.features.auth.register.RegisterFragment
 
 @Component(
     modules = [
@@ -22,6 +23,7 @@ import k.itindr.features.auth.login.LoginFragment
 interface AppComponent {
 
     fun inject(loginFragment: LoginFragment)
+    fun inject(registerFragment: RegisterFragment)
 
     @Component.Factory
     interface Factory {
