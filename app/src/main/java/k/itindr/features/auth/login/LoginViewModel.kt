@@ -1,38 +1,59 @@
 package k.itindr.features.auth.login
 
-import android.util.Log
+import android.util.Patterns
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import k.itindr.domain.auth.models.LoginForm
 import k.itindr.domain.auth.usecase.LoginUseCase
+import k.itindr.domain.auth.usecase.ValidateLoginFormUseCase
 import k.itindr.features.auth.mapper.toLoginForm
 import k.itindr.features.auth.model.LoginFormUio
+import k.itindr.utils.provider.DispatcherProvider
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class LoginViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
+    private val validateLoginFormUseCase: ValidateLoginFormUseCase,
+    private val dispatcherProvider: DispatcherProvider,
 ) : ViewModel() {
 
-    private val _loginState = MutableLiveData<LoginState>(LoginState.Initial)
-    val loginState: LiveData<LoginState> = _loginState
+    var email: String? = null
+        private set
+    var password: String? = null
+        private set
 
-    fun onEvent(event: LoginEvent) {
-        when (event) {
-            is LoginEvent.OnLogin -> onLogin(event.loginForm)
+    private val _loginState by lazy {
+        MutableLiveData<LoginState>(LoginState.Content(LoginFormUio()))
+    }
+    val loginState: LiveData<LoginState>
+        get() = _loginState
+
+    fun login(loginForm: LoginFormUio) {
+        viewModelScope.launch(dispatcherProvider.default) {
+            val validationResult = validateLoginFormUseCase(loginForm.toLoginForm(), Patterns.EMAIL_ADDRESS)
+            if (validationResult.isSuccess) {
+                loginUseCase(loginForm.toLoginForm())
+                    .onSuccess { user ->
+                        // TODO("Put user on storage and open main activity")
+                    }
+                    .onFailure { exception ->
+                        _loginState.value = LoginState.Error(exception.message ?: "Unknown error")
+                    }
+            } else {
+                _loginState.value = LoginState.Error(
+                    validationResult.exceptionOrNull()?.message ?: "Validation failed",
+                )
+            }
         }
     }
 
-    private fun onLogin(loginForm: LoginFormUio) {
-        viewModelScope.launch {
-            loginUseCase(loginForm.toLoginForm()).onSuccess { user ->
-                Log.d("VM USER", "$user")
-//                _loginState.value = LoginState.Content(LoginContent(LoginForm(user.id, user.email)))
-            }.onFailure { e ->
-                _loginState.value = LoginState.Error(e.message ?: "Unknown error")
-            }
-        }
+    fun updateEmail(newEmail: String) {
+        email = newEmail
+    }
+
+    fun updatePassword(newPassword: String) {
+        password = newPassword
     }
 }

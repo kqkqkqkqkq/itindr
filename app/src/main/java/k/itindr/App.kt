@@ -1,6 +1,7 @@
 package k.itindr
 
 import android.app.Application
+import android.content.Context
 import k.itindr.di.AppComponent
 import k.itindr.di.DaggerAppComponent
 
@@ -20,3 +21,9 @@ class App: Application() {
             private set
     }
 }
+
+val Context.appComponent : AppComponent
+    get() = when(this) {
+        is App -> this.appComponent
+        else -> (this.applicationContext as App).appComponent
+    }

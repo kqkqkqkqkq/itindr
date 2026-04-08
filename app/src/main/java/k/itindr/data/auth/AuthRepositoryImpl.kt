@@ -14,14 +14,10 @@ class AuthRepositoryImpl @Inject constructor(
     private val localRemoteDataSource: RemoteDataSource,
 ) : AuthRepository {
     override suspend fun login(loginForm: LoginForm): Result<User> = runCatching {
-        requireNotNull(
-            localRemoteDataSource.login(loginForm.toLoginRequest())?.toUser(),
-        ) { "Login failed!" }
+        localRemoteDataSource.login(loginForm.toLoginRequest()).toUser()
     }
 
     override suspend fun register(registerForm: RegisterForm): Result<User> = runCatching {
-        requireNotNull(
-            localRemoteDataSource.register(registerForm.toRegisterRequest())?.toUser()
-        ) { "Registration Failed!" }
+        localRemoteDataSource.register(registerForm.toRegisterRequest()).toUser()
     }
 }

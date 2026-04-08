@@ -67,6 +67,10 @@ dependencies {
     // DI
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
+    // Lifecycle
+    implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.livedata.ktx)
     // Coroutines
     implementation(libs.kotlinx.coroutines.core)
     // Testing

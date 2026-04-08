@@ -3,18 +3,25 @@ package k.itindr.di
 import android.content.Context
 import dagger.BindsInstance
 import dagger.Component
+import k.itindr.di.common.CoroutinesModule
 import k.itindr.di.data.DataSourceModule
 import k.itindr.di.data.RepositoryModule
 import k.itindr.di.domain.UseCaseModule
+import k.itindr.di.presentation.ViewModelModule
+import k.itindr.features.auth.login.LoginFragment
 
 @Component(
     modules = [
+        CoroutinesModule::class,
         DataSourceModule::class,
         RepositoryModule::class,
         UseCaseModule::class,
+        ViewModelModule::class,
     ],
 )
 interface AppComponent {
+
+    fun inject(loginFragment: LoginFragment)
 
     @Component.Factory
     interface Factory {
