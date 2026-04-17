@@ -25,4 +25,6 @@
     <string name="profile_screen_name">Профиль</string>
 
     <string name="empty_flow_list">Вы посмотрели всех кандидатов</string>
+
+    <string name="error_unknown">Неизвестная ошибка</string>
 </resources>

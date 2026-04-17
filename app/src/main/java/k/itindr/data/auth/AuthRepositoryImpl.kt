@@ -11,14 +11,14 @@ import k.itindr.domain.auth.models.User
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
-    private val localRemoteDataSource: RemoteDataSource,
+    private val remoteDataSource: RemoteDataSource,
 ) : AuthRepository {
     override suspend fun login(loginForm: LoginForm): Result<User> = runCatching {
-        localRemoteDataSource.login(loginForm.toLoginRequest()).toUser()
+        remoteDataSource.login(loginForm.toLoginRequest()).toUser()
     }
 
     override suspend fun register(registerForm: RegisterForm): Result<User> = runCatching {
-        localRemoteDataSource.register(registerForm.toRegisterRequest()).toUser()
+        remoteDataSource.register(registerForm.toRegisterRequest()).toUser()
     }
 
     // TODO("There may be a logout method here")

@@ -40,18 +40,10 @@ class LoginViewModel @Inject constructor(
                         // TODO("Put user on storage and open main activity")
                     }
                     .onFailure { exception ->
-                        _loginState.postValue(
-                            LoginState.Error(
-                                exception.message ?: "Unknown error",
-                            ),
-                        )
+                        _loginState.postValue(LoginState.Error(exception.message))
                     }
             } else {
-                _loginState.postValue(
-                    LoginState.Error(
-                        validationResult.exceptionOrNull()?.message ?: "Validation failed",
-                    ),
-                )
+                _loginState.postValue(LoginState.Error(validationResult.exceptionOrNull()?.message))
             }
         }
     }

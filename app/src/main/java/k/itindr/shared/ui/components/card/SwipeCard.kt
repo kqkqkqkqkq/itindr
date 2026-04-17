@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.shared.ui.components.card
 
 import androidx.compose.animation.AnimatedVisibility

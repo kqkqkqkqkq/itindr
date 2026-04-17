@@ -25,8 +25,8 @@ class MockRemoteDataSource @Inject constructor(
     }
 
     override suspend fun register(registerRequest: RegisterRequest): RegisterResponse = withContext(dispatcherProvider.io) {
-        if (MockUsers.registeredUsers.containsKey(registerRequest.email)) {
-            throw IllegalArgumentException("User with this email already exists")
+        require(!MockUsers.registeredUsers.containsKey(registerRequest.email)) {
+            "User with this email already exists"
         }
 
         val newId = (MockUsers.loginUsers.size + 1).toString()

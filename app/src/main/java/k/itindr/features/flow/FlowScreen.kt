@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.flow
 
 import androidx.compose.foundation.Image

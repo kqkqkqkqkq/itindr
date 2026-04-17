@@ -7,7 +7,6 @@ import android.view.View
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import androidx.annotation.RequiresApi
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
@@ -16,6 +15,7 @@ import k.itindr.databinding.FragmentStartBinding
 import k.itindr.features.auth.login.LoginFragment
 import k.itindr.features.auth.register.RegisterFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
+import k.itindr.utils.ui.doOnApplyWindowInset
 
 class StartFragment : Fragment(R.layout.fragment_start) {
 
@@ -32,12 +32,14 @@ class StartFragment : Fragment(R.layout.fragment_start) {
     }
 
     private fun setupPadding() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
-            val mask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        val mask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        binding.contentConstraint.doOnApplyWindowInset { view, insets, initialPadding ->
             val bars = insets.getInsets(mask)
-            binding.textLogoImage.updatePadding(top = bars.top)
-            binding.loginButton.updatePadding(bottom = bars.bottom)
-            WindowInsetsCompat.CONSUMED
+            view.updatePadding(
+                top = initialPadding.top + bars.top,
+                bottom = initialPadding.bottom + bars.bottom,
+            )
+            insets
         }
     }
 

@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.flow.components
 
 import androidx.compose.animation.AnimatedVisibility

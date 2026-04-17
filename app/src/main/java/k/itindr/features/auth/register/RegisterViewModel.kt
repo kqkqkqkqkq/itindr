@@ -46,18 +46,10 @@ class RegisterViewModel @Inject constructor(
                         }
                     }
                     .onFailure { exception ->
-                        _registerState.postValue(
-                            RegisterState.Error(
-                                exception.message ?: "Unknown error",
-                            ),
-                        )
+                        _registerState.postValue(RegisterState.Error(exception.message))
                     }
             } else {
-                _registerState.postValue(
-                    RegisterState.Error(
-                        validationResult.exceptionOrNull()?.message ?: "Validation failed",
-                    ),
-                )
+                _registerState.postValue(RegisterState.Error(validationResult.exceptionOrNull()?.message))
             }
         }
     }

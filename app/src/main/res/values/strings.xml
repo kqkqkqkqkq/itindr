@@ -25,4 +25,6 @@
     <string name="profile_screen_name">Profile</string>
 
     <string name="empty_flow_list">Have you looked at all the candidates</string>
+
+    <string name="error_unknown">Unknown error</string>
 </resources>

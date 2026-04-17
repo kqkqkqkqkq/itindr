@@ -3,10 +3,10 @@ package k.itindr.features.auth.login
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
+import android.util.Log.v
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.Toast
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
@@ -21,6 +21,7 @@ import k.itindr.databinding.FragmentLoginBinding
 import k.itindr.features.auth.model.LoginFormUio
 import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
+import k.itindr.utils.ui.doOnApplyWindowInset
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -72,21 +73,21 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         }
     }
 
-    private fun onError(message: String) {
-        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+    private fun onError(message: String?) {
+        Toast.makeText(requireContext(), message ?: getString(R.string.error_unknown), Toast.LENGTH_LONG).show()
     }
 
     private fun setupPadding() {
         val mask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
-        ViewCompat.setOnApplyWindowInsetsListener(binding.loginText) { v, insets ->
+        binding.loginText.doOnApplyWindowInset { v, insets, initialPadding ->
             val bars = insets.getInsets(mask)
-            v.updatePadding(top = bars.top)
-            WindowInsetsCompat.CONSUMED
+            v.updatePadding(top = bars.top + initialPadding.top)
+            insets
         }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.backButton) { v, insets ->
+        binding.loginConstraint.doOnApplyWindowInset { v, insets, initialPadding ->
             val bars = insets.getInsets(mask)
-            v.updatePadding(bottom = bars.bottom)
-            WindowInsetsCompat.CONSUMED
+            v.updatePadding(bottom = bars.bottom + initialPadding.bottom)
+            insets
         }
     }
 
