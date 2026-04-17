@@ -1,6 +1,6 @@
-@file:Suppress("MagicNumber")
 package k.itindr.features.flow
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,96 +24,43 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import k.itindr.R
+import k.itindr.features.flow.components.EmptyFlowStack
 import k.itindr.features.flow.components.FlowItemSkeleton
 import k.itindr.features.flow.components.FlowStack
+import k.itindr.features.flow.model.PersonUio
+import k.itindr.features.flow.state.FlowScreenContent
+import k.itindr.features.flow.state.FlowScreenEmpty
+import k.itindr.features.flow.state.FlowScreenError
+import k.itindr.features.flow.state.FlowScreenInitial
+import k.itindr.features.flow.state.FlowScreenLoading
 import k.itindr.mock.flow.FlowMock
-import k.itindr.mock.flow.PeopleUi
 import k.itindr.theme.ITindrTheme
+import k.itindr.utils.provider.ItindrDispatcherProvider
 import kotlinx.coroutines.delay
+import kotlin.collections.joinToString
 
+@SuppressLint("ViewModelConstructorInComposable")
 @Composable
 fun FlowScreen() {
-    FlowScreenUi()
+    // TODO("inject viewModel")
+    val viewModel = FlowViewModel(ItindrDispatcherProvider())
+    FlowScreenUi(viewModel)
 }
 
 @Composable
-fun FlowScreenUi() {
-    var isLoading by remember { mutableStateOf(true) }
-
-    val liked = mutableListOf<PeopleUi>()
-    val disliked = mutableListOf<PeopleUi>()
-
-    LaunchedEffect(Unit) {
-        delay(3000)
-        isLoading = false
-    }
-
-    Scaffold(
-        containerColor = Color.Transparent,
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .padding(
-                    top = paddingValues.calculateTopPadding(),
-                    bottom = 24.dp
-                )
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(24.dp),
-        ) {
-            Image(
-                painter = painterResource(R.drawable.ic_text_logo),
-                contentDescription = "Application logo",
-                modifier = Modifier
-                    .size(120.dp, 48.dp)
-                    .padding(top = 8.dp),
-            )
-            if (isLoading) {
-                FlowItemSkeleton()
-            } else {
-                FlowStack(
-                    users = FlowMock.peopleUiList,
-                    onUserLike = { user ->
-                        liked.add(user)
-                    },
-                    onUserDislike = { user ->
-                        disliked.add(user)
-                    },
-                    onEmptyList = {
-                        EmptyFlowStack(liked, disliked)
-                    },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-fun EmptyFlowStack(
-    liked: List<PeopleUi>,
-    disliked: List<PeopleUi>,
+fun FlowScreenUi(
+    viewModel: FlowViewModel,
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.empty_flow_list),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(32.dp),
-        )
-        Text(
-            text = "People you like: ${liked.joinToString(", ") { it.name }}",
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(32.dp),
-        )
-        Text(
-            text = "People you dislike: ${disliked.joinToString(", ") { it.name }}",
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(32.dp),
-        )
+    val state = viewModel.state.collectAsStateWithLifecycle()
+
+    when(state.value) {
+        is FlowState.Content -> FlowScreenContent()
+        FlowState.Empty -> FlowScreenEmpty()
+        is FlowState.Error -> FlowScreenError()
+        FlowState.Initial -> FlowScreenInitial()
+        FlowState.Loading -> FlowScreenLoading()
     }
 }
 
@@ -121,6 +68,6 @@ fun EmptyFlowStack(
 @Composable
 private fun FlowScreenUiPreview() {
     ITindrTheme {
-        FlowScreenUi()
+//        FlowScreenUi()
     }
 }

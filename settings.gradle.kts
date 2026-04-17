@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "itindr"
 include(":app")
- 
+include(":feature-chat")

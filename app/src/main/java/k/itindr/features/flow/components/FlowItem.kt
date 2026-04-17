@@ -39,7 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import k.itindr.R
-import k.itindr.mock.flow.PeopleUi
+import k.itindr.mock.flow.PersonUio
 import k.itindr.shared.ui.components.card.SwipeCard
 import k.itindr.shared.ui.components.chip.InterestChip
 import k.itindr.theme.BlackColor
@@ -49,7 +49,7 @@ import k.itindr.theme.WhiteColor
 
 @Composable
 fun FlowItem(
-    currentUser: PeopleUi,
+    currentUser: PersonUio,
     onLike: () -> Unit,
     onDislike: () -> Unit,
 ) {
