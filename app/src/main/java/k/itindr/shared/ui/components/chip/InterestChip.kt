@@ -1,13 +1,11 @@
+@file:Suppress("MagicNumber")
 package k.itindr.shared.ui.components.chip
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +21,7 @@ fun InterestChip(
 ) {
     Box(
         modifier = Modifier
-            .height(24.dp)
+            .heightIn(min = 24.dp)
             .background(BlackColor.copy(0.5f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {

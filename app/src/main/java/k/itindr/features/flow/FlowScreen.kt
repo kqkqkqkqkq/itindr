@@ -1,6 +1,6 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.flow
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

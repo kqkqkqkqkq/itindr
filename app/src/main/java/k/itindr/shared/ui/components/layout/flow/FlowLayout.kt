@@ -119,6 +119,7 @@ class FlowLayout @JvmOverloads constructor(
         }
     }
 
+    @Suppress("LoopWithTooManyJumpStatements")
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val maxChildWidth = MeasureSpec.getSize(widthMeasureSpec) - paddingLeft - paddingRight
         var totalHeight = paddingTop + paddingBottom
@@ -163,6 +164,7 @@ class FlowLayout @JvmOverloads constructor(
         setMeasuredDimension(measuredWidth, measuredHeight)
     }
 
+    @Suppress("LoopWithTooManyJumpStatements")
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         val rightBoundary = right - paddingRight
         var childLeft = paddingLeft
