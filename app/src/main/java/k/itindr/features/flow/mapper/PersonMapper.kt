@@ -1,0 +1,22 @@
+package k.itindr.features.flow.mapper
+
+import k.itindr.domain.flow.models.Person
+import k.itindr.features.flow.models.PersonUio
+
+fun PersonUio.toPerson() = Person(
+    id = id,
+    picture = picture,
+    name = name,
+    isLiked = isLiked,
+    interests = interests,
+    description = description,
+)
+
+fun Person.toPersonUio() = PersonUio(
+    id = id,
+    picture = picture,
+    name = name,
+    isLiked = isLiked,
+    interests = interests,
+    description = description,
+)

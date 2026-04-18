@@ -8,6 +8,7 @@ import dagger.multibindings.IntoMap
 import k.itindr.di.DaggerViewModelFactory
 import k.itindr.features.auth.login.LoginViewModel
 import k.itindr.features.auth.register.RegisterViewModel
+import k.itindr.features.flow.FlowViewModel
 
 @Module
 interface ViewModelModule {
@@ -21,6 +22,11 @@ interface ViewModelModule {
     @IntoMap
     @ViewModelKey(RegisterViewModel::class)
     fun bindRegisterViewModel(registerViewModel: RegisterViewModel): ViewModel
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(FlowViewModel::class)
+    fun bindFlowViewModel(flowViewModel: FlowViewModel): ViewModel
 
     @Binds
     fun bindsDaggerViewModelFactory(daggerViewModelFactory: DaggerViewModelFactory): ViewModelProvider.Factory

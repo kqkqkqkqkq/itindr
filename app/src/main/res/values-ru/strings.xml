@@ -24,6 +24,8 @@
     <string name="chats_screen_name">Чаты</string>
     <string name="profile_screen_name">Профиль</string>
 
+    <string name="refresh">Попробуйте перезагрузить</string>
+
     <string name="empty_flow_list">Вы посмотрели всех кандидатов</string>
 
     <string name="error_unknown">Неизвестная ошибка</string>

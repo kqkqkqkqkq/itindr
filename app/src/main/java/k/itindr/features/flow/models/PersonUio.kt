@@ -1,4 +1,4 @@
-package k.itindr.features.flow.model
+package k.itindr.features.flow.models
 
 data class PersonUio(
     val id: Int, // it needs to recognize an item

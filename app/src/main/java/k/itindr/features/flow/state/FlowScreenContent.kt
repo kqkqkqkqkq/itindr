@@ -14,23 +14,27 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import k.itindr.R
-import k.itindr.features.flow.components.EmptyFlowStack
+import k.itindr.features.flow.FlowContent
 import k.itindr.features.flow.components.FlowStack
-import k.itindr.features.flow.model.PersonUio
-import k.itindr.mock.flow.FlowMock
+import k.itindr.features.flow.models.PersonUio
+import k.itindr.features.flow.components.EmptyFlowStack
 
 @Composable
-fun FlowScreenContent() {
+fun FlowScreenContent(
+    content: FlowContent,
+    onLike: (PersonUio) -> Unit,
+    onDislike: (PersonUio) -> Unit,
+) {
     val liked = mutableListOf<PersonUio>()
     val disliked = mutableListOf<PersonUio>()
 
     Scaffold(
         containerColor = Color.Transparent,
-    ) { paddingValues ->
+    ) { padding ->
         Column(
             modifier = Modifier
                 .padding(
-                    top = paddingValues.calculateTopPadding(),
+                    top = padding.calculateTopPadding(),
                     bottom = 24.dp
                 )
                 .fillMaxSize(),
@@ -45,15 +49,11 @@ fun FlowScreenContent() {
                     .padding(top = 8.dp),
             )
             FlowStack(
-                users = FlowMock.personUioLists,
-                onUserLike = { user ->
-                    liked.add(user)
-                },
-                onUserDislike = { user ->
-                    disliked.add(user)
-                },
+                users = content.persons,
+                onUserLike = onLike,
+                onUserDislike = onDislike,
                 onEmptyList = {
-                    EmptyFlowStack(liked, disliked)
+                    EmptyFlowStack(liked = liked, disliked = disliked)
                 },
             )
         }

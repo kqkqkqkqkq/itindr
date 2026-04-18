@@ -1,8 +1,9 @@
 package k.itindr.features.flow
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import k.itindr.features.flow.model.PersonUio
+import k.itindr.features.flow.models.PersonUio
 import k.itindr.utils.provider.DispatcherProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,8 +19,9 @@ class FlowViewModel @Inject constructor(
 
     fun onEvent(event: FlowEvent) {
         when (event) {
-            is FlowEvent.OnDislike -> onDislike(event.person)
             is FlowEvent.OnLike -> onLike(event.person)
+            is FlowEvent.OnDislike -> onDislike(event.person)
+            FlowEvent.LoadPersons -> loadPersons()
         }
     }
 
@@ -32,6 +34,12 @@ class FlowViewModel @Inject constructor(
     private fun onDislike(person: PersonUio) {
         viewModelScope.launch(dispatcherProvider.default) {
             // TODO("add dislike logic")
+        }
+    }
+
+    private fun loadPersons() {
+        viewModelScope.launch(dispatcherProvider.default) {
+            Log.i("LOAD PERSONS", "load persons")
         }
     }
 }

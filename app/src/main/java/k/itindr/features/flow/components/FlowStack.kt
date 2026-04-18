@@ -5,7 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import k.itindr.features.flow.model.PersonUio
+import k.itindr.features.flow.models.PersonUio
 
 // TODO(show next candidate in the stack)
 
