@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.detekt)
 }
@@ -9,13 +8,13 @@ plugins {
 android {
     namespace = "k.itindr"
     compileSdk {
-        version = release(36)
+        version = release(libs.versions.compileSdk.get().toInt())
     }
 
     defaultConfig {
         applicationId = "k.itindr"
-        minSdk = 28
-        targetSdk = 36
+        minSdk = libs.versions.minSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
 
@@ -54,16 +53,6 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     // SplashScreen
     implementation(libs.splashscreen)
-    // Compose
-    implementation(platform(libs.compose.bom))
-    implementation(libs.compose.material3)
-    implementation(libs.compose.activity)
-    implementation(libs.compose.ui.tooling.preview)
-    debugImplementation(libs.compose.ui.tooling)
-    // Navigation
-    implementation(libs.androidx.navigation)
-    // Serialization
-    implementation(libs.kotlinx.serialization)
     // DI
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
@@ -81,4 +70,8 @@ dependencies {
     detektPlugins(libs.detekt.formatting)
     detekt(libs.detekt.cli)
     detekt(libs.detekt.rules.compose)
+    // Modules
+    implementation(projects.featureChat)
+    implementation(projects.coreUi)
+    implementation(projects.coreNavigation)
 }

@@ -25,9 +25,9 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.rememberNavController
 import k.itindr.navigation.RootNavGraph
-import k.itindr.navigation.Screen
 import k.itindr.shared.ui.components.navbar.BottomNavigationBar
-import k.itindr.theme.ITindrTheme
+import ru.k.core_navigation.navigation.Screen
+import ru.k.core_ui.theme.ITindrTheme
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
-// TODO(there are an ugly system navigation bar, need to fix it)
+// TODO(fix: there are an ugly system navigation bar)
 @Composable
 fun MainUi() {
     val navController = rememberNavController()

@@ -1,15 +1,17 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.detekt)
 }
 
 android {
     namespace = "ru.k.feature_chat"
     compileSdk {
-        version = release(36)
+        version = release(libs.versions.compileSdk.get().toInt())
     }
 
     defaultConfig {
-        minSdk = 28
+        minSdk = libs.versions.minSdk.get().toInt()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -28,6 +30,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    buildFeatures {
+        compose = true
+    }
+}
+
+detekt {
+    autoCorrect = true
+    config.setFrom("${rootDir}/config/detekt/detekt.yml")
 }
 
 dependencies {
@@ -37,4 +47,15 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    // Navigation
+    implementation(libs.androidx.navigation)
+    // DI
+    implementation(libs.javax.inject)
+    // Detekt
+    detektPlugins(libs.detekt.formatting)
+    detekt(libs.detekt.cli)
+    detekt(libs.detekt.rules.compose)
+    // Modules
+    implementation(projects.coreUi)
+    implementation(projects.coreNavigation)
 }

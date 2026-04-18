@@ -3,7 +3,7 @@ package k.itindr.features.people.navigation
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import k.itindr.features.people.PeopleScreen
-import k.itindr.navigation.Screen
+import ru.k.core_navigation.navigation.Screen
 
 fun NavGraphBuilder.peopleNavigation(navigateToDetails: (Int) -> Unit) {
     composable<Screen.People> {
