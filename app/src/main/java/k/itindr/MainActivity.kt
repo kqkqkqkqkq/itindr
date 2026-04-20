@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,22 +23,32 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.rememberNavController
 import k.itindr.navigation.RootNavGraph
 import k.itindr.shared.ui.components.navbar.BottomNavigationBar
 import ru.k.core_navigation.navigation.Screen
 import ru.k.core_ui.theme.ITindrTheme
+import javax.inject.Inject
 
 class MainActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var viewModelFactory: ViewModelProvider.Factory
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         installSplashScreen()
         enableEdgeToEdge()
 
+        appComponent.inject(this)
+
         setContent {
-            ITindrTheme {
-                MainUi()
+            CompositionLocalProvider(LocalViewModelFactory provides viewModelFactory) {
+                ITindrTheme {
+                    MainUi()
+                }
             }
         }
     }
@@ -56,9 +67,9 @@ fun MainUi() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
             isBottomBarShow = when {
                 destination.hasRoute(Screen.Chat::class) ||
-                    destination.hasRoute(Screen.PeopleDetails::class) ||
-                    destination.hasRoute(Screen.Match::class) ||
-                    destination.hasRoute(Screen.EditProfile::class) -> false
+                        destination.hasRoute(Screen.PeopleDetails::class) ||
+                        destination.hasRoute(Screen.Match::class) ||
+                        destination.hasRoute(Screen.EditProfile::class) -> false
 
                 else -> true
             }
