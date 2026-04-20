@@ -58,4 +58,6 @@ dependencies {
     // Modules
     implementation(projects.coreUi)
     implementation(projects.coreNavigation)
+    // DateTime
+    implementation(libs.kotlinx.datetime)
 }

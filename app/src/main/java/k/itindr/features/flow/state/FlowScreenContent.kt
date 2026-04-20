@@ -34,7 +34,7 @@ fun FlowScreenContent(
         Column(
             modifier = Modifier
                 .padding(
-                    top = padding.calculateTopPadding(),
+                    top = padding.calculateTopPadding() + 8.dp,
                     bottom = 24.dp
                 )
                 .fillMaxSize(),

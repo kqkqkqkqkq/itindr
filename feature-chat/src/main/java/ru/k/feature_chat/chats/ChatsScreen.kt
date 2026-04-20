@@ -2,8 +2,13 @@ package ru.k.feature_chat.chats
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -15,51 +20,53 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import ru.k.core_ui.preview.ItindrPreview
 import ru.k.core_ui.theme.ITindrTheme
+import ru.k.feature_chat.chats.components.ChatItem
+import ru.k.feature_chat.chats.models.ChatUio
+import ru.k.feature_chat.mock.chat.ChatMockData
 
 @Composable
 fun ChatsScreen(onNavigateToChat: (Int) -> Unit) {
-    ChatScreenUi(onNavigateToChat)
+    val chats = ChatMockData.mockChats
+    ChatScreenUi(chats, onNavigateToChat)
 }
 
 @Composable
-fun ChatScreenUi(onNavigateToChat: (Int) -> Unit) {
-    val chats = (1..2)
+fun ChatScreenUi(
+    chats: List<ChatUio>,
+    onNavigateToChat: (Int) -> Unit
+) {
 
     Scaffold(
         containerColor = Color.Transparent,
-    ) { paddingValues ->
-        Column(
+    ) { padding ->
+        LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+                .padding(
+                    top = padding.calculateTopPadding() + 8.dp,
+                    start = 24.dp,
+                    end = 24.dp,
+                ),
+            horizontalAlignment = Alignment.Start,
+            verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            Text(
-                text = "Chats",
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.titleMedium
-            )
-            chats.forEach { id ->
-                Button(
-                    onClick = { onNavigateToChat(id) }
-                ) {
-                    Text(
-                        text = "Chat $id",
-                        color = MaterialTheme.colorScheme.onBackground,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                }
+            item {
+                Text(
+                    text = "Chats",
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.headlineLarge,
+                )
+            }
+            items(chats) { chat ->
+                ChatItem(
+                    chat = chat,
+                    onChatClick = { chat ->
+                        onNavigateToChat(chat.id)
+                    }
+                )
             }
         }
-    }
-}
-
-@Preview(showBackground = true, device = Devices.PIXEL_9)
-@Composable
-private fun ChatScreenUiPreview() {
-    ITindrTheme {
-        ChatScreenUi {}
     }
 }
