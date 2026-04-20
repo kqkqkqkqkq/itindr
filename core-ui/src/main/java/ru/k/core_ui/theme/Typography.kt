@@ -47,6 +47,12 @@ val Typography = Typography(
         fontSize = 16.sp,
         lineHeight = 20.sp,
     ),
+    bodySmall = TextStyle(
+        fontFamily = inter,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+    ),
     labelLarge = TextStyle(
         fontFamily = inter,
         fontWeight = FontWeight.Bold,

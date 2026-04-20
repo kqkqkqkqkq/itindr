@@ -8,9 +8,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.number
+import ru.k.feature_chat.util.formatForMessage
 
 @Composable
 fun TextContent(
@@ -27,13 +30,9 @@ fun TextContent(
     else MaterialTheme.colorScheme.surface
     val textColor = if (isOwnMessage) MaterialTheme.colorScheme.onPrimary
     else MaterialTheme.colorScheme.onSurface
+    val dateOrientation = if (isOwnMessage) Alignment.End else Alignment.Start
 
-    val hour = date.time.hour
-    val minute = date.time.minute
-    val day = date.day
-    val month = date.month.name
-    val year = date.year
-    val dateText = "$hour:$minute • $day $month $year"
+    val dateText = date.formatForMessage()
 
     Column(
         modifier = Modifier
@@ -48,9 +47,10 @@ fun TextContent(
         )
         Text(
             text = dateText,
-            color = textColor,
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(top = 4.dp, bottom = 12.dp, start = 16.dp, end = 16.dp),
+            color = textColor.copy(0.5f),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 4.dp, bottom = 12.dp, start = 16.dp, end = 16.dp)
+                .align(dateOrientation),
         )
     }
 }

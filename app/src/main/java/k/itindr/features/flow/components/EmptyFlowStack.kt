@@ -15,10 +15,7 @@ import k.itindr.R
 import k.itindr.features.flow.models.PersonUio
 
 @Composable
-fun EmptyFlowStack(
-    liked: List<PersonUio>,
-    disliked: List<PersonUio>,
-) {
+fun EmptyFlowStack() {
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -27,16 +24,6 @@ fun EmptyFlowStack(
         Text(
             text = stringResource(R.string.empty_flow_list),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(32.dp),
-        )
-        Text(
-            text = "People you like: ${liked.joinToString(", ") { it.name }}",
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(32.dp),
-        )
-        Text(
-            text = "People you dislike: ${disliked.joinToString(", ") { it.name }}",
-            style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(32.dp),
         )
     }

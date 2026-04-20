@@ -24,16 +24,19 @@ import ru.k.core_ui.preview.ItindrPreview
 import ru.k.core_ui.theme.ITindrTheme
 import ru.k.feature_chat.chats.components.ChatItem
 import ru.k.feature_chat.chats.models.ChatUio
+import ru.k.feature_chat.chats.models.UserUio
 import ru.k.feature_chat.mock.chat.ChatMockData
 
 @Composable
 fun ChatsScreen(onNavigateToChat: (Int) -> Unit) {
-    val chats = ChatMockData.mockChats
-    ChatScreenUi(chats, onNavigateToChat)
+    val chats = ChatMockData.mockChats + ChatMockData.mockChats
+    val currentUser = ChatMockData.currentUser
+    ChatScreenUi(currentUser, chats, onNavigateToChat)
 }
 
 @Composable
 fun ChatScreenUi(
+    currentUser: UserUio,
     chats: List<ChatUio>,
     onNavigateToChat: (Int) -> Unit
 ) {
@@ -62,6 +65,7 @@ fun ChatScreenUi(
             items(chats) { chat ->
                 ChatItem(
                     chat = chat,
+                    currentUser = currentUser,
                     onChatClick = { chat ->
                         onNavigateToChat(chat.id)
                     }

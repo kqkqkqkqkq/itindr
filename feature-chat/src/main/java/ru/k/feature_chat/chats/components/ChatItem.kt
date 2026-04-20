@@ -25,17 +25,21 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import ru.k.core_ui.preview.ItindrPreview
 import ru.k.core_ui.theme.ITindrTheme
+import ru.k.feature_chat.R
 import ru.k.feature_chat.chats.models.ChatUio
 import ru.k.feature_chat.chats.models.MessageContentUio
+import ru.k.feature_chat.chats.models.UserUio
 import ru.k.feature_chat.mock.chat.ChatMockData
 
 @Composable
 fun ChatItem(
     chat: ChatUio,
+    currentUser: UserUio,
     onChatClick: (ChatUio) -> Unit,
 ) {
 
-    val chatImage = chat.pictureResId ?: chat.users.first().avatarResId
+    val chatImage = chat.pictureResId ?: chat.users.firstOrNull { it.id != currentUser.id }?.avatarResId
+        ?: R.drawable.ic_camera
     val lastMessage = chat.messages.lastOrNull()
 
     Row(
@@ -99,7 +103,7 @@ private fun ChatItemPreview(
     @PreviewParameter(ChatPreviewProvider::class) chat: ChatUio,
 ) {
     ITindrTheme {
-        ChatItem(chat) {}
+        ChatItem(chat, ChatMockData.currentUser) {}
     }
 }
 

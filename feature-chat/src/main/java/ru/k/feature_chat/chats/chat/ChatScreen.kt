@@ -49,7 +49,7 @@ fun ChatScreen(
     onNavigateBack: () -> Unit,
 ) {
     val chat = ChatMockData.mockChats.first { it.id == id }
-    val currentUser = ChatMockData.mockUsers.first()
+    val currentUser = ChatMockData.currentUser
     ChatScreenUi(chat, currentUser, onNavigateBack)
 }
 

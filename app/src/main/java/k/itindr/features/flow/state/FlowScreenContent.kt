@@ -25,9 +25,6 @@ fun FlowScreenContent(
     onLike: (PersonUio) -> Unit,
     onDislike: (PersonUio) -> Unit,
 ) {
-    val liked = mutableListOf<PersonUio>()
-    val disliked = mutableListOf<PersonUio>()
-
     Scaffold(
         containerColor = Color.Transparent,
     ) { padding ->
@@ -53,7 +50,7 @@ fun FlowScreenContent(
                 onUserLike = onLike,
                 onUserDislike = onDislike,
                 onEmptyList = {
-                    EmptyFlowStack(liked = liked, disliked = disliked)
+                    EmptyFlowStack()
                 },
             )
         }

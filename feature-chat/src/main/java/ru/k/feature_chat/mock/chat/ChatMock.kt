@@ -1,5 +1,9 @@
 package ru.k.feature_chat.mock.chat
 
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.drawable.BitmapDrawable
+import androidx.core.content.ContextCompat
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -9,17 +13,21 @@ import ru.k.feature_chat.chats.models.ChatUio
 import ru.k.feature_chat.chats.models.MessageContentUio
 import ru.k.feature_chat.chats.models.MessageUio
 import ru.k.feature_chat.chats.models.UserUio
+import java.io.ByteArrayOutputStream
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
 object ChatMockData {
 
+    val image = byteArrayOf()
+
+    val currentUser = UserUio(
+        id = 1,
+        name = "Анна Иванова",
+        avatarResId = R.drawable.mock_portrait_1
+    )
     val mockUsers = listOf(
-        UserUio(
-            id = 1,
-            name = "Анна Иванова",
-            avatarResId = R.drawable.mock_portrait_1
-        ),
+        currentUser,
         UserUio(
             id = 2,
             name = "Петр Сидоров",
@@ -45,12 +53,12 @@ object ChatMockData {
     val mockChats = listOf(
         createChatUio(
             id = 1,
-            users = listOf(mockUsers[1], mockUsers[0]),
+            users = listOf(mockUsers[1], currentUser),
             messages = listOf(
                 createTextMessage(
                     id = 1,
                     chatId = 1,
-                    author = mockUsers[0],
+                    author = currentUser,
                     text = "Привет! Как дела?",
                     hoursAgo = 2
                 ),
@@ -61,18 +69,26 @@ object ChatMockData {
                     text = "Привет! Всё отлично, спасибо! Как твои дела?",
                     hoursAgo = 1
                 ),
+                createImageMessage(
+                    id = 129831,
+                    chatId = 1,
+                    author = currentUser,
+                    imageData = image,
+                    hoursAgo = 0,
+                ),
                 createTextMessage(
                     id = 3,
                     chatId = 1,
-                    author = mockUsers[0],
+                    author = currentUser,
                     text = "Тоже хорошо! Может встретимся на выходных?",
-                    hoursAgo = 0
+                    hoursAgo = 0,
+                    minutesAgo = 8,
                 )
             )
         ),
         createChatUio(
             id = 2,
-            users = listOf(mockUsers[2], mockUsers[0]),
+            users = listOf(mockUsers[2], currentUser),
             messages = listOf(
                 createTextMessage(
                     id = 4,
@@ -84,7 +100,7 @@ object ChatMockData {
                 createTextMessage(
                     id = 5,
                     chatId = 2,
-                    author = mockUsers[0],
+                    author = currentUser,
                     text = "Спасибо, посмотрю!",
                     daysAgo = 1
                 )
@@ -92,7 +108,7 @@ object ChatMockData {
         ),
         createChatUio(
             id = 3,
-            users = listOf(mockUsers[0], mockUsers[1], mockUsers[2], mockUsers[3]),
+            users = listOf(currentUser, mockUsers[1], mockUsers[2], mockUsers[3]),
             messages = listOf(
                 createTextMessage(
                     id = 6,
@@ -126,7 +142,7 @@ object ChatMockData {
         ),
         createChatUio(
             id = 4,
-            users = listOf(mockUsers[3], mockUsers[0]),
+            users = listOf(mockUsers[3], currentUser),
             messages = listOf(
                 createTextMessage(
                     id = 10,
@@ -139,7 +155,7 @@ object ChatMockData {
                 createTextMessage(
                     id = 11,
                     chatId = 4,
-                    author = mockUsers[0],
+                    author = currentUser,
                     text = "Звучит интересно! Давай встретимся во вторник в 15:00?",
                     daysAgo = 2
                 ),
@@ -153,7 +169,7 @@ object ChatMockData {
                 createTextMessage(
                     id = 13,
                     chatId = 4,
-                    author = mockUsers[0],
+                    author = currentUser,
                     text = "Кстати можно было бы сходить куда нибдуь поесть, ты не против?",
                     daysAgo = 1,
                     hoursAgo = 1,
@@ -169,12 +185,12 @@ object ChatMockData {
         ),
         createChatUio(
             id = 5,
-            users = listOf(mockUsers[4], mockUsers[0]),
+            users = listOf(mockUsers[4], currentUser),
             messages = emptyList()
         ),
         createChatUio(
             id = 6,
-            users = listOf(mockUsers[3], mockUsers[0]),
+            users = listOf(mockUsers[3], currentUser),
             messages = listOf(
                 createTextMessage(
                     id = 13,
@@ -264,5 +280,13 @@ object ChatMockData {
             sendAt = sendAt,
             content = listOf(MessageContentUio.Image(data = imageData))
         )
+    }
+
+    fun createImageByteArray(context: Context, drawableResId: Int): ByteArray {
+        val drawable = ContextCompat.getDrawable(context, drawableResId) ?: return byteArrayOf()
+        val bitmap = (drawable as? BitmapDrawable)?.bitmap ?: return byteArrayOf()
+        val stream = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+        return stream.toByteArray()
     }
 }
