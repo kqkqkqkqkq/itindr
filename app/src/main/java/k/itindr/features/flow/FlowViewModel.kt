@@ -3,14 +3,18 @@ package k.itindr.features.flow
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import k.itindr.domain.flow.usecase.GetPersonsUseCase
+import k.itindr.features.flow.mapper.toPersonUio
 import k.itindr.features.flow.models.PersonUio
 import k.itindr.utils.provider.DispatcherProvider
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class FlowViewModel @Inject constructor(
+    private val getPersonsUseCase: GetPersonsUseCase,
     private val dispatcherProvider: DispatcherProvider,
 ) : ViewModel() {
 
@@ -39,7 +43,16 @@ class FlowViewModel @Inject constructor(
 
     private fun loadPersons() {
         viewModelScope.launch(dispatcherProvider.default) {
-            Log.i("LOAD PERSONS", "load persons")
+            getPersonsUseCase()
+                .onSuccess { persons ->
+                    _state.emit(FlowState.Content(FlowContent(persons.map { it.toPersonUio() })))
+                }.onFailure { e ->
+                    Log.e("FlowViewModel", e.message ?: "Unknown error")
+                    when (e) {
+                        is CancellationException -> throw e
+                        else -> _state.emit(FlowState.Error(e.message))
+                    }
+                }
         }
     }
 }

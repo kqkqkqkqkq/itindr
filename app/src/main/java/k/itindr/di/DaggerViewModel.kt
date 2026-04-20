@@ -3,7 +3,6 @@ package k.itindr.di
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
-import k.itindr.LocalViewModelFactory
 
 @Composable
 inline fun <reified T : ViewModel> daggerViewModel(): T {

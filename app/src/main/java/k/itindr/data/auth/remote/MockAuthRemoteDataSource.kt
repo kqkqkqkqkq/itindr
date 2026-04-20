@@ -10,9 +10,9 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.collections.set
 
-class MockRemoteDataSource @Inject constructor(
+class MockAuthRemoteDataSource @Inject constructor(
     private val dispatcherProvider: DispatcherProvider,
-) : RemoteDataSource {
+) : AuthRemoteDataSource {
     override suspend fun login(loginRequest: LoginRequest): LoginResponse = withContext(dispatcherProvider.io) {
         val storedPassword = MockUsers.registeredUsers[loginRequest.email]
         if (storedPassword == loginRequest.password) {

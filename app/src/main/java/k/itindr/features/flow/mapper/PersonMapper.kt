@@ -3,7 +3,7 @@ package k.itindr.features.flow.mapper
 import k.itindr.domain.flow.models.Person
 import k.itindr.features.flow.models.PersonUio
 
-fun PersonUio.toPerson() = Person(
+internal fun PersonUio.toPerson() = Person(
     id = id,
     picture = picture,
     name = name,
@@ -12,7 +12,7 @@ fun PersonUio.toPerson() = Person(
     description = description,
 )
 
-fun Person.toPersonUio() = PersonUio(
+internal fun Person.toPersonUio() = PersonUio(
     id = id,
     picture = picture,
     name = name,

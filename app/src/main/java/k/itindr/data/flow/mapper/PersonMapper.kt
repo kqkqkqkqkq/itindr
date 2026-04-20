@@ -3,7 +3,7 @@ package k.itindr.data.flow.mapper
 import k.itindr.data.flow.remote.schemas.PersonDto
 import k.itindr.domain.flow.models.Person
 
-fun Person.toPersonDto() = PersonDto(
+internal fun Person.toPersonDto() = PersonDto(
     id = id,
     picture = picture,
     name = name,
@@ -13,7 +13,7 @@ fun Person.toPersonDto() = PersonDto(
 )
 
 // TODO("update mapper for business rules")
-fun PersonDto.toPerson() = Person(
+internal fun PersonDto.toPerson() = Person(
     id = id ?: -1,
     picture = picture ?: -1,
     name = name ?: "",

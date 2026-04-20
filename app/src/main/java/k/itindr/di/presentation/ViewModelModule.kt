@@ -29,5 +29,5 @@ interface ViewModelModule {
     fun bindFlowViewModel(flowViewModel: FlowViewModel): ViewModel
 
     @Binds
-    fun bindsDaggerViewModelFactory(daggerViewModelFactory: DaggerViewModelFactory): ViewModelProvider.Factory
+    fun bindDaggerViewModelFactory(daggerViewModelFactory: DaggerViewModelFactory): ViewModelProvider.Factory
 }

@@ -26,6 +26,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.rememberNavController
+import k.itindr.di.LocalViewModelFactory
 import k.itindr.navigation.RootNavGraph
 import k.itindr.shared.ui.components.navbar.BottomNavigationBar
 import ru.k.core_navigation.navigation.Screen

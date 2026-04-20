@@ -6,9 +6,9 @@ import k.itindr.data.auth.remote.schemas.response.LoginResponse
 import k.itindr.data.auth.remote.schemas.response.RegisterResponse
 import javax.inject.Inject
 
-class RemoteRemoteDataSourceImpl @Inject constructor(
+class RemoteAuthRemoteDataSourceImpl @Inject constructor(
 //    private val dispatcherProvider: DispatcherProvider,
-) : RemoteDataSource {
+) : AuthRemoteDataSource {
     override suspend fun login(loginRequest: LoginRequest): LoginResponse {
         TODO("Not yet implemented")
     }

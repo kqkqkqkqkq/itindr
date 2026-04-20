@@ -11,7 +11,9 @@ import k.itindr.di.domain.UseCaseModule
 import k.itindr.di.presentation.ViewModelModule
 import k.itindr.features.auth.login.LoginFragment
 import k.itindr.features.auth.register.RegisterFragment
+import javax.inject.Singleton
 
+@Singleton
 @Component(
     modules = [
         CoroutinesModule::class,

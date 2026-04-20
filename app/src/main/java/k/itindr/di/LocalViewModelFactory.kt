@@ -1,4 +1,4 @@
-package k.itindr
+package k.itindr.di
 
 import androidx.compose.runtime.compositionLocalOf
 import androidx.lifecycle.ViewModelProvider
