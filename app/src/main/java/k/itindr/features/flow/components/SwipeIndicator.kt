@@ -19,7 +19,7 @@ import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.WhiteColor
 
 @Composable
-fun SwipeIndicator(
+internal fun SwipeIndicator(
     verticalSwipeProgress: Float,
     swipeTarget: Float,
     modifier: Modifier = Modifier,

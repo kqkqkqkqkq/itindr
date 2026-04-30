@@ -1,19 +1,17 @@
 package k.itindr.features.flow
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import k.itindr.domain.flow.usecase.GetPersonsUseCase
 import k.itindr.features.flow.mapper.toPersonUio
 import k.itindr.features.flow.models.PersonUio
 import k.itindr.utils.provider.DispatcherProvider
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-class FlowViewModel @Inject constructor(
+internal class FlowViewModel @Inject constructor(
     private val getPersonsUseCase: GetPersonsUseCase,
     private val dispatcherProvider: DispatcherProvider,
 ) : ViewModel() {
@@ -31,13 +29,15 @@ class FlowViewModel @Inject constructor(
 
     private fun onLike(person: PersonUio) {
         viewModelScope.launch(dispatcherProvider.default) {
-            // TODO("add like logic")
+            val currentContent = (_state.value as FlowState.Content).content
+            _state.emit(FlowState.Content(currentContent.copy(currentIndex = currentContent.currentIndex + 1)))
         }
     }
 
     private fun onDislike(person: PersonUio) {
         viewModelScope.launch(dispatcherProvider.default) {
-            // TODO("add dislike logic")
+            val currentContent = (_state.value as FlowState.Content).content
+            _state.emit(FlowState.Content(currentContent.copy(currentIndex = currentContent.currentIndex + 1)))
         }
     }
 
@@ -47,11 +47,7 @@ class FlowViewModel @Inject constructor(
                 .onSuccess { persons ->
                     _state.emit(FlowState.Content(FlowContent(persons.map { it.toPersonUio() })))
                 }.onFailure { e ->
-                    Log.e("FlowViewModel", e.message ?: "Unknown error")
-                    when (e) {
-                        is CancellationException -> throw e
-                        else -> _state.emit(FlowState.Error(e.message))
-                    }
+                    _state.emit(FlowState.Error(e.message))
                 }
         }
     }

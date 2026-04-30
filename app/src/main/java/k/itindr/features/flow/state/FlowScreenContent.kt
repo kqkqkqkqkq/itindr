@@ -20,7 +20,7 @@ import k.itindr.features.flow.models.PersonUio
 import k.itindr.features.flow.components.EmptyFlowStack
 
 @Composable
-fun FlowScreenContent(
+internal fun FlowScreenContent(
     content: FlowContent,
     onLike: (PersonUio) -> Unit,
     onDislike: (PersonUio) -> Unit,
@@ -32,7 +32,7 @@ fun FlowScreenContent(
             modifier = Modifier
                 .padding(
                     top = padding.calculateTopPadding() + 8.dp,
-                    bottom = 24.dp
+                    bottom = 24.dp,
                 )
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -46,6 +46,7 @@ fun FlowScreenContent(
                     .padding(top = 8.dp),
             )
             FlowStack(
+                currentIndex = content.currentIndex,
                 users = content.persons,
                 onUserLike = onLike,
                 onUserDislike = onDislike,

@@ -58,6 +58,7 @@ dependencies {
     // Modules
     implementation(projects.coreUi)
     implementation(projects.coreNavigation)
+    implementation(projects.domainChat)
     // DateTime
     implementation(libs.kotlinx.datetime)
 }

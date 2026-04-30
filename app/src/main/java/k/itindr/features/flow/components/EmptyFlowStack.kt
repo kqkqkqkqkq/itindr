@@ -15,7 +15,7 @@ import k.itindr.R
 import k.itindr.features.flow.models.PersonUio
 
 @Composable
-fun EmptyFlowStack() {
+internal fun EmptyFlowStack() {
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,

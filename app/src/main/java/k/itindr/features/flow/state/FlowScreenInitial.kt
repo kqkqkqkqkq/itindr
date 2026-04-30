@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import k.itindr.shared.ui.components.skeleton.shimmerLoading
 
 @Composable
-fun FlowScreenInitial() {
+internal fun FlowScreenInitial() {
     Scaffold(
         containerColor = Color.Transparent,
     ) { padding ->

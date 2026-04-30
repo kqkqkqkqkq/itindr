@@ -48,7 +48,7 @@ import ru.k.core_ui.theme.RedColor
 import ru.k.core_ui.theme.WhiteColor
 
 @Composable
-fun FlowItem(
+internal fun FlowItem(
     currentUser: PersonUio,
     onLike: () -> Unit,
     onDislike: () -> Unit,

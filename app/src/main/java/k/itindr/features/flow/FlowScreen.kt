@@ -3,6 +3,7 @@ package k.itindr.features.flow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import k.itindr.di.daggerViewModel
 import k.itindr.features.flow.state.FlowScreenContent
 import k.itindr.features.flow.state.FlowScreenError
@@ -20,13 +21,22 @@ fun FlowScreen() {
 }
 
 @Composable
-fun FlowScreenUi(
+private fun FlowScreenUi(
     viewModel: FlowViewModel,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
 
     when (val currentState = state.value) {
-        is FlowState.Content -> FlowScreenContent(currentState.content, {}, {})
+        is FlowState.Content -> FlowScreenContent(
+            content = currentState.content,
+            onLike = { person ->
+                viewModel.onEvent(FlowEvent.OnLike(person))
+            },
+            onDislike = { person ->
+                viewModel.onEvent(FlowEvent.OnDislike(person))
+            },
+        )
+
         is FlowState.Error -> FlowScreenError(currentState.message, {})
         FlowState.Initial -> FlowScreenInitial()
         FlowState.Loading -> FlowScreenLoading()

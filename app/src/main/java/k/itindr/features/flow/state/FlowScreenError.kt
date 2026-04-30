@@ -19,7 +19,7 @@ import ru.k.core_ui.preview.ItindrPreview
 import ru.k.core_ui.theme.ITindrTheme
 
 @Composable
-fun FlowScreenError(
+internal fun FlowScreenError(
     error: String?,
     onDismiss: () -> Unit,
 ) {
