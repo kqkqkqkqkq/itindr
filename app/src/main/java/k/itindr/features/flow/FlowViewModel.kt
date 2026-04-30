@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-internal class FlowViewModel @Inject constructor(
+class FlowViewModel @Inject constructor(
     private val getPersonsUseCase: GetPersonsUseCase,
     private val dispatcherProvider: DispatcherProvider,
 ) : ViewModel() {
