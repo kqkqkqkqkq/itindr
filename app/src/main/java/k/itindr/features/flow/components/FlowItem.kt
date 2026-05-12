@@ -35,13 +35,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import k.itindr.R
-import k.itindr.features.flow.FlowScreenTestTag
-import k.itindr.mock.flow.PeopleUi
+import k.itindr.features.flow.models.PersonUio
 import k.itindr.shared.ui.components.card.SwipeCard
 import k.itindr.shared.ui.components.chip.InterestChip
 import ru.k.core_ui.theme.BlackColor
@@ -75,9 +73,7 @@ internal fun FlowItem(
     }
 
     SwipeCard(
-        modifier = Modifier
-            .padding(horizontal = 24.dp)
-            .testTag(FlowScreenTestTag.FLOW_ITEM_SWIPE_CARD),
+        modifier = Modifier.padding(horizontal = 24.dp),
         onSwipeRight = onLike,
         onSwipeLeft = onDislike,
     ) {
@@ -88,17 +84,14 @@ internal fun FlowItem(
                     detectVerticalDragGestures { _, dragAmount ->
                         offsetY += dragAmount
                     }
-                }
-                .testTag(FlowScreenTestTag.VERTICAL_SWIPE_CONTAINER),
+                },
         ) {
             // TODO(prod: pull image from real source)
             Image(
                 painter = painterResource(currentUser.picture),
                 contentDescription = "User portrait picture",
                 contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .testTag(FlowScreenTestTag.FLOW_ITEM_IMAGE),
+                modifier = Modifier.fillMaxSize(),
             )
             Box(
                 modifier = Modifier
@@ -140,10 +133,9 @@ internal fun FlowItem(
                     color = MaterialTheme.colorScheme.onBackground,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
-                    modifier = Modifier.testTag(FlowScreenTestTag.FLOW_ITEM_NAME),
                 )
                 FlowRow(
-                    modifier = Modifier.testTag(FlowScreenTestTag.FLOW_ITEM_INTERESTS),
+                    modifier = Modifier,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     itemVerticalAlignment = Alignment.Top,
@@ -159,8 +151,7 @@ internal fun FlowItem(
                         color = MaterialTheme.colorScheme.onBackground,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
-                            .heightIn(max = 256.dp)
-                            .testTag(FlowScreenTestTag.FLOW_ITEM_DESCRIPTION),
+                            .heightIn(max = 256.dp),
                     )
                 }
             }
@@ -179,8 +170,7 @@ internal fun FlowItem(
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .height(56.dp)
-                        .testTag(FlowScreenTestTag.FLOW_ITEM_DISLIKE_BUTTON),
+                        .height(56.dp),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_close),
@@ -197,8 +187,7 @@ internal fun FlowItem(
                     shape = CircleShape,
                     modifier = Modifier
                         .weight(1f)
-                        .height(56.dp)
-                        .testTag(FlowScreenTestTag.FLOW_ITEM_LIKE_BUTTON),
+                        .height(56.dp),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_heart),
