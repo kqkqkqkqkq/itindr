@@ -20,10 +20,9 @@ class AuthActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-//                .replace(R.id.fragment_container, StartFragment.newInstance())
-                // Replace fragment to about for create flow layout
-                .replace(R.id.fragment_container, AboutFragment.newInstance())
+            supportFragmentManager
+                .beginTransaction()
+                .add(R.id.fragment_container, StartFragment.newInstance())
                 .commit()
         }
     }
