@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/item_interest"
+    app:chipCornerRadius="16dp"
+    android:textSize="16sp"
+    android:fontFamily="@font/inter"
+    android:textFontWeight="700"
+    app:chipStartPadding="12dp"
+    app:chipEndPadding="12dp"
+    android:checkable="true"
+    app:chipStrokeWidth="0dp"
+    app:chipMinHeight="24dp"
+    android:alpha="1.0"
+    app:chipMinTouchTargetSize="24dp"
+    android:backgroundTint="@color/chip_background"
+    android:textColor="@color/chip_text"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+</com.google.android.material.chip.Chip>
