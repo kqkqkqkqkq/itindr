@@ -8,6 +8,11 @@ plugins {
 
 android {
     namespace = "k.itindr"
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     compileSdk {
         version = release(36)
     }
@@ -59,6 +64,7 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.activity)
     implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.compose.ui.tooling)
     // Navigation
     implementation(libs.androidx.navigation)
@@ -75,8 +81,11 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     // Testing
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.androidx.espresso.core)
+    debugImplementation(libs.androidx.ui.test.manifest)
     // Detekt
     detektPlugins(libs.detekt.formatting)
     detekt(libs.detekt.cli)
