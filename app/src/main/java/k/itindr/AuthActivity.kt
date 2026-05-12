@@ -5,7 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import k.itindr.databinding.ActivityAuthBinding
-import k.itindr.features.auth.start.StartFragment
+import k.itindr.features.about.AboutFragment
 
 class AuthActivity : AppCompatActivity() {
 

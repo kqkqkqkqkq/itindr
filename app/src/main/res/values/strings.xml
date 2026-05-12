@@ -16,11 +16,13 @@
     <string name="start_text">You will find someone who will review your code</string>
     <string name="save">Save</string>
 
-    <!--  Content description  -->
     <string name="back_button_register_content_description">back button register screen</string>
     <string name="back_button_login_content_description">back button login screen</string>
     <string name="register_button_register_content_description">register button register screen</string>
     <string name="register_button_start_content_description">register button start screen</string>
     <string name="login_button_login_content_description">login button login screen</string>
     <string name="login_button_start_content_description">login button start screen</string>
+    
+    <string name="snackbar_max_interests">Cannot select more than %d interests</string>
+    <string name="snackbar_action_text">Ok</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import k.itindr.R
 import k.itindr.databinding.FragmentLoginBinding
+import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
