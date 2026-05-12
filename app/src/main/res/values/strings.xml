@@ -15,4 +15,7 @@
 
     <string name="start_text">You will find someone who will review your code</string>
     <string name="save">Save</string>
+
+    <string name="snackbar_max_interests">Cannot select more than %d interests</string>
+    <string name="snackbar_action_text">Ok</string>
 </resources>
