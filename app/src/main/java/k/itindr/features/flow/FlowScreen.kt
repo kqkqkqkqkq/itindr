@@ -43,11 +43,6 @@ import kotlinx.coroutines.delay
 fun FlowScreen() {
     val viewModel = daggerViewModel<FlowViewModel>()
 
-    LaunchedEffect(Unit) {
-        delay(3000)
-        isLoading = false
-    }
-
     Scaffold(
         containerColor = Color.Transparent,
     ) { paddingValues ->

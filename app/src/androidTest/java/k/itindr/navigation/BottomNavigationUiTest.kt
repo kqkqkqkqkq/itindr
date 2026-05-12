@@ -15,13 +15,13 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+@OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 internal class BottomNavigationUiTest {
 
     @get:Rule
     val activityRule = createAndroidComposeRule<MainActivity>()
 
-    @OptIn(ExperimentalTestApi::class)
     @Test
     fun testBottomNavigation() {
         with(activityRule) {
