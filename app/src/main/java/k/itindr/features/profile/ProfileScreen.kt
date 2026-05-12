@@ -15,7 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import k.itindr.theme.ITindrTheme
+import ru.k.core_ui.theme.ITindrTheme
 
 @Composable
 fun ProfileScreen(onEditNavigate: () -> Unit) {

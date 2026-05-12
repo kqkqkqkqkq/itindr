@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import k.itindr.navigation.Screen
+import ru.k.core_navigation.navigation.Screen
 
 @Composable
 fun BottomNavigationBar(navController: NavHostController) {

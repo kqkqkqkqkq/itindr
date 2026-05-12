@@ -1,3 +1,5 @@
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
 pluginManagement {
     repositories {
         google {
@@ -21,4 +23,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "itindr"
 include(":app")
- 
+include(":feature-chat")
+include(":core-ui")
+include(":domain-chat")
+include(":data-chat")
+include(":core-navigation")

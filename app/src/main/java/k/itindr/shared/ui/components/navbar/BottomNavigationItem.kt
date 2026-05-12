@@ -27,7 +27,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
-import k.itindr.navigation.BottomNavigationScreen
+import ru.k.core_navigation.navigation.BottomNavigationScreen
 
 @Composable
 fun BottomNavigationItem(

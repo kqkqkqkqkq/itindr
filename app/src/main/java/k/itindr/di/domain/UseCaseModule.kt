@@ -7,6 +7,8 @@ import k.itindr.domain.auth.usecase.LoginUseCase
 import k.itindr.domain.auth.usecase.RegisterUseCase
 import k.itindr.domain.auth.usecase.ValidateLoginFormUseCase
 import k.itindr.domain.auth.usecase.ValidateRegisterFormUseCase
+import k.itindr.domain.flow.FlowRepository
+import k.itindr.domain.flow.usecase.GetPersonsUseCase
 
 @Module
 class UseCaseModule {
@@ -22,4 +24,7 @@ class UseCaseModule {
 
     @Provides
     fun provideRegisterUseCase(authRepository: AuthRepository) = RegisterUseCase(authRepository)
+
+    @Provides
+    fun provideGetPersonsUseCase(flowRepository: FlowRepository) = GetPersonsUseCase(flowRepository)
 }

@@ -15,11 +15,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import k.itindr.theme.BlackColor
-import k.itindr.theme.WhiteColor
+import ru.k.core_ui.theme.BlackColor
+import ru.k.core_ui.theme.WhiteColor
 
 @Composable
-fun SwipeIndicator(
+internal fun SwipeIndicator(
     verticalSwipeProgress: Float,
     swipeTarget: Float,
     modifier: Modifier = Modifier,

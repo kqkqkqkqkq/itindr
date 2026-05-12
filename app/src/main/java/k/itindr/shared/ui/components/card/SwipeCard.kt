@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import k.itindr.theme.GreenColor
-import k.itindr.theme.RedColor
+import ru.k.core_ui.theme.GreenColor
+import ru.k.core_ui.theme.RedColor
 
 @Composable
 inline fun SwipeCard(

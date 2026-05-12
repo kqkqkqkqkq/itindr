@@ -14,13 +14,13 @@ android {
     }
 
     compileSdk {
-        version = release(36)
+        version = release(libs.versions.compileSdk.get().toInt())
     }
 
     defaultConfig {
         applicationId = "k.itindr"
-        minSdk = 28
-        targetSdk = 36
+        minSdk = libs.versions.minSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
 
@@ -64,7 +64,6 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.activity)
     implementation(libs.compose.ui.tooling.preview)
-    implementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.compose.ui.tooling)
     // Navigation
     implementation(libs.androidx.navigation)
@@ -90,4 +89,8 @@ dependencies {
     detektPlugins(libs.detekt.formatting)
     detekt(libs.detekt.cli)
     detekt(libs.detekt.rules.compose)
+    // Modules
+    implementation(projects.featureChat)
+    implementation(projects.coreUi)
+    implementation(projects.coreNavigation)
 }

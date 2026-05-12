@@ -24,6 +24,8 @@
     <string name="chats_screen_name">Chats</string>
     <string name="profile_screen_name">Profile</string>
 
+    <string name="refresh">Try to refresh</string>
+
     <string name="empty_flow_list">Have you looked at all the candidates</string>
 
     <string name="error_unknown">Unknown error</string>

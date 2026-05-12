@@ -2,8 +2,11 @@ package k.itindr.di.data
 
 import dagger.Binds
 import dagger.Module
-import k.itindr.data.auth.remote.MockRemoteDataSource
-import k.itindr.data.auth.remote.RemoteDataSource
+import k.itindr.data.auth.remote.MockAuthRemoteDataSource
+import k.itindr.data.auth.remote.AuthRemoteDataSource
+import k.itindr.data.flow.remote.FlowRemoteDataSource
+import k.itindr.data.flow.remote.FlowRemoteDataSourceImpl
+import javax.inject.Singleton
 
 @Module
 interface DataSourceModule {
@@ -13,5 +16,10 @@ interface DataSourceModule {
 //    fun bindDataSource(dataSource: RemoteRemoteDataSourceImpl): RemoteDataSource
 
     @Binds
-    fun bindDataSource(dataSource: MockRemoteDataSource): RemoteDataSource
+    @Singleton
+    fun bindAuthDataSource(dataSource: MockAuthRemoteDataSource): AuthRemoteDataSource
+
+    @Binds
+    @Singleton
+    fun bindFlowDataSource(dataSource : FlowRemoteDataSourceImpl): FlowRemoteDataSource
 }

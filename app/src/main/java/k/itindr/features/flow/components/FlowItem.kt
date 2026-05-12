@@ -44,14 +44,14 @@ import k.itindr.features.flow.FlowScreenTestTag
 import k.itindr.mock.flow.PeopleUi
 import k.itindr.shared.ui.components.card.SwipeCard
 import k.itindr.shared.ui.components.chip.InterestChip
-import k.itindr.theme.BlackColor
-import k.itindr.theme.GreenColor
-import k.itindr.theme.RedColor
-import k.itindr.theme.WhiteColor
+import ru.k.core_ui.theme.BlackColor
+import ru.k.core_ui.theme.GreenColor
+import ru.k.core_ui.theme.RedColor
+import ru.k.core_ui.theme.WhiteColor
 
 @Composable
-fun FlowItem(
-    currentUser: PeopleUi,
+internal fun FlowItem(
+    currentUser: PersonUio,
     onLike: () -> Unit,
     onDislike: () -> Unit,
 ) {

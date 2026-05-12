@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,35 +19,34 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import k.itindr.R
+import k.itindr.di.daggerViewModel
+import k.itindr.features.flow.components.EmptyFlowStack
 import k.itindr.features.flow.components.FlowItemSkeleton
 import k.itindr.features.flow.components.FlowStack
+import k.itindr.features.flow.state.FlowScreenContent
+import k.itindr.features.flow.state.FlowScreenError
+import k.itindr.features.flow.state.FlowScreenInitial
+import k.itindr.features.flow.state.FlowScreenLoading
 import k.itindr.mock.flow.FlowMock
 import k.itindr.mock.flow.PeopleUi
 import k.itindr.theme.ITindrTheme
+import kotlinx.coroutines.delay
 
 @Composable
 fun FlowScreen() {
-    FlowScreenUi()
-}
+    val viewModel = daggerViewModel<FlowViewModel>()
 
-@Composable
-fun FlowScreenUi() {
-    var isLoading by remember { mutableStateOf(false) }
-
-    val liked = mutableListOf<PeopleUi>()
-    val disliked = mutableListOf<PeopleUi>()
-
-//    LaunchedEffect(Unit) {
-//        delay(3000)
-//        isLoading = false
-//    }
+    LaunchedEffect(Unit) {
+        delay(3000)
+        isLoading = false
+    }
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -55,10 +55,9 @@ fun FlowScreenUi() {
             modifier = Modifier
                 .padding(
                     top = paddingValues.calculateTopPadding(),
-                    bottom = 24.dp,
+                    bottom = 24.dp
                 )
-                .fillMaxSize()
-                .testTag(FlowScreenTestTag.MAIN_CONTAINER),
+                .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
@@ -67,8 +66,7 @@ fun FlowScreenUi() {
                 contentDescription = "Application logo",
                 modifier = Modifier
                     .size(120.dp, 48.dp)
-                    .padding(top = 8.dp)
-                    .testTag(FlowScreenTestTag.APPLICATION_LOGO_IMAGE),
+                    .padding(top = 8.dp),
             )
             if (isLoading) {
                 FlowItemSkeleton()
@@ -91,37 +89,24 @@ fun FlowScreenUi() {
 }
 
 @Composable
-fun EmptyFlowStack(
-    liked: List<PeopleUi>,
-    disliked: List<PeopleUi>,
+private fun FlowScreenUi(
+    viewModel: FlowViewModel,
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.empty_flow_list),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(32.dp),
-        )
-        Text(
-            text = "People you like: ${liked.joinToString(", ") { it.name }}",
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(32.dp),
-        )
-        Text(
-            text = "People you dislike: ${disliked.joinToString(", ") { it.name }}",
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(32.dp),
-        )
-    }
-}
+    val state = viewModel.state.collectAsStateWithLifecycle()
 
-@Preview(showBackground = true, device = Devices.PIXEL_9)
-@Composable
-private fun FlowScreenUiPreview() {
-    ITindrTheme {
-        FlowScreenUi()
+    when (val currentState = state.value) {
+        is FlowState.Content -> FlowScreenContent(
+            content = currentState.content,
+            onLike = { person ->
+                viewModel.onEvent(FlowEvent.OnLike(person))
+            },
+            onDislike = { person ->
+                viewModel.onEvent(FlowEvent.OnDislike(person))
+            },
+        )
+
+        is FlowState.Error -> FlowScreenError(currentState.message, {})
+        FlowState.Initial -> FlowScreenInitial()
+        FlowState.Loading -> FlowScreenLoading()
     }
 }
