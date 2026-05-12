@@ -20,8 +20,9 @@ class AuthActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, StartFragment())
+            supportFragmentManager
+                .beginTransaction()
+                .add(R.id.fragment_container, StartFragment.newInstance())
                 .commit()
         }
     }
