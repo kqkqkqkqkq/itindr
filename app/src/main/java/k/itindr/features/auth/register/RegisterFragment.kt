@@ -67,6 +67,15 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         setupButtons()
     }
 
+    private fun onError(message: String?) {
+        Toast.makeText(
+            requireContext(),
+            message ?: getString(R.string.error_unknown),
+            Toast.LENGTH_LONG
+        ).show()
+    }
+
+
     private fun setupPadding() {
         val mask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
         binding.registerText.doOnApplyWindowInset { v, insets, initialPadding ->
@@ -97,6 +106,8 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
     }
 
     private fun navigateToAbout() {
+
+    }
     private fun setupEmailEditText(email: String?, onEditEmail: (String) -> Unit) {
         binding.emailEditText.setText(email.orEmpty())
         binding.emailEditText.addTextChangedListener { email ->

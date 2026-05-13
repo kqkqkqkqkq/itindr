@@ -29,6 +29,16 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
 
     private val binding by FragmentViewBindingDelegate(FragmentLoginBinding::bind)
 
+    lateinit var vm: LoginViewModel
+
+    @Inject
+    lateinit var viewModelFactory: ViewModelProvider.Factory
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        requireContext().appComponent.inject(this)
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 

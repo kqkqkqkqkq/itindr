@@ -89,4 +89,8 @@ dependencies {
     detektPlugins(libs.detekt.formatting)
     detekt(libs.detekt.cli)
     detekt(libs.detekt.rules.compose)
+    // Modules
+    implementation(projects.featureChat)
+    implementation(projects.coreUi)
+    implementation(projects.coreNavigation)
 }
