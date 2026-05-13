@@ -31,11 +31,11 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
     }
 
     private fun setupPadding() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
-            val mask =
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
-            val bars = insets.getInsets(mask)
-            binding.saveButton.updatePadding(bottom = bars.bottom)
+            )
+            v.updatePadding(bottom = bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
     }
