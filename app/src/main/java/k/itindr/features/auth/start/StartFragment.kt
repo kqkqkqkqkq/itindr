@@ -93,7 +93,8 @@ class StartFragment : Fragment(R.layout.fragment_start) {
                 R.anim.slide_in_left,
                 R.anim.slide_out_right,
             )
-            .replace(R.id.fragment_container, fragment)
+            .add(R.id.fragment_container, fragment)
+//            .replace(R.id.fragment_container, fragment)
             .addToBackStack(tag)
             .commit()
     }

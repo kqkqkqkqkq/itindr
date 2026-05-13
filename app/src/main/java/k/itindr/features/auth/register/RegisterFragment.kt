@@ -65,24 +65,6 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
     private fun onContent(registerForm: RegisterFormUio) {
         setupPadding()
         setupButtons()
-        setupEmailEditText(registerForm.email) { email ->
-            vm.updateEmail(email)
-        }
-        setupPasswordEditText(registerForm.password) { password ->
-            vm.updatePassword(password)
-        }
-        setupRepeatPasswordEditText(registerForm.repeatPassword) { repeatPassword ->
-            vm.updateRepeatPassword(repeatPassword)
-        }
-    }
-
-    private fun onError(message: String?) {
-        Toast.makeText(
-            requireContext(),
-            message ?: getString(R.string.error_unknown),
-            Toast.LENGTH_LONG
-        )
-            .show()
     }
 
     private fun setupPadding() {
@@ -103,16 +85,18 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.registerButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
+            navigateToAbout()
             vm.register(RegisterFormUio(vm.email, vm.password, vm.repeatPassword)) {
                 navigateTo(AboutFragment.newInstance(), AboutFragment.TAG)
             }
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateTo(StartFragment.newInstance(), StartFragment.TAG)
+            parentFragmentManager.popBackStack()
         }
     }
 
+    private fun navigateToAbout() {
     private fun setupEmailEditText(email: String?, onEditEmail: (String) -> Unit) {
         binding.emailEditText.setText(email.orEmpty())
         binding.emailEditText.addTextChangedListener { email ->
@@ -143,8 +127,8 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
                 R.anim.slide_in_left,
                 R.anim.slide_out_right,
             )
-            .replace(R.id.fragment_container, fragment)
-            .addToBackStack(tag)
+            .add(R.id.fragment_container, AboutFragment.newInstance())
+            .addToBackStack(AboutFragment.TAG)
             .commit()
     }
 

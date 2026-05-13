@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:paddingBottom="24dp"
+    android:background="?attr/background"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".features.auth.login.LoginFragment">
 
@@ -105,6 +106,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/login_button"
+        android:contentDescription="@string/login_button_login_content_description"
         style="@style/PrimaryButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -117,6 +119,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/back_button"
+        android:contentDescription="@string/back_button_login_content_description"
         style="@style/SecondaryButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
