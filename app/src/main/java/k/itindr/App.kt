@@ -22,6 +22,9 @@ class App : Application() {
     }
 }
 
+/**
+ * Расширение для получение компонента
+ */
 val Context.appComponent: AppComponent
     get() = when (this) {
         is App -> this.appComponent

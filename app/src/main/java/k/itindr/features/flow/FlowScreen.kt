@@ -12,6 +12,7 @@ import k.itindr.features.flow.state.FlowScreenLoading
 
 @Composable
 fun FlowScreen() {
+    // Использование DI внутри Compose
     val viewModel = daggerViewModel<FlowViewModel>()
 
     LaunchedEffect(Unit) {

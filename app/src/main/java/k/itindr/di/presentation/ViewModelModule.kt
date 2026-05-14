@@ -10,6 +10,9 @@ import k.itindr.features.auth.login.LoginViewModel
 import k.itindr.features.auth.register.RegisterViewModel
 import k.itindr.features.flow.FlowViewModel
 
+/**
+ * Модуль для viewModel
+ */
 @Module
 interface ViewModelModule {
 

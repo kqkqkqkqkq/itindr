@@ -13,6 +13,9 @@ import k.itindr.features.auth.login.LoginFragment
 import k.itindr.features.auth.register.RegisterFragment
 import javax.inject.Singleton
 
+/**
+ * Можно было разделить на сабкомпоненты, но тогда увеличивается Couping и становится сложнее тестировать
+ */
 @Singleton
 @Component(
     modules = [

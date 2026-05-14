@@ -29,6 +29,7 @@ import javax.inject.Inject
 class RegisterFragment : Fragment(R.layout.fragment_register) {
     private val binding by FragmentViewBindingDelegate(FragmentRegisterBinding::bind)
 
+    // Использование DI внутри фрагмента
     lateinit var vm: RegisterViewModel
 
     @Inject
