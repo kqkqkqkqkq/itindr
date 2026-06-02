@@ -8,6 +8,9 @@ import k.itindr.domain.auth.AuthRepository
 import k.itindr.domain.flow.FlowRepository
 import javax.inject.Singleton
 
+/**
+ * Модуль для репозиториев
+ */
 @Module
 interface RepositoryModule {
 

@@ -10,6 +10,9 @@ import k.itindr.domain.auth.usecase.ValidateRegisterFormUseCase
 import k.itindr.domain.flow.FlowRepository
 import k.itindr.domain.flow.usecase.GetPersonsUseCase
 
+/**
+ * Модуль для useCase
+ */
 @Module
 class UseCaseModule {
 
