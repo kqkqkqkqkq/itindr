@@ -1,0 +1,60 @@
+package k.itindr.di.api
+
+import dagger.Module
+import dagger.Provides
+import k.itindr.BuildConfig
+import k.itindr.api.RetrofitClient
+import k.itindr.api.auth.AuthApi
+import kotlinx.serialization.json.Json
+import okhttp3.OkHttpClient
+import java.util.concurrent.TimeUnit
+import javax.inject.Named
+import javax.inject.Singleton
+
+@Module
+interface ApiModule {
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(): OkHttpClient = OkHttpClient.Builder()
+        .connectTimeout(30L, TimeUnit.SECONDS)
+        .readTimeout(30L, TimeUnit.SECONDS)
+        .writeTimeout(30L, TimeUnit.SECONDS)
+        .build()
+
+    @Provides
+    @Singleton
+    fun provideJson(): Json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+        encodeDefaults = true
+        explicitNulls = false
+        coerceInputValues = true
+    }
+
+    @Provides
+    @Singleton
+    @Named(ITINDR_API_BASE_URL)
+    fun provideBaseUrl(): String = BuildConfig.ITINDR_API_BASE_URL
+
+    @Provides
+    @Singleton
+    fun provideRetrofitClient(
+        json: Json,
+        okHttpClient: OkHttpClient,
+        @Named(ITINDR_API_BASE_URL) baseUrl: String
+    ): RetrofitClient = RetrofitClient(
+        json = json,
+        okHttpClient = okHttpClient,
+        baseUrl = baseUrl,
+    )
+
+    @Provides
+    @Singleton
+    fun provideAuthApi(retrofitClient: RetrofitClient): AuthApi = retrofitClient.authApi
+
+
+    companion object {
+        const val ITINDR_API_BASE_URL = "ITINDR_API_BASE_URL"
+    }
+}

@@ -25,6 +25,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "ITINDR_API_BASE_URL", "\"http://158.160.26.231:18080/itindr/api/mobile\"")
     }
 
     buildTypes {
@@ -43,6 +45,7 @@ android {
     buildFeatures {
         compose = true
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -69,6 +72,11 @@ dependencies {
     implementation(libs.androidx.navigation)
     // Serialization
     implementation(libs.kotlinx.serialization)
+    // Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.kotlinx.serialization.json.converter)
+    // DataStore
+    implementation(libs.datastore.preferences)
     // DI
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)

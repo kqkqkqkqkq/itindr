@@ -26,6 +26,10 @@ composeBom = "2026.03.00"
 composeActivity = "1.13.0"
 # Serialization
 kotlinxSerialization = "1.10.0"
+kotlinSerialization = "2.2.20"
+# Retrofit
+retrofit = "3.0.0"
+retrofit2KotlinxSerializationConverter = "1.0.0"
 # Navigation
 navigation = "2.9.7"
 # Detekt
@@ -36,6 +40,9 @@ dagger = "2.59.2"
 javaxInject = "1"
 kotlinxDatetime = "0.7.1"
 ksp = "2.3.4"
+# DataStore
+datastore = "1.1.7"
+
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -64,6 +71,12 @@ compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
 # Serialization
 kotlinx-serialization = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+kotlinx-serialization-json-converter = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter", version.ref = "retrofit2KotlinxSerializationConverter" }
+# Retrofit
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit"}
+# DataStore
+datastore = { module = "androidx.datastore:datastore", version.ref = "datastore" }
+datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 # Detekt
 detekt-rules-compose = { module = "ru.kode:detekt-rules-compose", version.ref = "detektCompose" }
 detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }

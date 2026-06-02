@@ -8,9 +8,6 @@ import k.itindr.data.flow.remote.FlowRemoteDataSource
 import k.itindr.data.flow.remote.FlowRemoteDataSourceImpl
 import javax.inject.Singleton
 
-/**
- * Модуль для источников данных
- */
 @Module
 interface DataSourceModule {
 
