@@ -7,6 +7,7 @@ import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.Toast
 import androidx.compose.runtime.snapshots.Snapshot.Companion.observe
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
@@ -15,6 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.snackbar.Snackbar
 import k.itindr.R
 import k.itindr.appComponent
 import k.itindr.databinding.FragmentRegisterBinding
@@ -77,11 +79,17 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
     }
 
     private fun onError(message: String?) {
-        Toast.makeText(
-            requireContext(),
+        Snackbar.make(
+            requireView(),
             message ?: getString(R.string.error_unknown),
-            Toast.LENGTH_LONG
-        ).show()
+            Snackbar.LENGTH_SHORT,
+        )
+            .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
+            .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+            .setAction(getString(R.string.snackbar_action_text)) { }
+            .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+            .setAnchorView(binding.backButton)
+            .show()
     }
 
 

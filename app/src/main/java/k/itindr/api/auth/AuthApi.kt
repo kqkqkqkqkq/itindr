@@ -1,6 +1,5 @@
 package k.itindr.api.auth
 
-import k.itindr.api.ApiResult
 import k.itindr.api.auth.schema.request.LoginRequestDto
 import k.itindr.api.auth.schema.request.RefreshRequestDto
 import k.itindr.api.auth.schema.request.RegisterRequestDto

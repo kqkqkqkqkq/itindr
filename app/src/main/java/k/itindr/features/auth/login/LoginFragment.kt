@@ -8,6 +8,7 @@ import android.util.Log.v
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
@@ -16,6 +17,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.snackbar.Snackbar
 import k.itindr.MainActivity
 import k.itindr.R
 import k.itindr.appComponent
@@ -76,7 +78,17 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
     }
 
     private fun onError(message: String?) {
-        Toast.makeText(requireContext(), message ?: getString(R.string.error_unknown), Toast.LENGTH_LONG).show()
+        Snackbar.make(
+            requireView(),
+            message ?: getString(R.string.error_unknown),
+            Snackbar.LENGTH_SHORT,
+        )
+            .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
+            .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+            .setAction(getString(R.string.snackbar_action_text)) { }
+            .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+            .setAnchorView(binding.backButton)
+            .show()
     }
 
     private fun setupPadding() {
