@@ -14,8 +14,8 @@ internal fun Person.toPersonDto() = PersonDto(
 
 // TODO("update mapper for business rules")
 internal fun PersonDto.toPerson() = Person(
-    id = id ?: -1,
-    picture = picture ?: -1,
+    id = id.orEmpty(),
+    picture = picture.orEmpty(),
     name = name ?: "",
     isLiked = isLiked,
     interests = interests,

@@ -39,17 +39,11 @@ class AuthActivity : AppCompatActivity() {
                             .commit()
                     }
                 } else {
-//                    val intent = Intent(this@AuthActivity, MainActivity::class.java).apply {
-//                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-//                    }
-//                    startActivity(intent)
-//                    finish()
-                    if (savedInstanceState == null) {
-                        supportFragmentManager
-                            .beginTransaction()
-                            .add(R.id.fragment_container, StartFragment.newInstance())
-                            .commit()
+                    val intent = Intent(this@AuthActivity, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     }
+                    startActivity(intent)
+                    finish()
                 }
             }
         }

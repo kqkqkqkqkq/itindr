@@ -77,6 +77,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json.converter)
     // DataStore
     implementation(libs.datastore.preferences)
+    // Coil
+    implementation(libs.bundles.coil)
     // DI
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)

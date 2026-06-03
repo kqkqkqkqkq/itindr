@@ -38,6 +38,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import k.itindr.R
 import k.itindr.features.flow.models.PersonUio
 import k.itindr.shared.ui.components.card.SwipeCard
@@ -86,13 +87,18 @@ internal fun FlowItem(
                     }
                 },
         ) {
-            // TODO(prod: pull image from real source)
-            Image(
-                painter = painterResource(currentUser.picture),
+            AsyncImage(
+                model = currentUser.picture,
                 contentDescription = "User portrait picture",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )
+//            Image(
+//                painter = painterResource(currentUser.picture),
+//                contentDescription = "User portrait picture",
+//                contentScale = ContentScale.Crop,
+//                modifier = Modifier.fillMaxSize(),
+//            )
             Box(
                 modifier = Modifier
                     .fillMaxSize()

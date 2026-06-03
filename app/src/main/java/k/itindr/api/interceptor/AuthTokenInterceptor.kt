@@ -40,27 +40,23 @@ class AuthInterceptor @Inject constructor(
             val result = runBlocking {
                 authApi.get().refresh(RefreshRequestDto(refreshToken))
             }
+            if (result.isSuccessful) {
+                val newTokenDso = result.body()?.toTokenDso()
+                runBlocking {
+                    tokenStore.tokenStore.updateData { newTokenDso ?: TokenDso() }
+                }
 
-//            when (result) {
-//                is ApiResult.Success -> {
-//                    val newTokenDso = result.data.toTokenDso()
-//                    runBlocking {
-//                        tokenStore.tokenStore.updateData { newTokenDso }
-//                    }
-//
-//                    val newRequest = chain.request().newBuilder()
-//                        .header("Authorization", "Bearer ${newTokenDso.accessToken}")
-//                        .build()
-//                    return chain.proceed(newRequest)
-//                }
-//                is ApiResult.Error -> {
-//                    runBlocking {
-//                        tokenStore.tokenStore.updateData {
-//                            TokenDso()
-//                        }
-//                    }
-//                }
-//            }
+                val newRequest = chain.request().newBuilder()
+                    .header("Authorization", "Bearer ${newTokenDso?.accessToken}")
+                    .build()
+                return chain.proceed(newRequest)
+            } else {
+                runBlocking {
+                    tokenStore.tokenStore.updateData {
+                        TokenDso()
+                    }
+                }
+            }
         }
 
         return response
