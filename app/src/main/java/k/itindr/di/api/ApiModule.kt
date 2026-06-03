@@ -5,6 +5,7 @@ import dagger.Provides
 import k.itindr.BuildConfig
 import k.itindr.api.RetrofitClient
 import k.itindr.api.auth.AuthApi
+import k.itindr.api.interceptor.AuthInterceptor
 import k.itindr.api.user.UserApi
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
@@ -13,14 +14,17 @@ import javax.inject.Named
 import javax.inject.Singleton
 
 @Module
-interface ApiModule {
+class ApiModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient = OkHttpClient.Builder()
+    fun provideOkHttpClient(
+        authInterceptor: AuthInterceptor,
+    ): OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(30L, TimeUnit.SECONDS)
         .readTimeout(30L, TimeUnit.SECONDS)
         .writeTimeout(30L, TimeUnit.SECONDS)
+        .addInterceptor(authInterceptor)
         .build()
 
     @Provides

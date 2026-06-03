@@ -3,7 +3,9 @@ package k.itindr.di
 import android.content.Context
 import dagger.BindsInstance
 import dagger.Component
+import k.itindr.AuthActivity
 import k.itindr.MainActivity
+import k.itindr.di.api.ApiModule
 import k.itindr.di.common.CoroutinesModule
 import k.itindr.di.data.DataSourceModule
 import k.itindr.di.data.RepositoryModule
@@ -13,12 +15,11 @@ import k.itindr.features.auth.login.LoginFragment
 import k.itindr.features.auth.register.RegisterFragment
 import javax.inject.Singleton
 
-/**
- * Можно было разделить на сабкомпоненты, но тогда увеличивается Couping и становится сложнее тестировать
- */
 @Singleton
 @Component(
     modules = [
+        ApiModule::class,
+//        DatastoreModule::class,
         CoroutinesModule::class,
         DataSourceModule::class,
         RepositoryModule::class,
@@ -31,6 +32,7 @@ interface AppComponent {
     fun inject(loginFragment: LoginFragment)
     fun inject(registerFragment: RegisterFragment)
     fun inject(activity: MainActivity)
+    fun inject(activity: AuthActivity)
 
     @Component.Factory
     interface Factory {

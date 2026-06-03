@@ -46,7 +46,6 @@ class MainActivity : AppCompatActivity() {
         appComponent.inject(this)
 
         setContent {
-            // Провайдер для viewModelFactory
             CompositionLocalProvider(LocalViewModelFactory provides viewModelFactory) {
                 ITindrTheme {
                     MainUi()

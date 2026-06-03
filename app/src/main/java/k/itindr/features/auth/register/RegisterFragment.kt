@@ -29,7 +29,6 @@ import javax.inject.Inject
 class RegisterFragment : Fragment(R.layout.fragment_register) {
     private val binding by FragmentViewBindingDelegate(FragmentRegisterBinding::bind)
 
-    // Использование DI внутри фрагмента
     lateinit var vm: RegisterViewModel
 
     @Inject
@@ -66,6 +65,15 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
     private fun onContent(registerForm: RegisterFormUio) {
         setupPadding()
         setupButtons()
+        setupPasswordEditText(registerForm.password) {
+            vm.updatePassword(it)
+        }
+        setupEmailEditText(registerForm.email) {
+            vm.updateEmail(it)
+        }
+        setupRepeatPasswordEditText(registerForm.repeatPassword) {
+            vm.updateRepeatPassword(it)
+        }
     }
 
     private fun onError(message: String?) {
@@ -95,7 +103,6 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.registerButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            navigateToAbout()
             vm.register(RegisterFormUio(vm.email, vm.password, vm.repeatPassword)) {
                 navigateTo(AboutFragment.newInstance(), AboutFragment.TAG)
             }
@@ -106,9 +113,6 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         }
     }
 
-    private fun navigateToAbout() {
-
-    }
     private fun setupEmailEditText(email: String?, onEditEmail: (String) -> Unit) {
         binding.emailEditText.setText(email.orEmpty())
         binding.emailEditText.addTextChangedListener { email ->

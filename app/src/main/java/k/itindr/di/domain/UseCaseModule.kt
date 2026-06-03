@@ -4,6 +4,7 @@ import dagger.Module
 import dagger.Provides
 import k.itindr.domain.auth.AuthRepository
 import k.itindr.domain.auth.usecase.LoginUseCase
+import k.itindr.domain.auth.usecase.LogoutUseCase
 import k.itindr.domain.auth.usecase.RegisterUseCase
 import k.itindr.domain.auth.usecase.ValidateLoginFormUseCase
 import k.itindr.domain.auth.usecase.ValidateRegisterFormUseCase
@@ -27,6 +28,9 @@ class UseCaseModule {
 
     @Provides
     fun provideRegisterUseCase(authRepository: AuthRepository) = RegisterUseCase(authRepository)
+
+    @Provides
+    fun provideLogoutUseCase(authRepository: AuthRepository) = LogoutUseCase(authRepository)
 
     @Provides
     fun provideGetPersonsUseCase(flowRepository: FlowRepository) = GetPersonsUseCase(flowRepository)

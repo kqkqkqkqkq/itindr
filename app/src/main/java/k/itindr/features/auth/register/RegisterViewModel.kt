@@ -39,8 +39,7 @@ class RegisterViewModel @Inject constructor(
                 validateRegisterFormUseCase(registerForm.toRegisterForm(), Patterns.EMAIL_ADDRESS)
             if (validationResult.isSuccess) {
                 registerUseCase(registerForm.toRegisterForm())
-                    .onSuccess { user ->
-                        // TODO("Put user on storage")
+                    .onSuccess {
                         withContext(dispatcherProvider.main) {
                             onRegisterSuccess()
                         }

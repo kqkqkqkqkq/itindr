@@ -1,9 +1,10 @@
 package k.itindr.api.auth
 
-import k.itindr.api.auth.schema.request.RefreshRequest
-import k.itindr.api.auth.schema.request.RegisterRequest
-import k.itindr.api.auth.schema.response.TokensResponse
-import k.itindr.data.auth.remote.schemas.request.LoginRequest
+import k.itindr.api.ApiResult
+import k.itindr.api.auth.schema.request.LoginRequestDto
+import k.itindr.api.auth.schema.request.RefreshRequestDto
+import k.itindr.api.auth.schema.request.RegisterRequestDto
+import k.itindr.api.auth.schema.response.TokensResponseDto
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.POST
@@ -12,14 +13,14 @@ import retrofit2.http.POST
 interface AuthApi {
 
     @POST("v1/auth/login")
-    suspend fun login(@Body loginRequest: LoginRequest): TokensResponse
+    suspend fun login(@Body loginRequest: LoginRequestDto): ApiResult<TokensResponseDto>
 
     @POST("v1/auth/register")
-    suspend fun register(@Body registerRequest: RegisterRequest): TokensResponse
+    suspend fun register(@Body registerRequest: RegisterRequestDto): ApiResult<TokensResponseDto>
 
     @DELETE("v1/auth/logout")
-    suspend fun logout()
+    suspend fun logout(): ApiResult<Unit>
 
     @POST("v1/auth/refresh")
-    suspend fun refresh(@Body refreshRequest: RefreshRequest): TokensResponse
+    suspend fun refresh(@Body refreshRequest: RefreshRequestDto): ApiResult<TokensResponseDto>
 }

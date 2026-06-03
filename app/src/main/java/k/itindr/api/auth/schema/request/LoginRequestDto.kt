@@ -1,6 +1,9 @@
 package k.itindr.api.auth.schema.request
 
-data class RegisterRequest(
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class LoginRequestDto(
     val email: String,
     val password: String,
 )

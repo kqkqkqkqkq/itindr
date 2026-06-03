@@ -26,7 +26,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField("String", "ITINDR_API_BASE_URL", "\"http://158.160.26.231:18080/itindr/api/mobile\"")
+        buildConfigField("String", "ITINDR_API_BASE_URL", "\"http://158.160.26.231:18080/itindr/api/mobile/\"")
     }
 
     buildTypes {
