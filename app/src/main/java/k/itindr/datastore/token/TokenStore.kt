@@ -17,7 +17,9 @@ class TokenStore @Inject constructor(
         serializer = TokenPreferencesSerializer,
     )
 
-    fun getTokenStore(): DataStore<TokenDso> = context.tokenStore
+    val tokenStore: DataStore<TokenDso> by lazy {
+        context.tokenStore
+    }
 
     companion object {
         const val TOKEN_PREFERENCES_STORE = "TOKEN_STORE"

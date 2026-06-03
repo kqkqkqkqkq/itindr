@@ -30,7 +30,7 @@ class AuthActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         lifecycleScope.launch {
-            tokenStore.getTokenStore().data.collect{ tokenDso ->
+            tokenStore.tokenStore.data.collect{ tokenDso ->
                 if (tokenDso.refreshToken.isNullOrEmpty()) {
                     if (savedInstanceState == null) {
                         supportFragmentManager

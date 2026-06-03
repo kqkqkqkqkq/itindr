@@ -21,7 +21,7 @@ class AuthInterceptor @Inject constructor(
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val tokenDso = runBlocking {
-            tokenStore.getTokenStore().data.first()
+            tokenStore.tokenStore.data.first()
         }
         val accessToken = tokenDso.accessToken
 
@@ -41,26 +41,26 @@ class AuthInterceptor @Inject constructor(
                 authApi.get().refresh(RefreshRequestDto(refreshToken))
             }
 
-            when (result) {
-                is ApiResult.Success -> {
-                    val newTokenDso = result.data.toTokenDso()
-                    runBlocking {
-                        tokenStore.getTokenStore().updateData { newTokenDso }
-                    }
-
-                    val newRequest = chain.request().newBuilder()
-                        .header("Authorization", "Bearer ${newTokenDso.accessToken}")
-                        .build()
-                    return chain.proceed(newRequest)
-                }
-                is ApiResult.Error -> {
-                    runBlocking {
-                        tokenStore.getTokenStore().updateData {
-                            TokenDso()
-                        }
-                    }
-                }
-            }
+//            when (result) {
+//                is ApiResult.Success -> {
+//                    val newTokenDso = result.data.toTokenDso()
+//                    runBlocking {
+//                        tokenStore.tokenStore.updateData { newTokenDso }
+//                    }
+//
+//                    val newRequest = chain.request().newBuilder()
+//                        .header("Authorization", "Bearer ${newTokenDso.accessToken}")
+//                        .build()
+//                    return chain.proceed(newRequest)
+//                }
+//                is ApiResult.Error -> {
+//                    runBlocking {
+//                        tokenStore.tokenStore.updateData {
+//                            TokenDso()
+//                        }
+//                    }
+//                }
+//            }
         }
 
         return response
