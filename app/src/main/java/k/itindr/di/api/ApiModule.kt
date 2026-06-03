@@ -5,6 +5,7 @@ import dagger.Provides
 import k.itindr.BuildConfig
 import k.itindr.api.RetrofitClient
 import k.itindr.api.auth.AuthApi
+import k.itindr.api.user.UserApi
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
@@ -53,6 +54,9 @@ interface ApiModule {
     @Singleton
     fun provideAuthApi(retrofitClient: RetrofitClient): AuthApi = retrofitClient.authApi
 
+    @Provides
+    @Singleton
+    fun provideUserApi(retrofitClient: RetrofitClient): UserApi = retrofitClient.userApi
 
     companion object {
         const val ITINDR_API_BASE_URL = "ITINDR_API_BASE_URL"

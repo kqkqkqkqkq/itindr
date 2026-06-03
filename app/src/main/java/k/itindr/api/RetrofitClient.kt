@@ -2,6 +2,7 @@ package k.itindr.api
 
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import k.itindr.api.auth.AuthApi
+import k.itindr.api.user.UserApi
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -23,5 +24,7 @@ class RetrofitClient @Inject constructor (
         .build()
 
     val authApi by lazy { retrofit.create<AuthApi>() }
+
+    val userApi by lazy { retrofit.create<UserApi>() }
 
 }

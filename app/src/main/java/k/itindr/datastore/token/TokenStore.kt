@@ -1,0 +1,20 @@
+package k.itindr.datastore.token
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.dataStore
+import k.itindr.datastore.token.entity.TokenDso
+
+class TokenStore(private val context: Context) {
+
+    private val Context.tokenStore by dataStore(
+        fileName = TOKEN_PREFERENCES_STORE,
+        serializer = TokenPreferencesSerializer,
+    )
+
+    fun getTokenStore(): DataStore<TokenDso> = context.tokenStore
+
+    companion object {
+        const val TOKEN_PREFERENCES_STORE = "TOKEN_STORE"
+    }
+}
