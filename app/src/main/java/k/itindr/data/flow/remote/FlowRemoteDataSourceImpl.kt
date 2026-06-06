@@ -12,7 +12,7 @@ class FlowRemoteDataSourceImpl @Inject constructor(
     private val dispatcherProvider: DispatcherProvider,
 ) : FlowRemoteDataSource {
     override suspend fun getPersons(): List<PersonDto> {
-        val res = userApi.getUsers(30, 0).body()?.map { PersonDto(it.userId, it.avatar, it.name) }
+        val res = userApi.getUserFeed().body()?.map { PersonDto(it.userId, it.avatar, it.name) }
         Log.d("FlowRemoteDataSource", "$res")
         return res ?: emptyList()
     }

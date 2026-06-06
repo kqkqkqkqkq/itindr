@@ -87,18 +87,21 @@ internal fun FlowItem(
                     }
                 },
         ) {
-            AsyncImage(
-                model = currentUser.picture,
-                contentDescription = "User portrait picture",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-//            Image(
-//                painter = painterResource(currentUser.picture),
-//                contentDescription = "User portrait picture",
-//                contentScale = ContentScale.Crop,
-//                modifier = Modifier.fillMaxSize(),
-//            )
+            if (currentUser.picture.isEmpty()) {
+                Image(
+                    painter = painterResource(R.drawable.mock_portrait_4),
+                    contentDescription = "User portrait picture",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                AsyncImage(
+                    model = currentUser.picture,
+                    contentDescription = "User portrait picture",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
             Box(
                 modifier = Modifier
                     .fillMaxSize()
