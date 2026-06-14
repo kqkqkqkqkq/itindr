@@ -3,7 +3,7 @@ package k.itindr.features.flow.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import k.itindr.features.flow.models.PersonUio
+import ru.k.core_navigation.navigation.PersonUio
 
 @Composable
 internal inline fun FlowStack(

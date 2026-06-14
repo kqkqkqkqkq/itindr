@@ -22,5 +22,6 @@ interface RepositoryModule {
     fun bindFlowRepository(repository: FlowRepositoryImpl): FlowRepository
 
     @Binds
+    @Singleton
     fun bindChatsRepository(repository: ChatsRepositoryImpl): ChatsRepository
 }

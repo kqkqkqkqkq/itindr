@@ -1,4 +1,4 @@
-package k.itindr.utils.provider
+package ru.k.common_kotlin_ext.provider
 
 import kotlinx.coroutines.CoroutineDispatcher
 

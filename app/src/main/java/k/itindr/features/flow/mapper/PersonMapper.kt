@@ -1,7 +1,7 @@
 package k.itindr.features.flow.mapper
 
 import k.itindr.domain.flow.models.Person
-import k.itindr.features.flow.models.PersonUio
+import ru.k.core_navigation.navigation.PersonUio
 
 internal fun PersonUio.toPerson() = Person(
     id = id,

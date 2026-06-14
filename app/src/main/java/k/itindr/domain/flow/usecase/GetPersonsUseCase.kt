@@ -6,5 +6,5 @@ import javax.inject.Inject
 class GetPersonsUseCase @Inject constructor(
     private val repository: FlowRepository,
 ) {
-    suspend operator fun invoke() = repository.getPersons()
+    suspend operator fun invoke(limit: Int, offset: Int) = repository.getPersons(limit, offset)
 }

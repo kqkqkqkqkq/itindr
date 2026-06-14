@@ -69,4 +69,5 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     // Project
     implementation(projects.domainChat)
+    implementation(projects.coreNetwork)
 }

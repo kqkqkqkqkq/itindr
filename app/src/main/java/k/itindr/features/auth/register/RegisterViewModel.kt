@@ -9,9 +9,9 @@ import k.itindr.domain.auth.usecase.RegisterUseCase
 import k.itindr.domain.auth.usecase.ValidateRegisterFormUseCase
 import k.itindr.features.auth.mapper.toRegisterForm
 import k.itindr.features.auth.model.RegisterFormUio
-import k.itindr.utils.provider.DispatcherProvider
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import ru.k.common_kotlin_ext.provider.DispatcherProvider
 import javax.inject.Inject
 
 class RegisterViewModel @Inject constructor(

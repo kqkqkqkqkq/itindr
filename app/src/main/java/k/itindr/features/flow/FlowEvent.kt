@@ -1,9 +1,9 @@
 package k.itindr.features.flow
 
-import k.itindr.features.flow.models.PersonUio
+import ru.k.core_navigation.navigation.PersonUio
 
 sealed interface FlowEvent {
     object LoadPersons : FlowEvent
-    data class OnLike(val person: PersonUio) : FlowEvent
+    data class OnLike(val person: PersonUio, val onMatch: (PersonUio, PersonUio) -> Unit) : FlowEvent
     data class OnDislike(val person: PersonUio) : FlowEvent
 }

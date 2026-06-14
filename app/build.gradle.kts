@@ -38,10 +38,12 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
         viewBinding = true
@@ -106,4 +108,6 @@ dependencies {
     implementation(projects.featureChat)
     implementation(projects.domainChat)
     implementation(projects.dataChat)
+    implementation(projects.commonKotlinExt)
+    implementation(projects.coreNetwork)
 }

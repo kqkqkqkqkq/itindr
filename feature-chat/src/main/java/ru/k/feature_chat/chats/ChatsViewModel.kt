@@ -7,8 +7,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import ru.k.common_kotlin_ext.runSuspendCatching
 import ru.k.domain_chat.ChatsRepository
-import ru.k.domain_chat.util.runSuspendCatching
 import javax.inject.Inject
 
 class ChatsViewModel @Inject constructor(

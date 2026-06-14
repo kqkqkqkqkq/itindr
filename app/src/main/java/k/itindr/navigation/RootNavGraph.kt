@@ -1,5 +1,6 @@
 package k.itindr.navigation
 
+import android.util.Log.i
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -22,7 +23,14 @@ fun RootNavGraph(
         navController = navController,
         startDestination = Screen.Flow,
     ) {
-        matchScreen()
+        matchScreen { chatId ->
+            navController.navigate(Screen.Chat(chatId)) {
+                popUpTo(Screen.Flow) {
+                    inclusive = false
+                }
+                launchSingleTop = true
+            }
+        }
 
         composable<Screen.Chat> {
             ChatScreen(

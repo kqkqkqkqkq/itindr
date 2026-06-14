@@ -3,15 +3,15 @@ package k.itindr.di.api
 import dagger.Module
 import dagger.Provides
 import k.itindr.BuildConfig
-import k.itindr.api.RetrofitClient
 import k.itindr.api.auth.AuthApi
 import k.itindr.api.interceptor.AuthInterceptor
 import k.itindr.api.user.UserApi
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
+import ru.k.core_network.OkHttpClientConfig
+import ru.k.core_network.RetrofitClientConfig
+import ru.k.core_network.itindrJson
 import ru.k.data_chat.api.ChatApi
-import java.util.concurrent.TimeUnit
-import javax.inject.Named
 import javax.inject.Singleton
 
 @Module
@@ -21,53 +21,25 @@ class ApiModule {
     @Singleton
     fun provideOkHttpClient(
         authInterceptor: AuthInterceptor,
-    ): OkHttpClient = OkHttpClient.Builder()
-        .connectTimeout(30L, TimeUnit.SECONDS)
-        .readTimeout(30L, TimeUnit.SECONDS)
-        .writeTimeout(30L, TimeUnit.SECONDS)
-        .addInterceptor(authInterceptor)
-        .build()
+    ): OkHttpClient = OkHttpClientConfig(listOf(authInterceptor)).getClient()
 
     @Provides
     @Singleton
-    fun provideJson(): Json = Json {
-        ignoreUnknownKeys = true
-        isLenient = true
-        encodeDefaults = true
-        explicitNulls = false
-        coerceInputValues = true
-    }
-
-    @Provides
-    @Singleton
-    @Named(ITINDR_API_BASE_URL)
-    fun provideBaseUrl(): String = BuildConfig.ITINDR_API_BASE_URL
-
-    @Provides
-    @Singleton
-    fun provideRetrofitClient(
-        json: Json,
-        okHttpClient: OkHttpClient,
-        @Named(ITINDR_API_BASE_URL) baseUrl: String
-    ): RetrofitClient = RetrofitClient(
-        json = json,
+    fun provideRetrofitClient(okHttpClient: OkHttpClient): RetrofitClientConfig = RetrofitClientConfig(
+        json = itindrJson,
         okHttpClient = okHttpClient,
-        baseUrl = baseUrl,
+        baseUrl = BuildConfig.ITINDR_API_BASE_URL,
     )
 
     @Provides
     @Singleton
-    fun provideAuthApi(retrofitClient: RetrofitClient): AuthApi = retrofitClient.authApi
+    fun provideAuthApi(retrofitClientConfig: RetrofitClientConfig): AuthApi = retrofitClientConfig.createApi(AuthApi::class.java)
 
     @Provides
     @Singleton
-    fun provideUserApi(retrofitClient: RetrofitClient): UserApi = retrofitClient.userApi
+    fun provideUserApi(retrofitClientConfig: RetrofitClientConfig): UserApi = retrofitClientConfig.createApi(UserApi::class.java)
 
     @Provides
     @Singleton
-    fun provideChatsApi(retrofitClient: RetrofitClient): ChatApi = retrofitClient.chatApi
-
-    companion object {
-        const val ITINDR_API_BASE_URL = "ITINDR_API_BASE_URL"
-    }
+    fun provideChatsApi(retrofitClientConfig: RetrofitClientConfig): ChatApi = retrofitClientConfig.createApi(ChatApi::class.java)
 }

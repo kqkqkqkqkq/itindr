@@ -52,20 +52,3 @@ data class ChatWithLastMessageDto(
     @SerialName("lastMessage")
     val lastMessage: MessageInfoDto
 )
-
-@Serializable
-data class ChatWithLastMessageListDto(
-    @SerialName("chats")
-    val chats: List<ChatWithLastMessageDto>
-)
-
-@Serializable
-data class MessageListDto(
-    @SerialName("messages")
-    val messages: List<MessageInfoDto>
-)
-
-@Serializable
-data class ErrorResponse(
-    val message: String,
-)

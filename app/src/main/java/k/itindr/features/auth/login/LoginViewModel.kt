@@ -9,9 +9,9 @@ import k.itindr.domain.auth.usecase.LoginUseCase
 import k.itindr.domain.auth.usecase.ValidateLoginFormUseCase
 import k.itindr.features.auth.mapper.toLoginForm
 import k.itindr.features.auth.model.LoginFormUio
-import k.itindr.utils.provider.DispatcherProvider
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import ru.k.common_kotlin_ext.provider.DispatcherProvider
 import javax.inject.Inject
 
 class LoginViewModel @Inject constructor(

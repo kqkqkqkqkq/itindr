@@ -1,4 +1,4 @@
-package k.itindr.utils
+package ru.k.common_kotlin_ext
 
 import kotlin.coroutines.cancellation.CancellationException
 

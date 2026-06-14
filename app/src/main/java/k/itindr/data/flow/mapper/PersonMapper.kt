@@ -1,23 +1,29 @@
 package k.itindr.data.flow.mapper
 
+import k.itindr.api.user.schema.response.UserResponse
 import k.itindr.data.flow.remote.schemas.PersonDto
 import k.itindr.domain.flow.models.Person
 
-internal fun Person.toPersonDto() = PersonDto(
-    id = id,
-    picture = picture,
+internal fun UserResponse.toPersonDto() = PersonDto(
+    id = userId,
+    avatar = avatar,
     name = name,
-    isLiked = isLiked,
-    interests = interests,
-    description = description,
+    topics = topics.map { topic -> PersonDto.TopicDto(topic.id, topic.title) },
+    aboutMyself = aboutMyself,
 )
 
-// TODO("update mapper for business rules")
+internal fun Person.toPersonDto() = PersonDto(
+    id = id,
+    avatar = avatar,
+    name = name,
+    topics = topics.map { topic -> PersonDto.TopicDto(topic.id, topic.title) },
+    aboutMyself = aboutMyself,
+)
+
 internal fun PersonDto.toPerson() = Person(
-    id = id.orEmpty(),
-    picture = picture.orEmpty(),
-    name = name ?: "",
-    isLiked = isLiked,
-    interests = interests,
-    description = description ?: "",
+    id = id,
+    avatar = avatar,
+    name = name,
+    topics = topics.map { topic -> Person.Topic(topic.id, topic.title) },
+    aboutMyself = aboutMyself,
 )

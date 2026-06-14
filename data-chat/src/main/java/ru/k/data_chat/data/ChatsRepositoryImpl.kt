@@ -2,10 +2,9 @@ package ru.k.data_chat.data
 
 import android.util.Log
 import kotlinx.serialization.json.Json
+import ru.k.core_network.model.ErrorResponse
 import ru.k.data_chat.api.ChatApi
-import ru.k.data_chat.api.schemas.ErrorResponse
 import ru.k.data_chat.database.dao.ChatDao
-import ru.k.data_chat.database.entities.ChatEntity
 import ru.k.data_chat.mapper.toChatWithLastMessage
 import ru.k.data_chat.mapper.toMessageInfo
 import ru.k.domain_chat.ChatsRepository
@@ -18,7 +17,6 @@ import javax.inject.Inject
 class ChatsRepositoryImpl @Inject constructor(
     private val api: ChatApi,
     private val dao: ChatDao,
-    private val json: Json,
 ) : ChatsRepository {
     override suspend fun getChats(): ChatWithLastMessageList {
         val response = api.getChats()
@@ -31,9 +29,9 @@ class ChatsRepositoryImpl @Inject constructor(
         } else {
             Log.e("ChatsRepositoryImpl", "getChats error")
             ChatWithLastMessageList(emptyList())
-            val errorResponse =
-                json.decodeFromString<ErrorResponse>(response.errorBody()?.string().orEmpty())
-            throw Exception(errorResponse.message)
+//            val errorResponse =
+//                json.decodeFromString<ErrorResponse>(response.errorBody()?.string().orEmpty())
+//            throw Exception(errorResponse.message)
         }
     }
 
@@ -52,20 +50,22 @@ class ChatsRepositoryImpl @Inject constructor(
             MessageList(response.body()?.map { it.toMessageInfo() }.orEmpty())
         } else {
             Log.e("ChatsRepositoryImpl", "$response")
-            when (response.code()) {
-                400,
-                401,
-                403,
-                404,
-                500 -> {
-                    val errorResponse = json.decodeFromString<ErrorResponse>(
-                        response.errorBody()?.string().orEmpty(),
-                    )
-                    throw Exception(errorResponse.message)
-                }
-
-                else -> MessageList(emptyList()) // dao.getAllChats()
-            }
+//            when (response.code()) {
+//                400,
+//                401,
+//                403,
+//                404,
+//                500,
+//                    -> {
+////                    val errorResponse = json.decodeFromString<ErrorResponse>(
+////                        response.errorBody()?.string().orEmpty(),
+////                    )
+////                    throw Exception(errorResponse.message)
+//                }
+//
+//                else -> MessageList(emptyList()) // dao.getAllChats()
+//            }
+            MessageList(emptyList())
         }
     }
 

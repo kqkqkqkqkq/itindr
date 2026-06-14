@@ -12,10 +12,8 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import ru.k.data_chat.api.schemas.ChatDto
 import ru.k.data_chat.api.schemas.ChatWithLastMessageDto
-import ru.k.data_chat.api.schemas.ChatWithLastMessageListDto
 import ru.k.data_chat.api.schemas.CreateChatBodyDto
 import ru.k.data_chat.api.schemas.MessageInfoDto
-import ru.k.data_chat.api.schemas.MessageListDto
 
 interface ChatApi {
 

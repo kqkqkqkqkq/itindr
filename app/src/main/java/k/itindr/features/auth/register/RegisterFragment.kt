@@ -1,6 +1,7 @@
 package k.itindr.features.auth.register
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -16,6 +17,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
+import k.itindr.MainActivity
 import k.itindr.R
 import k.itindr.appComponent
 import k.itindr.databinding.FragmentRegisterBinding
@@ -109,7 +111,8 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         binding.registerButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
             vm.register(RegisterFormUio(vm.email, vm.password, vm.repeatPassword)) {
-                navigateTo(AboutFragment.newInstance(), AboutFragment.TAG)
+//                navigateTo(AboutFragment.newInstance(), AboutFragment.TAG)
+                navigateToMainActivity()
             }
         }
         binding.backButton.setOnClickListener { view ->
@@ -151,6 +154,14 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
             .add(R.id.fragment_container, AboutFragment.newInstance())
             .addToBackStack(AboutFragment.TAG)
             .commit()
+    }
+
+    private fun navigateToMainActivity() {
+        val intent = Intent(requireContext(), MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        startActivity(intent)
+        requireActivity().finish()
     }
 
     companion object {

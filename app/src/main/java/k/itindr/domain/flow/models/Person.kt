@@ -1,10 +1,15 @@
 package k.itindr.domain.flow.models
 
 data class Person(
-    val id: String, // it needs to recognize an item
-    val picture: String, // resId, but in production it will be a string url
+    val id: String,
     val name: String,
-    val isLiked: Boolean = false,
-    val interests: List<String>,
-    val description: String,
-)
+    val aboutMyself: String?,
+    val avatar: String?,
+    val topics: List<Topic>,
+) {
+
+    data class Topic(
+        val id: String,
+        val title: String,
+    )
+}
