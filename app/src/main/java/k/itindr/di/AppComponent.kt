@@ -9,6 +9,7 @@ import k.itindr.di.api.ApiModule
 import k.itindr.di.common.CoroutinesModule
 import k.itindr.di.data.DataSourceModule
 import k.itindr.di.data.RepositoryModule
+import k.itindr.di.database.DatabaseModule
 import k.itindr.di.domain.UseCaseModule
 import k.itindr.di.presentation.ViewModelModule
 import k.itindr.features.auth.login.LoginFragment
@@ -25,6 +26,7 @@ import javax.inject.Singleton
         RepositoryModule::class,
         UseCaseModule::class,
         ViewModelModule::class,
+        DatabaseModule::class,
     ],
 )
 interface AppComponent {

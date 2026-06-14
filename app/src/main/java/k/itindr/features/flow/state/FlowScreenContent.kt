@@ -15,9 +15,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import k.itindr.R
 import k.itindr.features.flow.FlowContent
+import k.itindr.features.flow.components.EmptyFlowStack
 import k.itindr.features.flow.components.FlowStack
 import k.itindr.features.flow.models.PersonUio
-import k.itindr.features.flow.components.EmptyFlowStack
 
 @Composable
 internal fun FlowScreenContent(

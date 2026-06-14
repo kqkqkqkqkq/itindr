@@ -2,7 +2,6 @@ package k.itindr.data.flow.remote
 
 import android.util.Log
 import k.itindr.api.user.UserApi
-import k.itindr.data.flow.mock.FlowMock
 import k.itindr.data.flow.remote.schemas.PersonDto
 import k.itindr.utils.provider.DispatcherProvider
 import javax.inject.Inject

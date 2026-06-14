@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.animation.AnimationUtils
-import android.widget.Toast
 import androidx.compose.runtime.snapshots.Snapshot.Companion.observe
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
@@ -22,7 +21,6 @@ import k.itindr.appComponent
 import k.itindr.databinding.FragmentRegisterBinding
 import k.itindr.features.about.AboutFragment
 import k.itindr.features.auth.model.RegisterFormUio
-import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 import k.itindr.utils.ui.doOnApplyWindowInset
 import kotlinx.coroutines.launch
@@ -91,7 +89,6 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
             .setAnchorView(binding.backButton)
             .show()
     }
-
 
     private fun setupPadding() {
         val mask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()

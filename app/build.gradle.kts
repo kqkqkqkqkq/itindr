@@ -103,4 +103,7 @@ dependencies {
     implementation(projects.featureChat)
     implementation(projects.coreUi)
     implementation(projects.coreNavigation)
+    implementation(projects.featureChat)
+    implementation(projects.domainChat)
+    implementation(projects.dataChat)
 }

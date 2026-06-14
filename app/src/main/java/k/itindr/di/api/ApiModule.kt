@@ -9,6 +9,7 @@ import k.itindr.api.interceptor.AuthInterceptor
 import k.itindr.api.user.UserApi
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
+import ru.k.data_chat.api.ChatApi
 import java.util.concurrent.TimeUnit
 import javax.inject.Named
 import javax.inject.Singleton
@@ -61,6 +62,10 @@ class ApiModule {
     @Provides
     @Singleton
     fun provideUserApi(retrofitClient: RetrofitClient): UserApi = retrofitClient.userApi
+
+    @Provides
+    @Singleton
+    fun provideChatsApi(retrofitClient: RetrofitClient): ChatApi = retrofitClient.chatApi
 
     companion object {
         const val ITINDR_API_BASE_URL = "ITINDR_API_BASE_URL"

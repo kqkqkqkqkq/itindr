@@ -8,9 +8,10 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.create
+import ru.k.data_chat.api.ChatApi
 import javax.inject.Inject
 
-class RetrofitClient @Inject constructor (
+class RetrofitClient @Inject constructor(
     json: Json,
     okHttpClient: OkHttpClient,
     private val baseUrl: String,
@@ -27,4 +28,5 @@ class RetrofitClient @Inject constructor (
 
     val userApi by lazy { retrofit.create<UserApi>() }
 
+    val chatApi by lazy { retrofit.create<ChatApi>() }
 }

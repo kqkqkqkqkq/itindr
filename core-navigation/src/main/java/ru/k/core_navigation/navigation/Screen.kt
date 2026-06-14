@@ -10,7 +10,7 @@ sealed class Screen {
     data class PeopleDetails(val id: Int) : Screen()
 
     @Serializable
-    data class Chat(val id: Int) : Screen()
+    data class Chat(val id: String) : Screen()
 
     @Serializable
     data object EditProfile : Screen()

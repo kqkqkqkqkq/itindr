@@ -7,7 +7,6 @@ import android.util.Log
 import android.util.Log.v
 import android.view.View
 import android.view.animation.AnimationUtils
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -23,7 +22,6 @@ import k.itindr.R
 import k.itindr.appComponent
 import k.itindr.databinding.FragmentLoginBinding
 import k.itindr.features.auth.model.LoginFormUio
-import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 import k.itindr.utils.ui.doOnApplyWindowInset
 import kotlinx.coroutines.launch

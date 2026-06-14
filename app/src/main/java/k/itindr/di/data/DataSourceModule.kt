@@ -16,5 +16,5 @@ interface DataSourceModule {
 
     @Binds
     @Singleton
-    fun bindFlowDataSource(dataSource : FlowRemoteDataSourceImpl): FlowRemoteDataSource
+    fun bindFlowDataSource(dataSource: FlowRemoteDataSourceImpl): FlowRemoteDataSource
 }

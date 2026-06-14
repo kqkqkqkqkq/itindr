@@ -1,14 +1,12 @@
 package k.itindr.api.interceptor
 
 import dagger.Lazy
-import k.itindr.api.ApiResult
 import k.itindr.api.auth.AuthApi
 import k.itindr.api.auth.schema.request.RefreshRequestDto
 import k.itindr.data.auth.mapper.toTokenDso
 import k.itindr.datastore.token.TokenStore
 import k.itindr.datastore.token.entity.TokenDso
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response

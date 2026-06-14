@@ -9,10 +9,10 @@ import k.itindr.di.DaggerViewModelFactory
 import k.itindr.features.auth.login.LoginViewModel
 import k.itindr.features.auth.register.RegisterViewModel
 import k.itindr.features.flow.FlowViewModel
+import k.itindr.features.profile.ProfileViewModel
+import ru.k.feature_chat.chats.ChatsViewModel
+import ru.k.feature_chat.chats.chat.ChatViewModel
 
-/**
- * Модуль для viewModel
- */
 @Module
 interface ViewModelModule {
 
@@ -28,8 +28,23 @@ interface ViewModelModule {
 
     @Binds
     @IntoMap
+    @ViewModelKey(ChatsViewModel::class)
+    fun bindChatsViewModel(chatsViewModel: ChatsViewModel): ViewModel
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(ChatViewModel::class)
+    fun bindChatViewModel(chatViewModel: ChatViewModel): ViewModel
+
+    @Binds
+    @IntoMap
     @ViewModelKey(FlowViewModel::class)
     fun bindFlowViewModel(flowViewModel: FlowViewModel): ViewModel
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(ProfileViewModel::class)
+    fun bindProfileViewModel(profileViewModel: ProfileViewModel): ViewModel
 
     @Binds
     fun bindDaggerViewModelFactory(daggerViewModelFactory: DaggerViewModelFactory): ViewModelProvider.Factory

@@ -6,6 +6,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -17,17 +18,20 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import ru.k.domain_chat.model.MessageInfo
+import ru.k.feature_chat.R
 import ru.k.feature_chat.chats.chat.components.message.MessageContentBuilder
 import ru.k.feature_chat.chats.models.MessageUio
 import ru.k.feature_chat.chats.models.UserUio
 
 @Composable
 fun MessageItem(
-    message: MessageUio,
+    message: MessageInfo,
     currentUser: UserUio,
 ) {
 
-    val isOwnMessage = message.author.id == currentUser.id
+    val isOwnMessage = message.user.userId == "currentUser.id"
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -35,7 +39,17 @@ fun MessageItem(
         horizontalArrangement = if (isOwnMessage) Arrangement.End else Arrangement.Start,
     ) {
         if (!isOwnMessage) {
-            MessageItemAvatar(message.author.avatarResId)
+            AsyncImage(
+                model = message.user.avatar,
+                contentDescription = "Person avatar",
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape),
+                contentScale = ContentScale.Crop,
+                error = painterResource(R.drawable.mock_portrait_4),
+                placeholder = painterResource(R.drawable.mock_portrait_4),
+                fallback = painterResource(R.drawable.mock_portrait_4),
+            )
             Spacer(modifier = Modifier.width(8.dp))
         }
 
@@ -45,7 +59,17 @@ fun MessageItem(
 
         if (isOwnMessage) {
             Spacer(modifier = Modifier.width(8.dp))
-            MessageItemAvatar(message.author.avatarResId)
+            AsyncImage(
+                model = message.user.avatar,
+                contentDescription = "Person avatar",
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape),
+                contentScale = ContentScale.Crop,
+                error = painterResource(R.drawable.mock_portrait_4),
+                placeholder = painterResource(R.drawable.mock_portrait_4),
+                fallback = painterResource(R.drawable.mock_portrait_4),
+            )
         }
     }
 }
