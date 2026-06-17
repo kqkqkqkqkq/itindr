@@ -5,9 +5,15 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PersonUio(
     val id: String,
-    val picture: String,
     val name: String,
-    val isLiked: Boolean = false,
-    val interests: List<String>,
-    val description: String,
-)
+    val aboutMyself: String?,
+    val avatar: String?,
+    val topics: List<TopicUio>,
+) {
+
+    @Serializable
+    data class TopicUio(
+        val id: String,
+        val title: String,
+    )
+}
