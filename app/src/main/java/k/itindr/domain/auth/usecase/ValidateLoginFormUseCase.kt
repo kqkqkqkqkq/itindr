@@ -6,7 +6,6 @@ import javax.inject.Inject
 
 class ValidateLoginFormUseCase @Inject constructor() {
 
-    // TODO("create localization for error messages")
     operator fun invoke(loginForm: LoginForm, pattern: Pattern) = runCatching {
         when {
             loginForm.email.isBlank() -> throw IllegalArgumentException("Email is blank")

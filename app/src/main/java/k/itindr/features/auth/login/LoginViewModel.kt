@@ -9,8 +9,9 @@ import k.itindr.domain.auth.usecase.LoginUseCase
 import k.itindr.domain.auth.usecase.ValidateLoginFormUseCase
 import k.itindr.features.auth.mapper.toLoginForm
 import k.itindr.features.auth.model.LoginFormUio
-import k.itindr.utils.provider.DispatcherProvider
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import ru.k.common_kotlin_ext.provider.DispatcherProvider
 import javax.inject.Inject
 
 class LoginViewModel @Inject constructor(
@@ -30,14 +31,16 @@ class LoginViewModel @Inject constructor(
     val loginState: LiveData<LoginState>
         get() = _loginState
 
-    fun login(loginForm: LoginFormUio) {
+    fun login(loginForm: LoginFormUio, onSuccess: () -> Unit) {
         viewModelScope.launch(dispatcherProvider.default) {
             val validationResult =
                 validateLoginFormUseCase(loginForm.toLoginForm(), Patterns.EMAIL_ADDRESS)
             if (validationResult.isSuccess) {
                 loginUseCase(loginForm.toLoginForm())
-                    .onSuccess { user ->
-                        // TODO("Put user on storage and open main activity")
+                    .onSuccess {
+                        withContext(dispatcherProvider.main) {
+                            onSuccess()
+                        }
                     }
                     .onFailure { exception ->
                         _loginState.postValue(LoginState.Error(exception.message))

@@ -34,5 +34,8 @@
 
     <string name="empty_flow_list">Вы посмотрели всех кандидатов</string>
 
+    <string name="send_message">Написать сообщение</string>
+    <string name="match">Ваши интерфейсы подошли друг к другу</string>
+
     <string name="error_unknown">Неизвестная ошибка</string>
 </resources>

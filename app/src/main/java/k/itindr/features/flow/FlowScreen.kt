@@ -9,20 +9,24 @@ import k.itindr.features.flow.state.FlowScreenContent
 import k.itindr.features.flow.state.FlowScreenError
 import k.itindr.features.flow.state.FlowScreenInitial
 import k.itindr.features.flow.state.FlowScreenLoading
+import ru.k.core_navigation.navigation.PersonUio
 
 @Composable
-fun FlowScreen() {
+fun FlowScreen(
+    navigateToMatch: (PersonUio, PersonUio) -> Unit,
+) {
     val viewModel = daggerViewModel<FlowViewModel>()
 
     LaunchedEffect(Unit) {
         viewModel.onEvent(FlowEvent.LoadPersons)
     }
-    FlowScreenUi(viewModel)
+    FlowScreenUi(viewModel, navigateToMatch)
 }
 
 @Composable
 private fun FlowScreenUi(
     viewModel: FlowViewModel,
+    navigateToMatch: (PersonUio, PersonUio) -> Unit,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
 
@@ -30,7 +34,7 @@ private fun FlowScreenUi(
         is FlowState.Content -> FlowScreenContent(
             content = currentState.content,
             onLike = { person ->
-                viewModel.onEvent(FlowEvent.OnLike(person))
+                viewModel.onEvent(FlowEvent.OnLike(person, navigateToMatch))
             },
             onDislike = { person ->
                 viewModel.onEvent(FlowEvent.OnDislike(person))

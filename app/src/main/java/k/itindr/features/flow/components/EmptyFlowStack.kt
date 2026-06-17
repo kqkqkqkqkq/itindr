@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import k.itindr.R
-import k.itindr.features.flow.models.PersonUio
 
 @Composable
 internal fun EmptyFlowStack() {

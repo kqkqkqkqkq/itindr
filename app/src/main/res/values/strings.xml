@@ -35,5 +35,8 @@
 
     <string name="empty_flow_list">Have you looked at all the candidates</string>
 
+    <string name="send_message">Send message</string>
+    <string name="match">Your interfaces fit together</string>
+
     <string name="error_unknown">Unknown error</string>
 </resources>
