@@ -43,4 +43,10 @@
     <string name="no_name">No name</string>
     <string name="empty_description">Empty description</string>
     <string name="empty_topics">Empty topic</string>
+    <string name="about_user">About you</string>
+    <string name="change_photo">Change photo</string>
+    <string name="delete_photo">Delete photo</string>
+    <string name="input_name">Name</string>
+    <string name="inut_about">About you</string>
+    <string name="input_interests">Select interests</string>
 </resources>

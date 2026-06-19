@@ -25,6 +25,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,14 +58,14 @@ private fun ProfileScreenUi(
     viewModel: ProfileViewModel,
 ) {
 
-    val state = viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val viewModel = daggerViewModel<ProfileViewModel>()
     val context = LocalContext.current
 
     val snackbarHostState = SnackbarHostState()
 
-    LaunchedEffect(state.value.error) {
-        state.value.error?.let {
+    LaunchedEffect(state.error) {
+        state.error?.let {
             snackbarHostState.showSnackbar(it)
         }
     }
@@ -128,7 +129,7 @@ private fun ProfileScreenUi(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_logout),
-                        contentDescription = "Edit icon",
+                        contentDescription = "Logout icon",
                         modifier = Modifier
                             .padding(12.dp)
                             .size(24.dp),
@@ -143,7 +144,7 @@ private fun ProfileScreenUi(
                     .aspectRatio(1f),
             ) {
                 AsyncImage(
-                    model = state.value.profile?.avatar,
+                    model = state.profile?.avatar,
                     contentDescription = "User avatar",
                     modifier = Modifier
                         .fillMaxWidth()
@@ -155,7 +156,7 @@ private fun ProfileScreenUi(
                     fallback = painterResource(R.drawable.mock_portrait_4),
                 )
                 Text(
-                    text = state.value.profile?.name?.ifBlank { stringResource(R.string.no_name) } ?: stringResource(R.string.no_name),
+                    text = state.profile?.name?.ifBlank { stringResource(R.string.no_name) } ?: stringResource(R.string.no_name),
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier
@@ -166,9 +167,9 @@ private fun ProfileScreenUi(
                 )
             }
 
-            if (state.value.profile?.topics.isNullOrEmpty()) {
+            if (state.profile?.topics.isNullOrEmpty()) {
                 Text(
-                    text = state.value.profile?.name?.ifBlank { stringResource(R.string.empty_topics) } ?: stringResource(R.string.empty_topics),
+                    text = state.profile?.name?.ifBlank { stringResource(R.string.empty_topics) } ?: stringResource(R.string.empty_topics),
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier,
@@ -181,14 +182,14 @@ private fun ProfileScreenUi(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     itemVerticalAlignment = Alignment.Top,
                 ) {
-                    state.value.profile?.topics?.forEach { interest ->
+                    state.profile?.topics?.forEach { interest ->
                         InterestChip(interest.title)
                     }
                 }
             }
 
             Text(
-                text = state.value.profile?.aboutMyself?.ifBlank { stringResource(R.string.empty_description) } ?: stringResource(R.string.empty_description),
+                text = state.profile?.aboutMyself?.ifBlank { stringResource(R.string.empty_description) } ?: stringResource(R.string.empty_description),
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier,
