@@ -4,4 +4,6 @@ import k.itindr.domain.auth.models.Profile
 
 data class ProfileState(
     val profile: Profile? = null,
+    val isLoading: Boolean = false,
+    val error: String? = null,
 )

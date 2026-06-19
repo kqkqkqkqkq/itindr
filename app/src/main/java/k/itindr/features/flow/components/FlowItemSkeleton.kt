@@ -18,7 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import k.itindr.features.flow.FlowScreenTestTag
-import k.itindr.shared.ui.components.skeleton.shimmerLoading
+import ru.k.core_ui.components.skeleton.shimmerLoading
 
 @Composable
 fun FlowItemSkeleton() {
