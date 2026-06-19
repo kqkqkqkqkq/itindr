@@ -10,6 +10,7 @@ import k.itindr.features.auth.login.LoginViewModel
 import k.itindr.features.auth.register.RegisterViewModel
 import k.itindr.features.flow.FlowViewModel
 import k.itindr.features.profile.ProfileViewModel
+import k.itindr.features.profile.edit.EditProfileViewModel
 import ru.k.feature_chat.chats.ChatsViewModel
 import ru.k.feature_chat.chats.chat.ChatViewModel
 
@@ -45,6 +46,11 @@ interface ViewModelModule {
     @IntoMap
     @ViewModelKey(ProfileViewModel::class)
     fun bindProfileViewModel(profileViewModel: ProfileViewModel): ViewModel
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(EditProfileViewModel::class)
+    fun bindEditProfileViewModel(editProfileViewModel: EditProfileViewModel): ViewModel
 
     @Binds
     fun bindDaggerViewModelFactory(daggerViewModelFactory: DaggerViewModelFactory): ViewModelProvider.Factory

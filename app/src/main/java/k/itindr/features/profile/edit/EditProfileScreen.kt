@@ -1,31 +1,239 @@
 package k.itindr.features.profile.edit
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
+import k.itindr.R
+import k.itindr.di.daggerViewModel
+import ru.k.core_ui.theme.BlackColor
+import ru.k.core_ui.theme.WhiteColor
+import ru.k.core_ui.R as CoreUiR
 
 @Composable
 fun EditProfileScreen(
     onNavigateBack: () -> Unit,
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Button(
-            onClick = onNavigateBack,
+
+    val viewModel = daggerViewModel<EditProfileViewModel>()
+
+    EditProfileScreenUi(onNavigateBack, viewModel)
+}
+
+@Composable
+private fun EditProfileScreenUi(
+    onNavigateBack: () -> Unit,
+    viewModel: EditProfileViewModel,
+) {
+
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = Color.Transparent,
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .padding(horizontal = 24.dp)
+                .padding(padding)
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(24.dp),
+            horizontalAlignment = Alignment.Start,
         ) {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                IconButton(
+                    onClick = onNavigateBack,
+                    modifier = Modifier
+                        .align(alignment = Alignment.CenterStart)
+                        .size(48.dp),
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = BlackColor.copy(0.4f),
+                    ),
+                    shape = CircleShape,
+                ) {
+                    Icon(
+                        painter = painterResource(CoreUiR.drawable.ic_arrow_left),
+                        contentDescription = "Back icon",
+                        modifier = Modifier
+                            .padding(12.dp)
+                            .size(24.dp)
+                            .align(alignment = Alignment.Center),
+                        tint = MaterialTheme.colorScheme.onBackground,
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.about_user),
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier
+                        .align(Alignment.Center),
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                )
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(80.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(
+                            color = MaterialTheme.colorScheme.onBackground.copy(0.2f),
+                            shape = RoundedCornerShape(24.dp),
+                        ),
+                ) {
+                    AsyncImage(
+                        model = state.profile?.avatar,
+                        contentDescription = "User avatar",
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.FillWidth,
+                        error = painterResource(R.drawable.ic_profile_xs),
+                        placeholder = painterResource(R.drawable.ic_profile_xs),
+                        fallback = painterResource(R.drawable.ic_profile_xs),
+                    )
+                }
+
+                Column(
+                    modifier = Modifier,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalAlignment = Alignment.Start,
+                ) {
+                    Button(
+                        onClick = {
+                            // TODO("change photo")
+                        },
+                        modifier = Modifier,
+                        shape = MaterialTheme.shapes.medium,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = WhiteColor.copy(0.2f),
+                        ),
+                        contentPadding = PaddingValues(
+                            vertical = 8.dp,
+                            horizontal = 12.dp,
+                        ),
+                    ) {
+                        Row(
+                            modifier = Modifier,
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_plus_photo),
+                                contentDescription = "Change photo icon",
+                                modifier = Modifier.size(16.dp),
+                                tint = MaterialTheme.colorScheme.onBackground,
+                            )
+                            Text(
+                                text = stringResource(R.string.change_photo),
+                                color = MaterialTheme.colorScheme.onBackground,
+                                style = MaterialTheme.typography.labelLarge,
+                                modifier = Modifier,
+                            )
+                        }
+                    }
+
+                    Button(
+                        onClick = {
+                            // TODO("delete photo")
+                        },
+                        modifier = Modifier,
+                        shape = MaterialTheme.shapes.medium,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = WhiteColor.copy(0.2f),
+                        ),
+                        contentPadding = PaddingValues(
+                            vertical = 8.dp,
+                            horizontal = 12.dp,
+                        ),
+                    ) {
+                        Row(
+                            modifier = Modifier,
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_trash),
+                                contentDescription = "Change photo icon",
+                                modifier = Modifier.size(16.dp),
+                                tint = MaterialTheme.colorScheme.onBackground,
+                            )
+                            Text(
+                                text = stringResource(R.string.delete_photo),
+                                color = MaterialTheme.colorScheme.onBackground,
+                                style = MaterialTheme.typography.labelLarge,
+                                modifier = Modifier,
+                            )
+                        }
+                    }
+                }
+            }
+
             Text(
-                text = "Back",
+                text = stringResource(R.string.input_name),
                 color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier,
             )
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            Button(
+                onClick = {
+                    // TODO("save changes and navigate back")
+                    onNavigateBack()
+                },
+                modifier = Modifier
+                    .padding(bottom = 24.dp)
+                    .fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.onBackground,
+                ),
+                contentPadding = PaddingValues(18.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.save),
+                    color = BlackColor,
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
         }
     }
 }
