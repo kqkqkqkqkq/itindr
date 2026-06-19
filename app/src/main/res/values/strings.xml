@@ -39,4 +39,8 @@
     <string name="match">Your interfaces fit together</string>
 
     <string name="error_unknown">Unknown error</string>
+
+    <string name="no_name">No name</string>
+    <string name="empty_description">Empty description</string>
+    <string name="empty_topics">Empty topic</string>
 </resources>

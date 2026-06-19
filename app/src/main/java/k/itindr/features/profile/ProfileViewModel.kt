@@ -21,10 +21,10 @@ class ProfileViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             getProfileUseCase().onSuccess { profile ->
-                _state.emit(ProfileState(profile))
-                Log.d("LoadProfile", "loaded $profile")
+                _state.emit(ProfileState(profile = profile))
+                Log.d("State", "${_state.value}")
             }.onFailure { e ->
-                Log.e("LoadProfile", e.message.orEmpty())
+                _state.emit(ProfileState(error = e.message))
             }
         }
     }

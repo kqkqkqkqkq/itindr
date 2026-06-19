@@ -1,5 +1,6 @@
 @file:Suppress("MagicNumber")
-package k.itindr.shared.ui.components.chip
+
+package ru.k.core_ui.components.chip
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

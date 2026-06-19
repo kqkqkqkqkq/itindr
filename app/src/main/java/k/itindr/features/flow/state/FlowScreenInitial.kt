@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import k.itindr.shared.ui.components.skeleton.shimmerLoading
+import ru.k.core_ui.components.skeleton.shimmerLoading
 
 @Composable
 internal fun FlowScreenInitial() {
