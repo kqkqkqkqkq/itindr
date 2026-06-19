@@ -31,7 +31,7 @@ internal fun MatchPersonsComponent(
         horizontalArrangement = Arrangement.Center,
     ) {
         AsyncImage(
-            model = currentUser.picture,
+            model = currentUser.avatar,
             contentDescription = "First user avatar",
             modifier = Modifier
                 .size(104.dp)
@@ -56,7 +56,7 @@ internal fun MatchPersonsComponent(
                 ),
         ) {
             AsyncImage(
-                model = matchedPerson.picture,
+                model = matchedPerson.avatar,
                 contentDescription = "Second user avatar",
                 modifier = Modifier
                     .padding(4.dp)

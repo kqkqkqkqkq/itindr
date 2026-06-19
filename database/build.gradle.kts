@@ -1,5 +1,8 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.room)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.detekt)
 }
 
 android {
@@ -14,18 +17,34 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
 }
 
+detekt {
+    autoCorrect = true
+    config.setFrom("${rootDir}/config/detekt/detekt.yml")
+}
+
+
 dependencies {
-    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
+    // Detekt
+    detektPlugins(libs.detekt.formatting)
+    detekt(libs.detekt.cli)
+    // DI
+    implementation(libs.javax.inject)
+    // Room
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
+    annotationProcessor(libs.room.compiler)
+    // Coroutines
+    implementation(libs.room.coroutines)
 }

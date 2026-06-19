@@ -9,7 +9,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import k.itindr.databinding.ActivityAuthBinding
-import k.itindr.datastore.token.TokenStore
+import com.example.datastore.ItindrStore
 import k.itindr.features.auth.start.StartFragment
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -19,7 +19,7 @@ class AuthActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAuthBinding
 
     @Inject
-    lateinit var tokenStore: TokenStore
+    lateinit var itindrStore: ItindrStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         (applicationContext as App).appComponent.inject(this)
@@ -32,8 +32,8 @@ class AuthActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                tokenStore.tokenStore.data.collect { tokenDso ->
-                    if (tokenDso.refreshToken.isNullOrEmpty()) {
+                itindrStore.itindrStore.data.collect { data ->
+                    if (data.token == null) {
                         showStartFragment()
                     } else {
                         navigateToMain()

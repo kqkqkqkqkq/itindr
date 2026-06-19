@@ -70,4 +70,6 @@ dependencies {
     // Project
     implementation(projects.domainChat)
     implementation(projects.coreNetwork)
+    implementation(projects.database)
+    implementation(projects.commonKotlinExt)
 }

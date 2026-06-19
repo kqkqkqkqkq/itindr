@@ -1,8 +1,5 @@
 package ru.k.core_navigation.navigation
 
-import kotlinx.serialization.Serializable
-
-@Serializable
 data class PersonUio(
     val id: String,
     val name: String,
@@ -11,7 +8,6 @@ data class PersonUio(
     val topics: List<TopicUio>,
 ) {
 
-    @Serializable
     data class TopicUio(
         val id: String,
         val title: String,

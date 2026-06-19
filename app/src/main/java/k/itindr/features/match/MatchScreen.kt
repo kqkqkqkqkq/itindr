@@ -29,8 +29,8 @@ import ru.k.core_ui.theme.ITindrTheme
 
 @Composable
 fun MatchScreen(
-    currentUser: PersonUio,
-    matchedPerson: PersonUio,
+    currentUser: String,
+    matchedPerson: String,
     navigateToNewChat: (String) -> Unit,
 ) {
     MatchScreenUi(currentUser, matchedPerson)
@@ -38,9 +38,27 @@ fun MatchScreen(
 
 @Composable
 private fun MatchScreenUi(
-    currentUser: PersonUio,
-    matchedPerson: PersonUio,
+    currentUserId: String,
+    matchedPersonId: String,
 ) {
+
+    // TODO(load user by id)
+
+    val currentUser = PersonUio(
+        id = "",
+        name = "person 1",
+        aboutMyself = "",
+        avatar = "",
+        topics = emptyList(),
+    )
+
+    val matchedPerson = PersonUio(
+        id = "",
+        name = "person 2",
+        aboutMyself = "",
+        avatar = "",
+        topics = emptyList(),
+    )
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -103,24 +121,7 @@ private fun MatchScreenUi(
 @Composable
 private fun MatchScreenUiPreview() {
     ITindrTheme {
-        val person1 = PersonUio(
-            id = "1",
-            picture = "",
-            name = "Анна, 24",
-            isLiked = false,
-            interests = listOf("Дизайн", "Фотография", "Путешествия"),
-            description = "Дизайнер интерьеров. Люблю создавать уют и красоту вокруг."
-        )
-
-        val person2 = PersonUio(
-            id = "2",
-            picture = "",
-            name = "Максим, 27",
-            isLiked = false,
-            interests = listOf("Kotlin", "Спорт", "Музыка"),
-            description = "Android разработчик. В поисках единомышленника для совместных проектов и прогулок."
-        )
-        MatchScreen(person1, person2) {
+        MatchScreen("", "") {
 
         }
     }
