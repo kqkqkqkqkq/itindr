@@ -29,6 +29,7 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
+
     fun logout(onLogout: () -> Unit) {
         viewModelScope.launch {
             logoutUseCase()
