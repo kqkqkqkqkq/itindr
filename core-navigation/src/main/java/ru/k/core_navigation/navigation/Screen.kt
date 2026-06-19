@@ -10,13 +10,16 @@ sealed class Screen {
     data class PeopleDetails(val id: Int) : Screen()
 
     @Serializable
-    data class Chat(val id: Int) : Screen()
+    data class Chat(val id: String) : Screen()
 
     @Serializable
     data object EditProfile : Screen()
 
     @Serializable
-    data object Match : Screen()
+    data class Match(
+        val currentPerson: String,
+        val matchedPerson: String,
+    ) : Screen()
 
     @Serializable
     data object Flow : Screen(), BottomNavigationScreen {

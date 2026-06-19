@@ -25,6 +25,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "ITINDR_API_BASE_URL", "\"http://158.160.26.231:18080/itindr/api/mobile/\"")
     }
 
     buildTypes {
@@ -36,13 +38,16 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -69,6 +74,13 @@ dependencies {
     implementation(libs.androidx.navigation)
     // Serialization
     implementation(libs.kotlinx.serialization)
+    // Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.kotlinx.serialization.json.converter)
+    // DataStore
+    implementation(libs.datastore.preferences)
+    // Coil
+    implementation(libs.bundles.coil)
     // DI
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
@@ -93,4 +105,11 @@ dependencies {
     implementation(projects.featureChat)
     implementation(projects.coreUi)
     implementation(projects.coreNavigation)
+    implementation(projects.featureChat)
+    implementation(projects.domainChat)
+    implementation(projects.dataChat)
+    implementation(projects.commonKotlinExt)
+    implementation(projects.coreNetwork)
+    implementation(projects.database)
+    implementation(projects.datastore)
 }

@@ -38,8 +38,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import k.itindr.R
-import k.itindr.features.flow.models.PersonUio
+import ru.k.core_navigation.navigation.PersonUio
 import k.itindr.shared.ui.components.card.SwipeCard
 import k.itindr.shared.ui.components.chip.InterestChip
 import ru.k.core_ui.theme.BlackColor
@@ -86,13 +87,21 @@ internal fun FlowItem(
                     }
                 },
         ) {
-            // TODO(prod: pull image from real source)
-            Image(
-                painter = painterResource(currentUser.picture),
-                contentDescription = "User portrait picture",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
+            if (currentUser.avatar.isNullOrEmpty()) {
+                Image(
+                    painter = painterResource(R.drawable.mock_portrait_4),
+                    contentDescription = "User portrait picture",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                AsyncImage(
+                    model = currentUser.avatar,
+                    contentDescription = "User portrait picture",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -140,13 +149,13 @@ internal fun FlowItem(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     itemVerticalAlignment = Alignment.Top,
                 ) {
-                    currentUser.interests.forEach { interest ->
-                        InterestChip(interest)
+                    currentUser.topics.forEach { interest ->
+//                        InterestChip(interest)
                     }
                 }
                 AnimatedVisibility(verticalSwipeProgress > swipeTarget) {
                     Text(
-                        text = currentUser.description,
+                        text = currentUser.aboutMyself.orEmpty(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                         overflow = TextOverflow.Ellipsis,

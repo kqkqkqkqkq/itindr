@@ -46,7 +46,6 @@ class MainActivity : AppCompatActivity() {
         appComponent.inject(this)
 
         setContent {
-            // Провайдер для viewModelFactory
             CompositionLocalProvider(LocalViewModelFactory provides viewModelFactory) {
                 ITindrTheme {
                     MainUi()
@@ -69,9 +68,9 @@ fun MainUi() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
             isBottomBarShow = when {
                 destination.hasRoute(Screen.Chat::class) ||
-                        destination.hasRoute(Screen.PeopleDetails::class) ||
-                        destination.hasRoute(Screen.Match::class) ||
-                        destination.hasRoute(Screen.EditProfile::class) -> false
+                    destination.hasRoute(Screen.PeopleDetails::class) ||
+                    destination.hasRoute(Screen.Match::class) ||
+                    destination.hasRoute(Screen.EditProfile::class) -> false
 
                 else -> true
             }

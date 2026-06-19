@@ -3,8 +3,10 @@ package ru.k.feature_chat.chats.chat.components.message
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import kotlinx.datetime.LocalDateTime
+import ru.k.domain_chat.model.MessageInfo
 import ru.k.feature_chat.chats.models.MessageContentUio
 import ru.k.feature_chat.chats.models.MessageUio
+import ru.k.feature_chat.util.parseDateTime
 
 class MessageContentBuilder(
     private val isOwnMessage: Boolean,
@@ -38,13 +40,20 @@ class MessageContentBuilder(
         return this
     }
 
-    fun buildFromMessage(message: MessageUio): MessageContentBuilder {
-        message.content.forEach { contentItem ->
-            when (contentItem) {
-                is MessageContentUio.Text -> addText(contentItem.data, message.sendAt)
-                is MessageContentUio.Image -> addImage(contentItem.data, message.sendAt) {}
-            }
-        }
+    fun buildFromMessage(message: MessageInfo): MessageContentBuilder {
+        if (message.text.isNotBlank())
+            addText(message.text, parseDateTime(message.createdAt))
+//        if (message.attachments.isNotEmpty()) {
+//            message.attachments.forEach {
+//                addImage(it, message.sendAt) {}
+//            }
+//        }
+//        message.content.forEach { contentItem ->
+//            when (contentItem) {
+//                is MessageContentUio.Text -> addText(contentItem.data, message.sendAt)
+//                is MessageContentUio.Image -> addImage(contentItem.data, message.sendAt) {}
+//            }
+//        }
         return this
     }
 
@@ -57,3 +66,5 @@ class MessageContentBuilder(
         }
     }
 }
+
+

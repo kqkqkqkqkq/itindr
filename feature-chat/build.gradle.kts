@@ -47,6 +47,8 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    // Coil
+    implementation(libs.bundles.coil)
     // Navigation
     implementation(libs.androidx.navigation)
     // DI
@@ -59,6 +61,7 @@ dependencies {
     implementation(projects.coreUi)
     implementation(projects.coreNavigation)
     implementation(projects.domainChat)
+    implementation(projects.commonKotlinExt)
     // DateTime
     implementation(libs.kotlinx.datetime)
 }

@@ -1,12 +1,13 @@
 package k.itindr.features.auth.login
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.util.Log.v
 import android.view.View
 import android.view.animation.AnimationUtils
-import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
@@ -15,11 +16,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.snackbar.Snackbar
+import k.itindr.MainActivity
 import k.itindr.R
 import k.itindr.appComponent
 import k.itindr.databinding.FragmentLoginBinding
 import k.itindr.features.auth.model.LoginFormUio
-import k.itindr.features.auth.start.StartFragment
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 import k.itindr.utils.ui.doOnApplyWindowInset
 import kotlinx.coroutines.launch
@@ -74,7 +76,17 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
     }
 
     private fun onError(message: String?) {
-        Toast.makeText(requireContext(), message ?: getString(R.string.error_unknown), Toast.LENGTH_LONG).show()
+        Snackbar.make(
+            requireView(),
+            message ?: getString(R.string.error_unknown),
+            Snackbar.LENGTH_SHORT,
+        )
+            .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
+            .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+            .setAction(getString(R.string.snackbar_action_text)) { }
+            .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+            .setAnchorView(binding.backButton)
+            .show()
     }
 
     private fun setupPadding() {
@@ -95,7 +107,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val buttonScaleAnimation = AnimationUtils.loadAnimation(context, R.anim.button_scale)
         binding.loginButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
-            vm.login(LoginFormUio(vm.email, vm.password))
+            vm.login(LoginFormUio(vm.email, vm.password), ::navigateToMainActivity)
         }
         binding.backButton.setOnClickListener { view ->
             view.startAnimation(buttonScaleAnimation)
@@ -117,18 +129,12 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         }
     }
 
-    private fun navigateTo(fragment: Fragment, tag: String) {
-        parentFragmentManager
-            .beginTransaction()
-            .setCustomAnimations(
-                R.anim.slide_in_right,
-                R.anim.slide_out_left,
-                R.anim.slide_in_left,
-                R.anim.slide_out_right,
-            )
-            .replace(R.id.fragment_container, fragment)
-            .addToBackStack(tag)
-            .commit()
+    private fun navigateToMainActivity() {
+        val intent = Intent(requireContext(), MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        startActivity(intent)
+        requireActivity().finish()
     }
 
     companion object {
