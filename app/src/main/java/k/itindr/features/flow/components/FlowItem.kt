@@ -87,7 +87,7 @@ internal fun FlowItem(
                     }
                 },
         ) {
-            if (currentUser.picture.isEmpty()) {
+            if (currentUser.avatar.isNullOrEmpty()) {
                 Image(
                     painter = painterResource(R.drawable.mock_portrait_4),
                     contentDescription = "User portrait picture",
@@ -96,7 +96,7 @@ internal fun FlowItem(
                 )
             } else {
                 AsyncImage(
-                    model = currentUser.picture,
+                    model = currentUser.avatar,
                     contentDescription = "User portrait picture",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
@@ -149,13 +149,13 @@ internal fun FlowItem(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     itemVerticalAlignment = Alignment.Top,
                 ) {
-                    currentUser.interests.forEach { interest ->
-                        InterestChip(interest)
+                    currentUser.topics.forEach { interest ->
+//                        InterestChip(interest)
                     }
                 }
                 AnimatedVisibility(verticalSwipeProgress > swipeTarget) {
                     Text(
-                        text = currentUser.description,
+                        text = currentUser.aboutMyself.orEmpty(),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                         overflow = TextOverflow.Ellipsis,

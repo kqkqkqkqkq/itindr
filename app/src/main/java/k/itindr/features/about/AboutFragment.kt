@@ -12,16 +12,15 @@ import com.google.android.material.snackbar.Snackbar
 import k.itindr.MainActivity
 import k.itindr.R
 import k.itindr.databinding.FragmentAboutBinding
-import k.itindr.mock.interests.InterestsMock
 import k.itindr.shared.ui.components.layout.flow.FlowLayoutActions
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 
 class AboutFragment : Fragment(R.layout.fragment_about) {
 
     private val binding by FragmentViewBindingDelegate(FragmentAboutBinding::bind)
-    private val interests = InterestsMock.interests.toMutableList()
+    private val interests = emptyList<InterestUio>().toMutableList()
 
-    private val interestsSingle = InterestsMock.interests.toMutableList()
+    private val interestsSingle = emptyList<InterestUio>().toMutableList()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -62,10 +61,25 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
                     getString(R.string.snackbar_max_interests, limit),
                     Snackbar.LENGTH_SHORT,
                 )
-                    .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
-                    .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+                    .setBackgroundTint(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.background_light
+                        )
+                    )
+                    .setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.on_background_light
+                        )
+                    )
                     .setAction(getString(R.string.snackbar_action_text)) { }
-                    .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+                    .setActionTextColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.on_background_light
+                        )
+                    )
                     .setAnchorView(binding.saveButton)
                     .show()
             }
@@ -88,10 +102,25 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
                     getString(R.string.snackbar_max_interests, limit),
                     Snackbar.LENGTH_SHORT,
                 )
-                    .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
-                    .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+                    .setBackgroundTint(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.background_light
+                        )
+                    )
+                    .setTextColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.on_background_light
+                        )
+                    )
                     .setAction(getString(R.string.snackbar_action_text)) { }
-                    .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+                    .setActionTextColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.on_background_light
+                        )
+                    )
                     .setAnchorView(binding.saveButton)
                     .show()
             }

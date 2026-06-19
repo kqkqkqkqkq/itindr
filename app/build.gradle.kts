@@ -110,4 +110,6 @@ dependencies {
     implementation(projects.dataChat)
     implementation(projects.commonKotlinExt)
     implementation(projects.coreNetwork)
+    implementation(projects.database)
+    implementation(projects.datastore)
 }

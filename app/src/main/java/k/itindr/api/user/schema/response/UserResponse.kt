@@ -9,8 +9,8 @@ data class UserResponse(
     val aboutMyself: String?,
     val avatar: String?,
     val topics: List<Topic>,
-
 ) {
+
     @Serializable
     data class Topic(
         val id: String,

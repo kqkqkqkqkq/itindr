@@ -5,8 +5,8 @@ import dagger.Provides
 import k.itindr.BuildConfig
 import k.itindr.api.auth.AuthApi
 import k.itindr.api.interceptor.AuthInterceptor
+import k.itindr.api.user.ProfileApi
 import k.itindr.api.user.UserApi
-import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import ru.k.core_network.OkHttpClientConfig
 import ru.k.core_network.RetrofitClientConfig
@@ -25,21 +25,30 @@ class ApiModule {
 
     @Provides
     @Singleton
-    fun provideRetrofitClient(okHttpClient: OkHttpClient): RetrofitClientConfig = RetrofitClientConfig(
-        json = itindrJson,
-        okHttpClient = okHttpClient,
-        baseUrl = BuildConfig.ITINDR_API_BASE_URL,
-    )
+    fun provideRetrofitClient(okHttpClient: OkHttpClient): RetrofitClientConfig =
+        RetrofitClientConfig(
+            json = itindrJson,
+            okHttpClient = okHttpClient,
+            baseUrl = BuildConfig.ITINDR_API_BASE_URL,
+        )
 
     @Provides
     @Singleton
-    fun provideAuthApi(retrofitClientConfig: RetrofitClientConfig): AuthApi = retrofitClientConfig.createApi(AuthApi::class.java)
+    fun provideAuthApi(retrofitClientConfig: RetrofitClientConfig): AuthApi =
+        retrofitClientConfig.createApi(AuthApi::class.java)
 
     @Provides
     @Singleton
-    fun provideUserApi(retrofitClientConfig: RetrofitClientConfig): UserApi = retrofitClientConfig.createApi(UserApi::class.java)
+    fun provideUserApi(retrofitClientConfig: RetrofitClientConfig): UserApi =
+        retrofitClientConfig.createApi(UserApi::class.java)
 
     @Provides
     @Singleton
-    fun provideChatsApi(retrofitClientConfig: RetrofitClientConfig): ChatApi = retrofitClientConfig.createApi(ChatApi::class.java)
+    fun provideChatsApi(retrofitClientConfig: RetrofitClientConfig): ChatApi =
+        retrofitClientConfig.createApi(ChatApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideProfileApi(retrofitClientConfig: RetrofitClientConfig): ProfileApi =
+        retrofitClientConfig.createApi(ProfileApi::class.java)
 }

@@ -7,7 +7,7 @@ import ru.k.core_navigation.navigation.PersonUio
 import ru.k.core_navigation.navigation.Screen
 
 fun NavGraphBuilder.flowNavigation(
-    navigateToMatch: (PersonUio, PersonUio) -> Unit,
+    navigateToMatch: (String, String) -> Unit,
 ) {
     composable<Screen.Flow> {
         FlowScreen(navigateToMatch)

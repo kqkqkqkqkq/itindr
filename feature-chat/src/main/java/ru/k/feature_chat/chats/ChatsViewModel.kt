@@ -27,7 +27,7 @@ class ChatsViewModel @Inject constructor(
                 repository.getChats()
             }.onSuccess { chats ->
                 Log.e("ChatsViewModel", "success")
-                _state.update { it.copy(chats = chats, errorMessage = null, isLoading = false) }
+//                _state.update { it.copy(chats = chats, errorMessage = null, isLoading = false) }
             }.onFailure { e ->
                 Log.e("ChatsViewModel", "${e}")
                 _state.update { it.copy(errorMessage = e.message, isLoading = false) }

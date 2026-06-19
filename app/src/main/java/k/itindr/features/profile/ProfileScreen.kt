@@ -1,6 +1,5 @@
 package k.itindr.features.profile
 
-import android.app.Application
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,22 +14,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Devices
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import k.itindr.AuthActivity
 import k.itindr.di.daggerViewModel
-import ru.k.core_ui.theme.ITindrTheme
 
 @Composable
 fun ProfileScreen(onEditNavigate: () -> Unit) {
-    ProfileScreenUi(onEditNavigate)
+
+    val viewModel = daggerViewModel<ProfileViewModel>()
+
+    ProfileScreenUi(onEditNavigate, viewModel)
 }
 
 @Composable
 fun ProfileScreenUi(
-    onEditNavigate: () -> Unit
+    onEditNavigate: () -> Unit,
+    viewModel: ProfileViewModel,
 ) {
+
+    val state = viewModel.state.collectAsStateWithLifecycle()
+
     val viewModel = daggerViewModel<ProfileViewModel>()
     val context = LocalContext.current
 
@@ -45,7 +49,7 @@ fun ProfileScreenUi(
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
             Text(
-                text = "Profile",
+                text = state.value.profile?.userId ?: "Profile",
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.titleMedium
             )
@@ -66,13 +70,5 @@ fun ProfileScreenUi(
                 )
             }
         }
-    }
-}
-
-@Preview(showBackground = true, device = Devices.PIXEL_9)
-@Composable
-private fun ProfileScreenUiPreview() {
-    ITindrTheme {
-        ProfileScreenUi {}
     }
 }

@@ -26,7 +26,7 @@ class ChatViewModel @Inject constructor(
             }.onSuccess { messagesList ->
                 _state.update {
                     it.copy(
-                        messages = messagesList.messages,
+                        messages = emptyList(),//messagesList.messages,
                         errorMessage = null,
                         isLoading = false,
                     )
@@ -38,4 +38,7 @@ class ChatViewModel @Inject constructor(
         }
     }
 
+    fun sendMessage() {
+
+    }
 }

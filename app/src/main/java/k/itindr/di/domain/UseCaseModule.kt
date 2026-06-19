@@ -3,6 +3,8 @@ package k.itindr.di.domain
 import dagger.Module
 import dagger.Provides
 import k.itindr.domain.auth.AuthRepository
+import k.itindr.domain.auth.ProfileRepository
+import k.itindr.domain.auth.usecase.GetProfileUseCase
 import k.itindr.domain.auth.usecase.LoginUseCase
 import k.itindr.domain.auth.usecase.LogoutUseCase
 import k.itindr.domain.auth.usecase.RegisterUseCase
@@ -43,4 +45,7 @@ class UseCaseModule {
 
     @Provides
     fun provideDislikePersonUseCase(flowRepository: FlowRepository) = DislikePersonUseCase(flowRepository)
+
+    @Provides
+    fun provideGetProfileUseCase(profileRepository: ProfileRepository) = GetProfileUseCase(profileRepository)
 }

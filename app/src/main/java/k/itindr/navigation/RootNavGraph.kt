@@ -40,12 +40,15 @@ fun RootNavGraph(
                 navController.navigateUp()
             }
         }
+
         editProfileScreen {
             navController.navigateUp()
         }
+
         peopleDetailScreen {
             navController.navigateUp()
         }
+
         bottomNavigationGraph(navController)
     }
 }

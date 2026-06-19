@@ -1,7 +1,7 @@
 package k.itindr.data.auth.mapper
 
 import k.itindr.api.auth.schema.response.TokensResponseDto
-import k.itindr.datastore.token.entity.TokenDso
+import com.example.datastore.entity.TokenDso
 
 fun TokensResponseDto.toTokenDso(): TokenDso {
     return TokenDso(

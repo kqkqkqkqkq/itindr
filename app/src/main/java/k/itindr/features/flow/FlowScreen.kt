@@ -13,7 +13,7 @@ import ru.k.core_navigation.navigation.PersonUio
 
 @Composable
 fun FlowScreen(
-    navigateToMatch: (PersonUio, PersonUio) -> Unit,
+    navigateToMatch: (String, String) -> Unit,
 ) {
     val viewModel = daggerViewModel<FlowViewModel>()
 
@@ -26,7 +26,7 @@ fun FlowScreen(
 @Composable
 private fun FlowScreenUi(
     viewModel: FlowViewModel,
-    navigateToMatch: (PersonUio, PersonUio) -> Unit,
+    navigateToMatch: (String, String) -> Unit,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
 

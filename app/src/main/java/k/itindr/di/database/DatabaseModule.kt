@@ -1,10 +1,10 @@
 package k.itindr.di.database
 
+import ru.k.database.ItindrDatabase
 import android.content.Context
 import dagger.Module
 import dagger.Provides
-import ru.k.data_chat.database.ChatDatabase
-import ru.k.data_chat.database.chatDatabase
+import ru.k.database.dao.chat.ChatDao
 import javax.inject.Singleton
 
 @Module
@@ -12,9 +12,9 @@ class DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideChatDatabase(context: Context) = chatDatabase(context)
+    fun provideItindrDatabase(context: Context): ItindrDatabase = ItindrDatabase.create(context)
 
     @Provides
     @Singleton
-    fun provideChatDao(chatDatabase: ChatDatabase) = chatDatabase.chatDao
+    fun provideChatDao(itindrDatabase: ItindrDatabase): ChatDao = itindrDatabase.chatDao
 }

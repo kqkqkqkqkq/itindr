@@ -17,8 +17,8 @@ sealed class Screen {
 
     @Serializable
     data class Match(
-        val currentPerson: PersonUio,
-        val matchedPerson: PersonUio,
+        val currentPerson: String,
+        val matchedPerson: String,
     ) : Screen()
 
     @Serializable
