@@ -31,26 +31,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import ru.k.core_ui.R
 import ru.k.core_ui.preview.ItindrPreview
 import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.ITindrTheme
 import ru.k.core_ui.theme.WhiteColor
+import ru.k.feature_chat.R
 import ru.k.feature_chat.chats.ChatsViewModel
 import ru.k.feature_chat.chats.chat.components.ChatHeader
 import ru.k.feature_chat.chats.chat.components.MessageInputBar
 import ru.k.feature_chat.chats.chat.components.MessageItem
-import ru.k.feature_chat.chats.models.ChatUio
-import ru.k.feature_chat.chats.models.MessageContentUio
-import ru.k.feature_chat.chats.models.UserUio
-import ru.k.feature_chat.mock.chat.ChatMockData
-import ru.k.feature_chat.mock.chat.ChatMockData.currentUser
 
 @Composable
 fun ChatScreen(
@@ -123,7 +119,7 @@ private fun ChatScreenUi(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     items(state.messages) { message ->
-                        MessageItem(message, currentUser)
+                        MessageItem(message, requireNotNull(state.currentUser))
                     }
                 }
             }

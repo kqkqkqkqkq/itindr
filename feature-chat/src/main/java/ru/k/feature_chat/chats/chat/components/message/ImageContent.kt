@@ -20,13 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDateTime
 import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.WhiteColor
-import ru.k.feature_chat.R
-import ru.k.feature_chat.mock.chat.ChatMockData
 import ru.k.feature_chat.util.formatForMessage
 
 @Composable
@@ -36,20 +33,13 @@ fun ImageContent(
     isOwnMessage: Boolean,
     onImageClick: () -> Unit,
 ) {
-
-    // TODO("mock image")
-    val mockImage =
-        ChatMockData.createImageByteArray(LocalContext.current, R.drawable.mock_portrait_4)
-    val mockBitmap = remember(mockImage) {
-        BitmapFactory.decodeByteArray(mockImage, 0, mockImage.size).asImageBitmap()
-    }
-
     val r = 16.dp
     val shape = if (isOwnMessage) RoundedCornerShape(r, r, 0.dp, r) else
         RoundedCornerShape(r, r, r, 0.dp)
-//    val bitmap = remember(imageData) {
-//        BitmapFactory.decodeByteArray(imageData, 0, imageData.size).asImageBitmap()
-//    }
+
+    val bitmap = remember(imageData) {
+        BitmapFactory.decodeByteArray(imageData, 0, imageData.size).asImageBitmap()
+    }
 
     val dateOrientation = if (isOwnMessage) Alignment.BottomEnd else Alignment.BottomStart
 
@@ -62,7 +52,7 @@ fun ImageContent(
             .clickable { onImageClick() },
     ) {
         Image(
-            bitmap = mockBitmap,
+            bitmap = bitmap,
             contentDescription = "Message image",
             modifier = Modifier
                 .widthIn(max = 200.dp)

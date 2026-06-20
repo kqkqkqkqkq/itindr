@@ -2,6 +2,7 @@ package k.itindr.features.flow
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import k.itindr.domain.auth.usecase.GetProfileUseCase
 import k.itindr.domain.flow.usecase.DislikePersonUseCase
 import k.itindr.domain.flow.usecase.GetPersonsFeedUseCase
 import k.itindr.domain.flow.usecase.LikePersonUseCase
@@ -18,6 +19,7 @@ class FlowViewModel @Inject constructor(
     private val getPersonsFeedUseCase: GetPersonsFeedUseCase,
     private val likePersonUseCase: LikePersonUseCase,
     private val dislikePersonUseCase: DislikePersonUseCase,
+    private val getProfileUseCase: GetProfileUseCase,
     private val dispatcherProvider: DispatcherProvider,
 ) : ViewModel() {
 
@@ -44,17 +46,11 @@ class FlowViewModel @Inject constructor(
                         ),
                     ),
                 )
-                // TODO("get current user")
-                val currentPerson = PersonUio(
-                    id = "",
-                    name = "",
-                    aboutMyself = "",
-                    avatar = "",
-                    topics = emptyList(),
-                )
-                if (true) { // isMatch) {
+
+                val currentPerson = _state.value.getContent().currentUser
+                if (isMatch) {
                     withContext(dispatcherProvider.main) {
-                        navigateToMatch(currentPerson.id, person.id)
+                        navigateToMatch(currentPerson.userId, person.id)
                     }
                 }
             }.onFailure { e ->
@@ -84,14 +80,19 @@ class FlowViewModel @Inject constructor(
     private fun loadPersons() {
         viewModelScope.launch(dispatcherProvider.default) {
             getPersonsFeedUseCase().onSuccess { persons ->
-                _state.emit(
-                    FlowState.Content(
-                        FlowContent(
-                            persons = persons.map { it.toPersonUio() },
-                            snackbarMessage = null,
+                getProfileUseCase().onSuccess { currentPerson ->
+                    _state.emit(
+                        FlowState.Content(
+                            FlowContent(
+                                persons = persons.map { it.toPersonUio() },
+                                snackbarMessage = null,
+                                currentUser = currentPerson,
+                            ),
                         ),
-                    ),
-                )
+                    )
+                }.onFailure { e ->
+                    _state.emit(FlowState.Error(e.message))
+                }
             }.onFailure { e ->
                 _state.emit(FlowState.Error(e.message))
             }

@@ -43,6 +43,7 @@ import k.itindr.R
 import k.itindr.di.daggerViewModel
 import ru.k.core_ui.components.chip.InterestChip
 import ru.k.core_ui.theme.BlackColor
+import ru.k.core_ui.R as CoreUiR
 
 @Composable
 fun ProfileScreen(onEditNavigate: () -> Unit) {
@@ -158,7 +159,7 @@ private fun ProfileScreenUi(
                     fallback = painterResource(R.drawable.mock_portrait_4),
                 )
                 Text(
-                    text = state.profile?.name?.ifBlank { stringResource(R.string.no_name) } ?: stringResource(R.string.no_name),
+                    text = state.profile?.name?.ifBlank { stringResource(CoreUiR.string.no_name) } ?: stringResource(CoreUiR.string.no_name),
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier
