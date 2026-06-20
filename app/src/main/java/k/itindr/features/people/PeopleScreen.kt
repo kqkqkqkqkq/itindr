@@ -1,69 +1,70 @@
 package k.itindr.features.people
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.tooling.preview.Devices
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ru.k.core_ui.theme.ITindrTheme
+import k.itindr.di.daggerViewModel
 
 @Composable
-fun PeopleScreen(onNavigateToPeopleDetails: (Int) -> Unit) {
-    PeopleScreenUi(onNavigateToPeopleDetails)
+fun PeopleScreen(onNavigateToPeopleDetails: (String) -> Unit) {
+
+    val viewModel = daggerViewModel<PeopleViewModel>()
+
+    PeopleScreenUi(onNavigateToPeopleDetails, viewModel)
 }
 
 @Composable
 fun PeopleScreenUi(
-    onNavigateToPeopleDetails: (Int) -> Unit
+    onNavigateToPeopleDetails: (String) -> Unit,
+    viewModel: PeopleViewModel,
 ) {
-    val people = (1..2)
+
+    val state by viewModel.state.collectAsState()
+    val buffer = 4
 
     Scaffold(
         containerColor = Color.Transparent,
     ) { paddingValues ->
-        Column(
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
                 .testTag(PeopleScreenTestTag.MAIN_CONTAINER),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+            verticalArrangement = Arrangement.spacedBy(24.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = "People",
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.titleMedium
-            )
-            people.forEach { id ->
+            itemsIndexed(state.peoples) { i, people ->
+
+                if (i >= state.peoples.size - buffer && !state.isLoading) {
+                    viewModel.getNextPage()
+                }
+
                 Button(
-                    onClick = { onNavigateToPeopleDetails(id) }
+                    onClick = { onNavigateToPeopleDetails(people.id) }
                 ) {
                     Text(
-                        text = "People $id",
+                        text = "People ${people.id}",
                         color = MaterialTheme.colorScheme.onBackground,
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
             }
         }
-    }
-}
-
-@Preview(showBackground = true, device = Devices.PIXEL_9)
-@Composable
-private fun PeopleScreenUiPreview() {
-    ITindrTheme {
-        PeopleScreenUi {}
     }
 }
