@@ -3,15 +3,19 @@ package k.itindr.features.profile.edit
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import coil3.Uri
+import k.itindr.domain.auth.ProfileRepository
 import k.itindr.domain.auth.usecase.GetProfileUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.InputStream
 import javax.inject.Inject
 
-class EditProfileViewModel @Inject constructor (
+class EditProfileViewModel @Inject constructor(
     private val getProfileUseCase: GetProfileUseCase,
+    private val repository: ProfileRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(EditProfileState())
@@ -20,9 +24,9 @@ class EditProfileViewModel @Inject constructor (
     init {
         viewModelScope.launch {
             getProfileUseCase().onSuccess { profile ->
-                _state.emit(EditProfileState(profile = profile))
+                _state.update { it.copy(profile = profile, isLoading = false, error = null) }
             }.onFailure { e ->
-                _state.emit(EditProfileState(error = e.message))
+                _state.update { it.copy(error = e.message, isLoading = false) }
             }
         }
     }
@@ -35,9 +39,43 @@ class EditProfileViewModel @Inject constructor (
         _state.update { it.copy(profile = it.profile?.copy(aboutMyself = aboutMyself)) }
     }
 
-    fun saveProfile() {
+    fun editPhoto(
+        photoUri: Uri,
+        imageStreamProvider: () -> InputStream?,
+        mimeType: String,
+    ) {
         viewModelScope.launch {
-            Log.d("SaveProfile", "${_state.value.profile}")
+            val result = repository.uploadAvatar(imageStreamProvider, mimeType)
+
+            result.onSuccess {
+                Log.d("UploadAvatar", "success")
+                _state.update { it.copy(photoUri = photoUri) }
+                Log.d("UploadAvatar", "Avatar ${_state.value.profile?.avatar}")
+            }.onFailure { error ->
+                Log.e("UploadAvatar", error.message.orEmpty())
+                _state.update { it.copy(error = error.message) }
+            }
+        }
+    }
+
+    fun removePhoto() {
+        _state.update { it.copy(photoUri = null) }
+        viewModelScope.launch {
+            repository.deleteAvatar().onSuccess {
+            }.onFailure {
+            }
+        }
+    }
+
+    fun saveProfile(onSuccess: () -> Unit) {
+        viewModelScope.launch {
+            Log.d("EditViewModel", _state.value.profile.toString())
+            repository.updateProfile(requireNotNull(_state.value.profile)).onSuccess {
+                Log.d("EditViewModel", "Success")
+                onSuccess()
+            }.onFailure {
+                Log.d("EditViewModel", "Error")
+            }
         }
     }
 }

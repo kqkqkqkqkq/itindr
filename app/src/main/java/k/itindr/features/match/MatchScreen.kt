@@ -22,8 +22,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import k.itindr.R
-import ru.k.core_navigation.navigation.PersonUio
 import k.itindr.features.match.components.MatchPersonsComponent
+import ru.k.core_navigation.navigation.PersonUio
 import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.ITindrTheme
 
@@ -41,7 +41,6 @@ private fun MatchScreenUi(
     currentUserId: String,
     matchedPersonId: String,
 ) {
-
     // TODO(load user by id)
 
     val currentUser = PersonUio(
@@ -94,7 +93,6 @@ private fun MatchScreenUi(
             }
             Button(
                 onClick = {
-
                 },
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -122,7 +120,6 @@ private fun MatchScreenUi(
 private fun MatchScreenUiPreview() {
     ITindrTheme {
         MatchScreen("", "") {
-
         }
     }
 }

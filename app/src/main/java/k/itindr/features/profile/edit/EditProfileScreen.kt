@@ -1,5 +1,10 @@
 package k.itindr.features.profile.edit
 
+import android.content.Intent
+import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,13 +37,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import coil3.toCoilUri
 import k.itindr.R
 import k.itindr.di.daggerViewModel
 import ru.k.core_ui.components.chip.InterestChip
@@ -50,7 +58,6 @@ import ru.k.core_ui.R as CoreUiR
 fun EditProfileScreen(
     onNavigateBack: () -> Unit,
 ) {
-
     val viewModel = daggerViewModel<EditProfileViewModel>()
 
     EditProfileScreenUi(onNavigateBack, viewModel)
@@ -61,8 +68,30 @@ private fun EditProfileScreenUi(
     onNavigateBack: () -> Unit,
     viewModel: EditProfileViewModel,
 ) {
-
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    val pickMedia =
+        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            if (uri != null) {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+
+                val androidUri = uri.toString().toUri()
+                val contentResolver = context.contentResolver
+                val mimeType = contentResolver.getType(androidUri) ?: "image/jpeg"
+
+                viewModel.editPhoto(
+                    photoUri = uri.toCoilUri(),
+                    imageStreamProvider = { contentResolver.openInputStream(androidUri) },
+                    mimeType = mimeType,
+                )
+            } else {
+                Log.d("PhotoPicker", "No media selected")
+            }
+        }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -126,7 +155,7 @@ private fun EditProfileScreenUi(
                         ),
                 ) {
                     AsyncImage(
-                        model = state.profile?.avatar,
+                        model = state.photoUri ?: state.profile?.avatar,
                         contentDescription = "User avatar",
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.FillWidth,
@@ -143,7 +172,7 @@ private fun EditProfileScreenUi(
                 ) {
                     Button(
                         onClick = {
-                            // TODO("change photo")
+                            pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                         },
                         modifier = Modifier,
                         shape = MaterialTheme.shapes.medium,
@@ -178,7 +207,7 @@ private fun EditProfileScreenUi(
 
                     Button(
                         onClick = {
-                            // TODO("delete photo")
+                            viewModel.removePhoto()
                         },
                         modifier = Modifier,
                         shape = MaterialTheme.shapes.medium,
@@ -313,8 +342,7 @@ private fun EditProfileScreenUi(
 
             Button(
                 onClick = {
-                    viewModel.saveProfile()
-                    onNavigateBack()
+                    viewModel.saveProfile(onNavigateBack)
                 },
                 modifier = Modifier
                     .padding(bottom = 24.dp)

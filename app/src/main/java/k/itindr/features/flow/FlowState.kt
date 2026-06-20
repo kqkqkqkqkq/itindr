@@ -8,7 +8,7 @@ sealed class FlowState {
 }
 
 fun FlowState.getContent(): FlowContent {
-    return when (this){
+    return when (this) {
         is FlowState.Content -> content
         else -> throw IllegalStateException("Flow state is not a content")
     }

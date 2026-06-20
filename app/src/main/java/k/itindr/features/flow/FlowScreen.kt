@@ -9,7 +9,6 @@ import k.itindr.features.flow.state.FlowScreenContent
 import k.itindr.features.flow.state.FlowScreenError
 import k.itindr.features.flow.state.FlowScreenInitial
 import k.itindr.features.flow.state.FlowScreenLoading
-import ru.k.core_navigation.navigation.PersonUio
 
 @Composable
 fun FlowScreen(
