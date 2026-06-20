@@ -47,4 +47,6 @@
     <string name="input_name">Имя</string>
     <string name="inut_about">О себе</string>
     <string name="input_interests">Укажите интересы</string>
+    <string name="placeholder_name">Ваше имя</string>
+    <string name="placeholder_about_you">Опишите себя</string>
 </resources>

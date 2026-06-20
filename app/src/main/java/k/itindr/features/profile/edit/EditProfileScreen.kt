@@ -4,11 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -19,6 +21,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,12 +34,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import k.itindr.R
 import k.itindr.di.daggerViewModel
+import ru.k.core_ui.components.chip.InterestChip
 import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.WhiteColor
 import ru.k.core_ui.R as CoreUiR
@@ -163,7 +169,8 @@ private fun EditProfileScreenUi(
                             Text(
                                 text = stringResource(R.string.change_photo),
                                 color = MaterialTheme.colorScheme.onBackground,
-                                style = MaterialTheme.typography.labelLarge,
+                                style = MaterialTheme.typography.labelLarge
+                                    .copy(fontWeight = FontWeight.SemiBold),
                                 modifier = Modifier,
                             )
                         }
@@ -197,7 +204,8 @@ private fun EditProfileScreenUi(
                             Text(
                                 text = stringResource(R.string.delete_photo),
                                 color = MaterialTheme.colorScheme.onBackground,
-                                style = MaterialTheme.typography.labelLarge,
+                                style = MaterialTheme.typography.labelLarge
+                                    .copy(fontWeight = FontWeight.SemiBold),
                                 modifier = Modifier,
                             )
                         }
@@ -212,11 +220,100 @@ private fun EditProfileScreenUi(
                 modifier = Modifier,
             )
 
+            OutlinedTextField(
+                value = state.profile?.name.orEmpty(),
+                onValueChange = {
+                    viewModel.editName(it)
+                },
+                modifier = Modifier
+                    .fillMaxWidth(),
+                textStyle = MaterialTheme.typography.bodyMedium,
+                colors = OutlinedTextFieldDefaults.colors(
+                    unfocusedContainerColor = MaterialTheme.colorScheme.onBackground.copy(0.2f),
+                    focusedContainerColor = MaterialTheme.colorScheme.onBackground.copy(0.2f),
+                    disabledContainerColor = MaterialTheme.colorScheme.onBackground.copy(0.2f),
+                    unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
+                    focusedTextColor = MaterialTheme.colorScheme.onBackground,
+                    disabledTextColor = MaterialTheme.colorScheme.onBackground,
+                    cursorColor = MaterialTheme.colorScheme.onBackground,
+                    focusedBorderColor = Color.Transparent,
+                    unfocusedBorderColor = Color.Transparent,
+                    disabledBorderColor = Color.Transparent,
+                    errorBorderColor = Color.Transparent,
+                ),
+                shape = MaterialTheme.shapes.medium,
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.placeholder_name),
+                        color = MaterialTheme.colorScheme.onBackground.copy(0.5f),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            )
+
+            Text(
+                text = stringResource(R.string.inut_about),
+                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier,
+            )
+
+            OutlinedTextField(
+                value = state.profile?.aboutMyself.orEmpty(),
+                onValueChange = {
+                    viewModel.editAboutMyself(it)
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(128.dp),
+                textStyle = MaterialTheme.typography.bodyMedium,
+                colors = OutlinedTextFieldDefaults.colors(
+                    unfocusedContainerColor = MaterialTheme.colorScheme.onBackground.copy(0.2f),
+                    focusedContainerColor = MaterialTheme.colorScheme.onBackground.copy(0.2f),
+                    disabledContainerColor = MaterialTheme.colorScheme.onBackground.copy(0.2f),
+                    unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
+                    focusedTextColor = MaterialTheme.colorScheme.onBackground,
+                    disabledTextColor = MaterialTheme.colorScheme.onBackground,
+                    cursorColor = MaterialTheme.colorScheme.onBackground,
+                    focusedBorderColor = Color.Transparent,
+                    unfocusedBorderColor = Color.Transparent,
+                    disabledBorderColor = Color.Transparent,
+                    errorBorderColor = Color.Transparent,
+                ),
+                shape = MaterialTheme.shapes.medium,
+                placeholder = {
+                    Text(
+                        text = stringResource(R.string.placeholder_about_you),
+                        color = MaterialTheme.colorScheme.onBackground.copy(0.5f),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                },
+                maxLines = 4,
+            )
+
+            Text(
+                text = stringResource(R.string.input_interests),
+                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier,
+            )
+
+            FlowRow(
+                modifier = Modifier,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.Top,
+            ) {
+                state.profile?.topics?.forEach { interest ->
+                    InterestChip(interest.title)
+                }
+            }
+
             Spacer(modifier = Modifier.weight(1f))
 
             Button(
                 onClick = {
-                    // TODO("save changes and navigate back")
+                    viewModel.saveProfile()
                     onNavigateBack()
                 },
                 modifier = Modifier
