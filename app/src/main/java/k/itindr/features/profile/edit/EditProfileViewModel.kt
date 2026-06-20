@@ -1,10 +1,12 @@
 package k.itindr.features.profile.edit
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import k.itindr.domain.auth.usecase.GetProfileUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -25,4 +27,17 @@ class EditProfileViewModel @Inject constructor (
         }
     }
 
+    fun editName(name: String) {
+        _state.update { it.copy(profile = it.profile?.copy(name = name)) }
+    }
+
+    fun editAboutMyself(aboutMyself: String) {
+        _state.update { it.copy(profile = it.profile?.copy(aboutMyself = aboutMyself)) }
+    }
+
+    fun saveProfile() {
+        viewModelScope.launch {
+            Log.d("SaveProfile", "${_state.value.profile}")
+        }
+    }
 }

@@ -49,4 +49,6 @@
     <string name="input_name">Name</string>
     <string name="inut_about">About you</string>
     <string name="input_interests">Select interests</string>
+    <string name="placeholder_name">Your name</string>
+    <string name="placeholder_about_you">Describe yourself</string>
 </resources>
