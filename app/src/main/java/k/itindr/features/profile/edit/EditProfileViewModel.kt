@@ -49,7 +49,6 @@ class EditProfileViewModel @Inject constructor(
         }
     }
 
-
     fun editName(name: String) {
         _state.update { it.copy(profile = it.profile?.copy(name = name)) }
     }
@@ -98,18 +97,6 @@ class EditProfileViewModel @Inject constructor(
             }
         }
     }
-
-//    fun saveProfile(onSuccess: () -> Unit) {
-//        viewModelScope.launch {
-//            Log.d("EditViewModel", _state.value.profile.toString())
-//            repository.updateProfile(requireNotNull(_state.value.profile)).onSuccess {
-//                Log.d("EditViewModel", "Success")
-//                onSuccess()
-//            }.onFailure {
-//                Log.d("EditViewModel", "Error")
-//            }
-//        }
-//    }
 
     fun updateTopics(topic: Profile.Topic) {
         val currentTopics = _state.value.selectedTopics
