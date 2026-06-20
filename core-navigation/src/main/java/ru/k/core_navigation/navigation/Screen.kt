@@ -7,7 +7,7 @@ import ru.k.core_navigation.R
 sealed class Screen {
 
     @Serializable
-    data class PeopleDetails(val id: Int) : Screen()
+    data class PeopleDetails(val id: String) : Screen()
 
     @Serializable
     data class Chat(val id: String) : Screen()

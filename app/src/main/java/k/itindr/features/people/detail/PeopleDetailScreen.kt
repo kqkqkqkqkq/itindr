@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun PeopleDetailScreen(
-    id: Int,
+    id: String,
     onNavigateBack: () -> Unit,
 ) {
     Column(
