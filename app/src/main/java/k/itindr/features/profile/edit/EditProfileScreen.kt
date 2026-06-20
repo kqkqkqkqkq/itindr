@@ -333,8 +333,15 @@ private fun EditProfileScreenUi(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 itemVerticalAlignment = Alignment.Top,
             ) {
-                state.profile?.topics?.forEach { interest ->
-                    InterestChip(interest.title)
+                state.topics.forEach { interest ->
+                    val isSelected = interest in state.selectedTopics
+
+                    InterestChip(
+                        label = interest.title,
+                        isSelected = isSelected
+                    ) {
+                        viewModel.updateTopics(interest)
+                    }
                 }
             }
 
