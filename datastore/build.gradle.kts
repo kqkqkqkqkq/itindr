@@ -40,7 +40,7 @@ detekt {
 dependencies {
     implementation(libs.androidx.core.ktx)
     // DataStore
-    implementation(libs.datastore.preferences)
+    api(libs.datastore.preferences)
     // Coroutines
     implementation(libs.kotlinx.coroutines.core)
     // DI
