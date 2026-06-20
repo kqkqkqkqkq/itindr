@@ -6,10 +6,9 @@ import kotlinx.coroutines.launch
 import ru.k.domain_chat.ChatsRepository
 import javax.inject.Inject
 
-class MatchScreenViewModel @Inject constructor (
+class MatchScreenViewModel @Inject constructor(
     private val chatsRepository: ChatsRepository,
-): ViewModel() {
-
+) : ViewModel() {
 
     fun onCreateNewChat(
         matchedUserId: String,
@@ -19,7 +18,6 @@ class MatchScreenViewModel @Inject constructor (
             chatsRepository.createNewChat(matchedUserId).onSuccess {
 //                navigateToNewChat()
             }.onFailure {
-
             }
         }
     }

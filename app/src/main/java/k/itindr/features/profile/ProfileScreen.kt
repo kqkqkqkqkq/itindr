@@ -46,8 +46,11 @@ import ru.k.core_ui.theme.BlackColor
 
 @Composable
 fun ProfileScreen(onEditNavigate: () -> Unit) {
-
     val viewModel = daggerViewModel<ProfileViewModel>()
+
+    LaunchedEffect(Unit) {
+        viewModel.loadProfile()
+    }
 
     ProfileScreenUi(onEditNavigate, viewModel)
 }
@@ -57,7 +60,6 @@ private fun ProfileScreenUi(
     onEditNavigate: () -> Unit,
     viewModel: ProfileViewModel,
 ) {
-
     val state by viewModel.state.collectAsStateWithLifecycle()
     val viewModel = daggerViewModel<ProfileViewModel>()
     val context = LocalContext.current
@@ -169,7 +171,7 @@ private fun ProfileScreenUi(
 
             if (state.profile?.topics.isNullOrEmpty()) {
                 Text(
-                    text = state.profile?.name?.ifBlank { stringResource(R.string.empty_topics) } ?: stringResource(R.string.empty_topics),
+                    text = stringResource(R.string.empty_topics),
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier,
@@ -189,7 +191,8 @@ private fun ProfileScreenUi(
             }
 
             Text(
-                text = state.profile?.aboutMyself?.ifBlank { stringResource(R.string.empty_description) } ?: stringResource(R.string.empty_description),
+                text = state.profile?.aboutMyself?.ifBlank { stringResource(R.string.empty_description) }
+                    ?: stringResource(R.string.empty_description),
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier,

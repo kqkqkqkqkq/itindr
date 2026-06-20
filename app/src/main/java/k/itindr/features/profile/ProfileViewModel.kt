@@ -7,6 +7,7 @@ import k.itindr.domain.auth.usecase.GetProfileUseCase
 import k.itindr.domain.auth.usecase.LogoutUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -18,17 +19,16 @@ class ProfileViewModel @Inject constructor(
     private val _state = MutableStateFlow(ProfileState())
     val state = _state.asStateFlow()
 
-    init {
+    fun loadProfile() {
         viewModelScope.launch {
             getProfileUseCase().onSuccess { profile ->
-                _state.emit(ProfileState(profile = profile))
+                _state.update { it.copy(profile = profile, error = null, isLoading = false) }
                 Log.d("State", "${_state.value}")
             }.onFailure { e ->
-                _state.emit(ProfileState(error = e.message))
+                _state.update { it.copy(error = e.message, isLoading = false) }
             }
         }
     }
-
 
     fun logout(onLogout: () -> Unit) {
         viewModelScope.launch {
