@@ -24,7 +24,7 @@ fun CurrentUserProfileDso.toProfile() = Profile(
 fun Profile.toUpdateProfileRequest() = UpdateProfileRequest(
     name = name,
     aboutMyself = aboutMyself,
-    topics = topics.map { UserResponse.Topic(it.id, it.title) }
+    topics = topics.map { it.id },
 )
 
 fun UserResponse.toProfile() = Profile(

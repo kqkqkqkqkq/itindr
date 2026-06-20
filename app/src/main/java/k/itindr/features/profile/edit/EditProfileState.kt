@@ -8,4 +8,6 @@ data class EditProfileState(
     val error: String? = null,
     val isLoading: Boolean = false,
     val photoUri: Uri? = null,
+    val topics: List<Profile.Topic> = emptyList(),
+    val selectedTopics: List<Profile.Topic> = emptyList(),
 )
