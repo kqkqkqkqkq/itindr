@@ -9,4 +9,6 @@ data class ChatState(
     val errorMessage: String? = null,
     val isLoading: Boolean = false,
     val currentUser: UserUio? = null,
+    val limit: Int = 10,
+    val offset: Int = 0,
 )

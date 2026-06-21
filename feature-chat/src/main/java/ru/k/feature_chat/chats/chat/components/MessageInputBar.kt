@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.k.core_ui.preview.ItindrPreview
 import ru.k.core_ui.theme.BlackColor
@@ -37,11 +38,11 @@ import ru.k.feature_chat.R
 
 @Composable
 fun MessageInputBar(
-    onSend: (String) -> Unit,
+    text: String,
+    onSend: () -> Unit,
     onChooseImage: () -> Unit,
+    onEditText: (String) -> Unit,
 ) {
-
-    var text by remember { mutableStateOf("") }
 
     Row(
         modifier = Modifier
@@ -78,9 +79,7 @@ fun MessageInputBar(
         ) {
             TextField(
                 value = text,
-                onValueChange = {
-                    text = it
-                },
+                onValueChange = onEditText,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
@@ -97,15 +96,14 @@ fun MessageInputBar(
                 textStyle = MaterialTheme.typography.bodyMedium,
                 placeholder = {
                     Text(
-                        text = "Message...", // TODO("move to resources")
+                        text = stringResource(R.string.message_placeholder),
                         style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onBackground,
                     )
                 }
             )
             IconButton(
-                onClick = {
-
-                },
+                onClick = onSend,
                 colors = IconButtonDefaults.iconButtonColors(
                     containerColor = MaterialTheme.colorScheme.onBackground,
                     contentColor = BlackColor,
@@ -120,13 +118,5 @@ fun MessageInputBar(
                 )
             }
         }
-    }
-}
-
-@ItindrPreview
-@Composable
-private fun MessageBarInputPreview() {
-    ITindrTheme {
-        MessageInputBar({}, {})
     }
 }

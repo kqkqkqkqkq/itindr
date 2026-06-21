@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.util.Log.v
 import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.core.content.ContextCompat
@@ -26,6 +25,7 @@ import k.itindr.utils.ui.FragmentViewBindingDelegate
 import k.itindr.utils.ui.doOnApplyWindowInset
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import ru.k.core_ui.R as CoreUiR
 
 class LoginFragment : Fragment(R.layout.fragment_login) {
 
@@ -83,7 +83,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         )
             .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
             .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
-            .setAction(getString(R.string.snackbar_action_text)) { }
+            .setAction(getString(CoreUiR.string.snackbar_action_text)) { }
             .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
             .setAnchorView(binding.backButton)
             .show()

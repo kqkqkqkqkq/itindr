@@ -20,11 +20,13 @@ import k.itindr.domain.profile.usecase.UpdateProfileUseCase
 import k.itindr.domain.profile.usecase.UploadAvatarUseCase
 import k.itindr.domain.topic.TopicRepository
 import k.itindr.domain.topic.usecase.GetTopicsUseCase
+import k.itindr.features.profile.mapper.toUserUio
 import ru.k.domain_chat.ChatsRepository
 import ru.k.domain_chat.usecase.CreateNewChatUseCase
 import ru.k.domain_chat.usecase.GetChatsUseCase
 import ru.k.domain_chat.usecase.GetMessagesForChatUseCase
 import ru.k.domain_chat.usecase.SendMessageToChatUseCase
+import ru.k.feature_chat.chats.chat.CurrentUserProvider
 
 @Suppress("TooManyFunctions")
 @Module
@@ -98,4 +100,11 @@ class UseCaseModule {
     @Provides
     fun provideSendMessageToChatUseCase(chatRepository: ChatsRepository) =
         SendMessageToChatUseCase(chatRepository)
+
+    @Provides
+    fun provideCurrentUserProvider(
+        getProfileUseCase: GetProfileUseCase
+    ): CurrentUserProvider = CurrentUserProvider {
+        getProfileUseCase().map { it.toUserUio() }
+    }
 }

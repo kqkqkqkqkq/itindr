@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.animation.AnimationUtils
-import androidx.compose.runtime.snapshots.Snapshot.Companion.observe
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -27,6 +26,7 @@ import k.itindr.utils.ui.FragmentViewBindingDelegate
 import k.itindr.utils.ui.doOnApplyWindowInset
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import ru.k.core_ui.R as CoreUiR
 
 class RegisterFragment : Fragment(R.layout.fragment_register) {
     private val binding by FragmentViewBindingDelegate(FragmentRegisterBinding::bind)
@@ -86,7 +86,7 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         )
             .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
             .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
-            .setAction(getString(R.string.snackbar_action_text)) { }
+            .setAction(getString(CoreUiR.string.snackbar_action_text)) { }
             .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
             .setAnchorView(binding.backButton)
             .show()
