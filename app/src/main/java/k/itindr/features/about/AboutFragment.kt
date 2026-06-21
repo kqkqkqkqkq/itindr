@@ -18,9 +18,9 @@ import k.itindr.utils.ui.FragmentViewBindingDelegate
 class AboutFragment : Fragment(R.layout.fragment_about) {
 
     private val binding by FragmentViewBindingDelegate(FragmentAboutBinding::bind)
-    private val interests = emptyList<InterestUio>().toMutableList()
+    private val interests = emptyList<TopicUio>().toMutableList()
 
-    private val interestsSingle = emptyList<InterestUio>().toMutableList()
+    private val interestsSingle = emptyList<TopicUio>().toMutableList()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

@@ -1,9 +1,10 @@
-package k.itindr.data.auth.mapper
+package k.itindr.data.profile.mapper
 
 import com.example.datastore.entity.CurrentUserProfileDso
 import k.itindr.api.user.schema.request.UpdateProfileRequest
 import k.itindr.api.user.schema.response.UserResponse
-import k.itindr.domain.auth.models.Profile
+import k.itindr.data.topic.mapper.toTopic
+import k.itindr.domain.profile.models.Profile
 
 fun UserResponse.toCurrentUserProfileDso() = CurrentUserProfileDso(
     userId = userId,
@@ -18,7 +19,7 @@ fun CurrentUserProfileDso.toProfile() = Profile(
     name = name,
     aboutMyself = aboutMyself,
     avatar = avatar,
-    topics = topics.map { Profile.Topic(it.id, it.title) },
+    topics = topics.map { it.toTopic() },
 )
 
 fun Profile.toUpdateProfileRequest() = UpdateProfileRequest(
@@ -32,5 +33,5 @@ fun UserResponse.toProfile() = Profile(
     name = name,
     aboutMyself = aboutMyself,
     avatar = avatar,
-    topics = topics.map { Profile.Topic(it.id, it.title) },
+    topics = topics.map { it.toTopic() },
 )

@@ -1,6 +1,6 @@
 package k.itindr.features.about
 
-data class InterestUio(
+data class TopicUio(
     val id: Int,
     val name: String,
     val isSelected: Boolean = false,

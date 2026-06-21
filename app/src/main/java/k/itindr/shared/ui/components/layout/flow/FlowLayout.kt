@@ -8,7 +8,7 @@ import androidx.core.content.withStyledAttributes
 import androidx.core.view.isGone
 import com.google.android.material.chip.Chip
 import k.itindr.R
-import k.itindr.features.about.InterestUio
+import k.itindr.features.about.TopicUio
 
 class FlowLayout @JvmOverloads constructor(
     context: Context,
@@ -38,7 +38,7 @@ class FlowLayout @JvmOverloads constructor(
         }
     }
 
-    fun setItems(items: List<InterestUio>) {
+    fun setItems(items: List<TopicUio>) {
         removeAllViews()
         selectedItems.clear()
         for (item in items) {
@@ -65,7 +65,7 @@ class FlowLayout @JvmOverloads constructor(
         updateAllChipsClickability()
     }
 
-    private fun handleItemClick(item: InterestUio) {
+    private fun handleItemClick(item: TopicUio) {
         attributes.maxSelectedItems?.let { limit ->
             if (selectedItems.size >= limit && !selectedItems.contains(item.id)) {
                 actions?.onSelectionLimitReached(limit)

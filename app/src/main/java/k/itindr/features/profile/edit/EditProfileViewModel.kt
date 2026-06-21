@@ -4,10 +4,13 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import coil3.Uri
-import k.itindr.domain.auth.ProfileRepository
-import k.itindr.domain.auth.models.Profile
-import k.itindr.domain.auth.usecase.GetProfileUseCase
-import k.itindr.domain.topic.TopicRepository
+import k.itindr.domain.profile.ProfileRepository
+import k.itindr.domain.profile.usecase.DeleteAvatarUseCase
+import k.itindr.domain.profile.usecase.GetProfileUseCase
+import k.itindr.domain.profile.usecase.UpdateProfileUseCase
+import k.itindr.domain.profile.usecase.UploadAvatarUseCase
+import k.itindr.domain.topic.models.Topic
+import k.itindr.domain.topic.usecase.GetTopicsUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -17,8 +20,10 @@ import javax.inject.Inject
 
 class EditProfileViewModel @Inject constructor(
     private val getProfileUseCase: GetProfileUseCase,
-    private val repository: ProfileRepository,
-    private val topicRepository: TopicRepository,
+    private val getTopicsUseCase: GetTopicsUseCase,
+    private val uploadAvatarUseCase: UploadAvatarUseCase,
+    private val updateProfileUseCase: UpdateProfileUseCase,
+    private val deleteAvatarUseCase: DeleteAvatarUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(EditProfileState())
@@ -27,22 +32,26 @@ class EditProfileViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             getProfileUseCase().onSuccess { profile ->
-                _state.update { it.copy(
-                    profile = profile,
-                    selectedTopics = profile.topics,
-                    isLoading = false,
-                    error = null
-                ) }
+                _state.update {
+                    it.copy(
+                        profile = profile,
+                        selectedTopics = profile.topics,
+                        isLoading = false,
+                        error = null,
+                    )
+                }
             }.onFailure { e ->
                 _state.update { it.copy(error = e.message, isLoading = false) }
             }
 
-            topicRepository.getTopics().onSuccess { topics ->
-                _state.update { it.copy(
-                    topics = topics,
-                    isLoading = false,
-                    error = null
-                ) }
+            getTopicsUseCase().onSuccess { topics ->
+                _state.update {
+                    it.copy(
+                        topics = topics,
+                        isLoading = false,
+                        error = null
+                    )
+                }
             }.onFailure { e ->
                 _state.update { it.copy(error = e.message, isLoading = false) }
             }
@@ -63,9 +72,7 @@ class EditProfileViewModel @Inject constructor(
         mimeType: String,
     ) {
         viewModelScope.launch {
-            val result = repository.uploadAvatar(imageStreamProvider, mimeType)
-
-            result.onSuccess {
+            uploadAvatarUseCase(imageStreamProvider, mimeType).onSuccess {
                 Log.d("UploadAvatar", "success")
                 _state.update { it.copy(photoUri = photoUri) }
                 Log.d("UploadAvatar", "Avatar ${_state.value.profile?.avatar}")
@@ -79,8 +86,10 @@ class EditProfileViewModel @Inject constructor(
     fun removePhoto() {
         _state.update { it.copy(photoUri = null) }
         viewModelScope.launch {
-            repository.deleteAvatar().onSuccess {
-            }.onFailure {
+            deleteAvatarUseCase().onSuccess {
+                Log.d("DeleteAvatar", "success")
+            }.onFailure { e ->
+                Log.d("DeleteAvatar", e.message.orEmpty())
             }
         }
     }
@@ -90,7 +99,7 @@ class EditProfileViewModel @Inject constructor(
         val updatedProfile = currentProfile.copy(topics = _state.value.selectedTopics)
 
         viewModelScope.launch {
-            repository.updateProfile(updatedProfile).onSuccess {
+            updateProfileUseCase(updatedProfile).onSuccess {
                 onSuccess()
             }.onFailure {
                 Log.d("EditViewModel", "Error")
@@ -98,7 +107,7 @@ class EditProfileViewModel @Inject constructor(
         }
     }
 
-    fun updateTopics(topic: Profile.Topic) {
+    fun updateTopics(topic: Topic) {
         val currentTopics = _state.value.selectedTopics
         val updatedTopics = if (topic in currentTopics) {
             currentTopics - topic

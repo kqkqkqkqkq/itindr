@@ -3,7 +3,7 @@ package k.itindr.features.profile
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import k.itindr.domain.auth.usecase.GetProfileUseCase
+import k.itindr.domain.profile.usecase.GetProfileUseCase
 import k.itindr.domain.auth.usecase.LogoutUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

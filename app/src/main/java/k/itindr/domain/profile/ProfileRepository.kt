@@ -1,6 +1,6 @@
-package k.itindr.domain.auth
+package k.itindr.domain.profile
 
-import k.itindr.domain.auth.models.Profile
+import k.itindr.domain.profile.models.Profile
 import java.io.InputStream
 
 interface ProfileRepository {

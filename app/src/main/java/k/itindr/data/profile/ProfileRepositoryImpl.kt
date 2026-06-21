@@ -1,13 +1,13 @@
-package k.itindr.data.auth
+package k.itindr.data.profile
 
 import android.util.Log
 import com.example.datastore.ItindrStore
-import k.itindr.api.user.ProfileApi
-import k.itindr.data.auth.mapper.toCurrentUserProfileDso
-import k.itindr.data.auth.mapper.toProfile
-import k.itindr.data.auth.mapper.toUpdateProfileRequest
-import k.itindr.domain.auth.ProfileRepository
-import k.itindr.domain.auth.models.Profile
+import k.itindr.api.profile.ProfileApi
+import k.itindr.data.profile.mapper.toCurrentUserProfileDso
+import k.itindr.data.profile.mapper.toProfile
+import k.itindr.data.profile.mapper.toUpdateProfileRequest
+import k.itindr.domain.profile.ProfileRepository
+import k.itindr.domain.profile.models.Profile
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withContext

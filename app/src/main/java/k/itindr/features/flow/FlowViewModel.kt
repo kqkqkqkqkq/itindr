@@ -2,7 +2,7 @@ package k.itindr.features.flow
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import k.itindr.domain.auth.usecase.GetProfileUseCase
+import k.itindr.domain.profile.usecase.GetProfileUseCase
 import k.itindr.domain.flow.usecase.DislikePersonUseCase
 import k.itindr.domain.flow.usecase.GetPersonsFeedUseCase
 import k.itindr.domain.flow.usecase.LikePersonUseCase
