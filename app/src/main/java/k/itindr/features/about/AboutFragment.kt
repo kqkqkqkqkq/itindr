@@ -14,6 +14,7 @@ import k.itindr.R
 import k.itindr.databinding.FragmentAboutBinding
 import k.itindr.shared.ui.components.layout.flow.FlowLayoutActions
 import k.itindr.utils.ui.FragmentViewBindingDelegate
+import ru.k.core_ui.R as CoreUiR
 
 class AboutFragment : Fragment(R.layout.fragment_about) {
 
@@ -73,7 +74,7 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
                             R.color.on_background_light
                         )
                     )
-                    .setAction(getString(R.string.snackbar_action_text)) { }
+                    .setAction(getString(CoreUiR.string.snackbar_action_text)) { }
                     .setActionTextColor(
                         ContextCompat.getColor(
                             requireContext(),
@@ -114,7 +115,7 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
                             R.color.on_background_light
                         )
                     )
-                    .setAction(getString(R.string.snackbar_action_text)) { }
+                    .setAction(getString(CoreUiR.string.snackbar_action_text)) { }
                     .setActionTextColor(
                         ContextCompat.getColor(
                             requireContext(),

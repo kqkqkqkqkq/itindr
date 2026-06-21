@@ -24,7 +24,6 @@
     <string name="login_button_start_content_description">login button start screen</string>
     
     <string name="snackbar_max_interests">Cannot select more than %d interests</string>
-    <string name="snackbar_action_text">Ok</string>
 
     <string name="flow_screen_name">Flow</string>
     <string name="people_screen_name">People</string>

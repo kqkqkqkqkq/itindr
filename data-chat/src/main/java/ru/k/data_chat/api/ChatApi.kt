@@ -32,8 +32,9 @@ interface ChatApi {
         @Query("offset") offset: Int
     ): Response<List<MessageInfoDto>>
 
-//    @POST("v1/chat/{chatId}/message")
-//    suspend fun sendMessage(
-//        @Path("chatId") chatId: String,
-//    ): Response<MessageInfoDto>
+    @POST("v1/chat/{chatId}/message")
+    suspend fun sendMessage(
+        @Path("chatId") chatId: String,
+        // TODO("provide body of message")
+    ): Response<MessageInfoDto>
 }
