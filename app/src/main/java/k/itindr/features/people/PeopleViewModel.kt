@@ -32,13 +32,18 @@ class PeopleViewModel @Inject constructor(
     }
 
     fun getNextPage() {
+        if (_state.value.isLoading || _state.value.endReached) return
+
+        _state.update { it.copy(isLoading = true) }
+
         viewModelScope.launch {
-            getPersonsUseCase(_state.value.limit + PAGE_SIZE, _state.value.offset + PAGE_SIZE).onSuccess { persons ->
+            getPersonsUseCase(_state.value.limit, _state.value.offset + PAGE_SIZE).onSuccess { persons ->
                 _state.update {
                     it.copy(
-                        peoples = it.peoples + persons.map { it.toPersonUio() },
-                        limit = it.limit + PAGE_SIZE,
+                        peoples = it.peoples + persons.map { p -> p.toPersonUio() },
                         offset = it.offset + PAGE_SIZE,
+                        isLoading = false,
+                        endReached = persons.size < PAGE_SIZE,
                     )
                 }
             }.onFailure { e ->
