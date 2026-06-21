@@ -4,10 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import ru.k.domain_chat.ChatsRepository
+import ru.k.domain_chat.usecase.CreateNewChatUseCase
+import ru.k.domain_chat.usecase.SendMessageToChatUseCase
 import javax.inject.Inject
 
 class MatchScreenViewModel @Inject constructor(
-    private val chatsRepository: ChatsRepository,
+    private val createNewChatUseCase: CreateNewChatUseCase,
 ) : ViewModel() {
 
     fun onCreateNewChat(
@@ -15,9 +17,10 @@ class MatchScreenViewModel @Inject constructor(
         navigateToNewChat: (String) -> Unit,
     ) {
         viewModelScope.launch {
-            chatsRepository.createNewChat(matchedUserId).onSuccess {
-//                navigateToNewChat()
+            createNewChatUseCase(matchedUserId).onSuccess { chat ->
+                navigateToNewChat(chat.id)
             }.onFailure {
+
             }
         }
     }

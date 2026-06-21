@@ -1,4 +1,4 @@
-package k.itindr.api.user
+package k.itindr.api.profile
 
 import k.itindr.api.user.schema.request.UpdateProfileRequest
 import k.itindr.api.user.schema.response.UserResponse

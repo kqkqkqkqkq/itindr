@@ -1,6 +1,6 @@
-package k.itindr.domain.auth.usecase
+package k.itindr.domain.profile.usecase
 
-import k.itindr.domain.auth.ProfileRepository
+import k.itindr.domain.profile.ProfileRepository
 import javax.inject.Inject
 
 class GetProfileUseCase @Inject constructor(

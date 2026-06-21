@@ -20,7 +20,6 @@ import javax.inject.Singleton
 @Component(
     modules = [
         ApiModule::class,
-//        DatastoreModule::class,
         CoroutinesModule::class,
         DataSourceModule::class,
         RepositoryModule::class,

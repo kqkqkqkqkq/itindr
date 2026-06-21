@@ -18,4 +18,6 @@ tasks.withType<Test>().configureEach {
 dependencies {
     testImplementation(libs.kotest.assertions.core)
     testImplementation(libs.kotest.runner.junit5)
+    // DI
+    implementation(libs.javax.inject)
 }
