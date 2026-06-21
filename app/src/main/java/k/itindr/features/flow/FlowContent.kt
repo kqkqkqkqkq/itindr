@@ -7,5 +7,4 @@ data class FlowContent(
     val persons: List<PersonUio>,
     val currentIndex: Int = 0,
     val snackbarMessage: String? = null,
-    val currentUser: Profile,
 )

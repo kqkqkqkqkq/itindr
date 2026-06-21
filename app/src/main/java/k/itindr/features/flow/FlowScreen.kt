@@ -12,7 +12,7 @@ import k.itindr.features.flow.state.FlowScreenLoading
 
 @Composable
 fun FlowScreen(
-    navigateToMatch: (String, String) -> Unit,
+    navigateToMatch: (String) -> Unit,
 ) {
     val viewModel = daggerViewModel<FlowViewModel>()
 
@@ -25,7 +25,7 @@ fun FlowScreen(
 @Composable
 private fun FlowScreenUi(
     viewModel: FlowViewModel,
-    navigateToMatch: (String, String) -> Unit,
+    navigateToMatch: (String) -> Unit,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
 

@@ -11,7 +11,7 @@ import ru.k.domain_chat.model.ProfileChat
 
 internal fun ChatWithLastMessageDto.toChatWithLastMessage() = ChatWithLastMessage(
     chat = chat.toChat(),
-    lastMessage = lastMessage.toMessageInfo(),
+    lastMessage = lastMessage?.toMessageInfo(),
 )
 
 internal fun ChatDto.toChat() = Chat(

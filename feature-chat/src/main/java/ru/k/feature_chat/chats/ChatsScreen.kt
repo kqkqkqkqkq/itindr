@@ -103,7 +103,7 @@ private fun ChatScreenUi(
                         style = MaterialTheme.typography.headlineLarge,
                     )
                 }
-                items(state.value.chats.chats) { chat ->
+                items(state.value.chats) { chat ->
                     ChatItem(
                         chat = chat,
                         onChatClick = { chat ->

@@ -67,7 +67,7 @@ fun ChatItem(
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(
-                text = chat.lastMessage.text,
+                text = chat.lastMessage?.text.orEmpty(),
                 style = MaterialTheme.typography.bodyMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
