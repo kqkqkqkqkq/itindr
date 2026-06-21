@@ -4,12 +4,12 @@ import android.util.Log
 import com.example.datastore.ItindrStore
 import k.itindr.api.auth.AuthApi
 import k.itindr.api.profile.ProfileApi
-import k.itindr.data.profile.mapper.toCurrentUserProfileDso
 import k.itindr.data.auth.mapper.toLoginRequestDto
 import k.itindr.data.auth.mapper.toRegisterRequestDto
 import k.itindr.data.auth.mapper.toTokenDso
 import k.itindr.data.auth.remote.schemas.request.LoginRequest
 import k.itindr.data.auth.remote.schemas.request.RegisterRequest
+import k.itindr.data.profile.mapper.toCurrentUserProfileDso
 import ru.k.core_network.model.handleErrorResponse
 import javax.inject.Inject
 

@@ -24,22 +24,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import k.itindr.R
 import k.itindr.di.daggerViewModel
 import k.itindr.features.match.components.MatchPersonsComponent
-import ru.k.core_navigation.navigation.PersonUio
 import ru.k.core_ui.theme.BlackColor
-import ru.k.core_ui.theme.ITindrTheme
 
 @Composable
 fun MatchScreen(
     matchedPerson: String,
-    navigateToNewChat: (String) -> Unit,
+    onNavigateToNewChat: (String) -> Unit,
 ) {
-
     val viewModel = daggerViewModel<MatchViewModel>()
 
     LaunchedEffect(Unit) {
@@ -47,15 +43,14 @@ fun MatchScreen(
         viewModel.loadCurrentProfile()
     }
 
-    MatchScreenUi(navigateToNewChat, viewModel)
+    MatchScreenUi(onNavigateToNewChat, viewModel)
 }
 
 @Composable
 private fun MatchScreenUi(
-    navigateToNewChat: (String) -> Unit,
+    onNavigateToNewChat: (String) -> Unit,
     viewModel: MatchViewModel,
 ) {
-
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Scaffold(
@@ -81,7 +76,6 @@ private fun MatchScreenUi(
                     )
                 }
             } else {
-
                 val matchedPerson = requireNotNull(state.matchedProfile)
                 val currentPerson = requireNotNull(state.currentProfile)
 
@@ -109,7 +103,7 @@ private fun MatchScreenUi(
                 Button(
                     onClick = {
                         viewModel.onCreateNewChat(matchedPerson.id) { chatId ->
-                            navigateToNewChat(chatId)
+                            onNavigateToNewChat(chatId)
                         }
                     },
                     modifier = Modifier

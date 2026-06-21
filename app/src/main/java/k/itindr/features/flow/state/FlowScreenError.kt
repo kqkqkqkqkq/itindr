@@ -14,9 +14,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import k.itindr.R
-import ru.k.core_ui.preview.ItindrPreview
-import ru.k.core_ui.theme.ITindrTheme
+import k.itindr.shared.ui.components.navbar.NAVIGATION_BAR_HEIGHT
+import k.itindr.shared.ui.components.navbar.NAVIGATION_BAR_PADDING
 
 @Composable
 internal fun FlowScreenError(
@@ -28,7 +29,12 @@ internal fun FlowScreenError(
     ) { padding ->
         Column(
             modifier = Modifier
-                .padding(padding)
+                .padding(
+                    top = padding.calculateTopPadding(),
+                    bottom = 24.dp + NAVIGATION_BAR_HEIGHT + NAVIGATION_BAR_PADDING,
+                    start = 24.dp,
+                    end = 24.dp,
+                )
                 .fillMaxSize(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -51,13 +57,5 @@ internal fun FlowScreenError(
                 )
             }
         }
-    }
-}
-
-@ItindrPreview
-@Composable
-private fun FlowScreenErrorPreview() {
-    ITindrTheme {
-        FlowScreenError("error") {}
     }
 }
