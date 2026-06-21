@@ -9,4 +9,5 @@ data class PeopleState(
     val isLoading: Boolean = false,
     val limit: Int = PAGE_SIZE,
     val offset: Int = 0,
+    val endReached: Boolean = false,
 )

@@ -83,12 +83,13 @@ class EditProfileViewModel @Inject constructor(
     }
 
     fun removePhoto() {
-        _state.update { it.copy(photoUri = null) }
         viewModelScope.launch {
             deleteAvatarUseCase().onSuccess {
                 Log.d("DeleteAvatar", "success")
+                _state.update { it.copy(photoUri = null, profile = it.profile?.copy(avatar = null)) }
             }.onFailure { e ->
                 Log.d("DeleteAvatar", e.message.orEmpty())
+                _state.update { it.copy(error = e.message) }
             }
         }
     }

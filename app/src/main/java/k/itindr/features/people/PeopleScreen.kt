@@ -48,7 +48,6 @@ fun PeopleScreenUi(
     viewModel: PeopleViewModel,
 ) {
     val state by viewModel.state.collectAsState()
-    val buffer = 4
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -79,7 +78,7 @@ fun PeopleScreenUi(
             ) {
                 itemsIndexed(state.peoples) { i, people ->
 
-                    if (i >= state.peoples.size - buffer && !state.isLoading) {
+                    if (i >= state.peoples.size - 1 && !state.isLoading && !state.endReached) {
                         viewModel.getNextPage()
                     }
 

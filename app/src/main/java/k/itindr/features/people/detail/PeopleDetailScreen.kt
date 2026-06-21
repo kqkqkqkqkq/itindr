@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -67,6 +69,7 @@ private fun PeopleDetailUi(
     viewModel: PeopleDetailViewModel,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val scrollState = rememberScrollState()
 
     Scaffold(
         modifier = Modifier
@@ -77,7 +80,8 @@ private fun PeopleDetailUi(
             modifier = Modifier
                 .padding(horizontal = 24.dp)
                 .padding(padding)
-                .fillMaxSize(),
+                .fillMaxSize()
+                .verticalScroll(scrollState),
             verticalArrangement = Arrangement.spacedBy(24.dp),
             horizontalAlignment = Alignment.Start,
         ) {
@@ -165,7 +169,7 @@ private fun PeopleDetailUi(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier,
                 overflow = TextOverflow.Ellipsis,
-                maxLines = 5,
+                maxLines = 10,
             )
 
             // TODO("remove")
