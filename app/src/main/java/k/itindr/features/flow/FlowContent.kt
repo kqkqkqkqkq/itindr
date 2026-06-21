@@ -1,6 +1,5 @@
 package k.itindr.features.flow
 
-import k.itindr.domain.profile.models.Profile
 import ru.k.core_navigation.navigation.PersonUio
 
 data class FlowContent(

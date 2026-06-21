@@ -2,7 +2,6 @@ package k.itindr.features.people
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import k.itindr.domain.profile.usecase.GetProfileUseCase
 import k.itindr.domain.flow.usecase.GetPersonsUseCase
 import k.itindr.features.flow.mapper.toPersonUio
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,7 +11,6 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class PeopleViewModel @Inject constructor(
-    private val getProfileUseCase: GetProfileUseCase,
     private val getPersonsUseCase: GetPersonsUseCase,
 ) : ViewModel() {
 

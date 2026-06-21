@@ -30,6 +30,7 @@ class AuthInterceptor @Inject constructor(
 
         val response = chain.proceed(request)
 
+        @Suppress("MagicNumber")
         if (response.code == 401 && !tokenDso?.refreshToken.isNullOrEmpty()) {
             response.close()
 

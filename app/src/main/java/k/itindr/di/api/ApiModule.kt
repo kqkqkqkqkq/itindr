@@ -5,8 +5,8 @@ import dagger.Provides
 import k.itindr.BuildConfig
 import k.itindr.api.auth.AuthApi
 import k.itindr.api.interceptor.AuthInterceptor
-import k.itindr.api.topic.TopicApi
 import k.itindr.api.profile.ProfileApi
+import k.itindr.api.topic.TopicApi
 import k.itindr.api.user.UserApi
 import okhttp3.OkHttpClient
 import ru.k.core_network.OkHttpClientConfig

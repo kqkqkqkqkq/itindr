@@ -12,7 +12,7 @@ fun NavGraphBuilder.matchScreen(
     composable<Screen.Match> {
         MatchScreen(
             matchedPerson = it.toRoute<Screen.Match>().matchedPerson,
-            navigateToNewChat = navigateToNewChat,
+            onNavigateToNewChat = navigateToNewChat,
         )
     }
 }

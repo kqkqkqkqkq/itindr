@@ -1,12 +1,10 @@
 package k.itindr.features.people.detail
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import k.itindr.domain.flow.usecase.DislikePersonUseCase
 import k.itindr.domain.flow.usecase.GetPersonsUseCase
 import k.itindr.domain.flow.usecase.LikePersonUseCase
-import k.itindr.domain.profile.usecase.GetProfileUseCase
 import k.itindr.features.flow.mapper.toPersonUio
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,7 +16,6 @@ class PeopleDetailViewModel @Inject constructor(
     private val getPersonsUseCase: GetPersonsUseCase,
     private val likePersonUseCase: LikePersonUseCase,
     private val dislikePersonUseCase: DislikePersonUseCase,
-    private val getProfileUseCase: GetProfileUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(PeopleDetailState())
@@ -28,9 +25,8 @@ class PeopleDetailViewModel @Inject constructor(
         viewModelScope.launch {
             getPersonsUseCase(limit = 30, offset = 0).onSuccess { feed ->
                 val profile = feed.firstOrNull { person -> person.userId == id }?.toPersonUio()
-                Log.d("Profile", "$profile")
                 _state.update {
-                    it.copy(profile = profile)
+                    it.copy(profile = profile, errorMessage = null)
                 }
             }.onFailure { e ->
                 _state.update { it.copy(errorMessage = e.message) }
@@ -38,22 +34,22 @@ class PeopleDetailViewModel @Inject constructor(
         }
     }
 
-    fun likePerson() {
+    fun likePerson(onSuccess: () -> Unit) {
         viewModelScope.launch {
             likePersonUseCase(requireNotNull(_state.value.profile?.id)).onSuccess {
-
+                onSuccess()
             }.onFailure { e ->
-
+                _state.update { it.copy(errorMessage = e.message) }
             }
         }
     }
 
-    fun dislikePerson() {
+    fun dislikePerson(onSuccess: () -> Unit) {
         viewModelScope.launch {
             dislikePersonUseCase(requireNotNull(_state.value.profile?.id)).onSuccess {
-
+                onSuccess()
             }.onFailure { e ->
-
+                _state.update { it.copy(errorMessage = e.message) }
             }
         }
     }

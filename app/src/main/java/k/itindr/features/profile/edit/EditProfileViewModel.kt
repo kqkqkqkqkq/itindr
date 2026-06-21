@@ -4,7 +4,6 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import coil3.Uri
-import k.itindr.domain.profile.ProfileRepository
 import k.itindr.domain.profile.usecase.DeleteAvatarUseCase
 import k.itindr.domain.profile.usecase.GetProfileUseCase
 import k.itindr.domain.profile.usecase.UpdateProfileUseCase

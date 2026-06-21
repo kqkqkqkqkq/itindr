@@ -66,7 +66,6 @@ private fun PeopleDetailUi(
     onNavigateToMatch: (String) -> Unit,
     viewModel: PeopleDetailViewModel,
 ) {
-
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Scaffold(
@@ -190,7 +189,7 @@ private fun PeopleDetailUi(
             ) {
                 Button(
                     onClick = {
-                        viewModel.dislikePerson()
+                        viewModel.dislikePerson(onNavigateBack)
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = RedColor,
@@ -208,7 +207,7 @@ private fun PeopleDetailUi(
                 }
                 Button(
                     onClick = {
-                        viewModel.likePerson()
+                        viewModel.likePerson(onNavigateBack)
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = GreenColor,

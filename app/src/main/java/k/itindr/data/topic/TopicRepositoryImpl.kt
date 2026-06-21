@@ -3,7 +3,6 @@ package k.itindr.data.topic
 import android.util.Log
 import k.itindr.api.topic.TopicApi
 import k.itindr.data.topic.mapper.toTopic
-import k.itindr.domain.profile.models.Profile
 import k.itindr.domain.topic.TopicRepository
 import k.itindr.domain.topic.models.Topic
 import ru.k.common_kotlin_ext.runSuspendCatching

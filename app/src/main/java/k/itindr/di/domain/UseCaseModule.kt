@@ -26,6 +26,7 @@ import ru.k.domain_chat.usecase.GetChatsUseCase
 import ru.k.domain_chat.usecase.GetMessagesForChatUseCase
 import ru.k.domain_chat.usecase.SendMessageToChatUseCase
 
+@Suppress("TooManyFunctions")
 @Module
 class UseCaseModule {
 
