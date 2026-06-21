@@ -9,6 +9,7 @@ import k.itindr.di.DaggerViewModelFactory
 import k.itindr.features.auth.login.LoginViewModel
 import k.itindr.features.auth.register.RegisterViewModel
 import k.itindr.features.flow.FlowViewModel
+import k.itindr.features.match.MatchViewModel
 import k.itindr.features.people.PeopleViewModel
 import k.itindr.features.people.detail.PeopleDetailViewModel
 import k.itindr.features.profile.ProfileViewModel
@@ -63,6 +64,11 @@ interface ViewModelModule {
     @IntoMap
     @ViewModelKey(EditProfileViewModel::class)
     fun bindEditProfileViewModel(editProfileViewModel: EditProfileViewModel): ViewModel
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(MatchViewModel::class)
+    fun bindMatchViewModel(matchViewModel: MatchViewModel): ViewModel
 
     @Binds
     fun bindDaggerViewModelFactory(daggerViewModelFactory: DaggerViewModelFactory): ViewModelProvider.Factory

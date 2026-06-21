@@ -34,7 +34,7 @@ class ChatViewModel @Inject constructor(
             repository.getMessagesForChat(chatId, 10, 0).onSuccess { messagesList ->
                 _state.update {
                     it.copy(
-                        messages = messagesList.messages,
+                        messages = messagesList,
                         errorMessage = null,
                         isLoading = false,
                     )

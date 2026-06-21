@@ -6,7 +6,7 @@ import k.itindr.features.flow.FlowScreen
 import ru.k.core_navigation.navigation.Screen
 
 fun NavGraphBuilder.flowNavigation(
-    navigateToMatch: (String, String) -> Unit,
+    navigateToMatch: (String) -> Unit,
 ) {
     composable<Screen.Flow> {
         FlowScreen(navigateToMatch)

@@ -4,13 +4,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -31,15 +36,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import k.itindr.R
 import k.itindr.di.daggerViewModel
 import ru.k.core_ui.components.chip.InterestChip
 import ru.k.core_ui.theme.BlackColor
+import ru.k.core_ui.theme.GreenColor
+import ru.k.core_ui.theme.RedColor
+import ru.k.core_ui.theme.WhiteColor
 import ru.k.core_ui.R as CoreUiR
 
 @Composable
 fun PeopleDetailScreen(
     id: String,
     onNavigateBack: () -> Unit,
+    onNavigateToMatch: (String) -> Unit,
 ) {
     val viewModel = daggerViewModel<PeopleDetailViewModel>()
 
@@ -47,12 +57,13 @@ fun PeopleDetailScreen(
         viewModel.loadDetails(id)
     }
 
-    PeopleDetailUi(onNavigateBack, viewModel)
+    PeopleDetailUi(onNavigateBack, onNavigateToMatch, viewModel)
 }
 
 @Composable
 private fun PeopleDetailUi(
     onNavigateBack: () -> Unit,
+    onNavigateToMatch: (String) -> Unit,
     viewModel: PeopleDetailViewModel,
 ) {
 
@@ -110,9 +121,9 @@ private fun PeopleDetailUi(
                         .align(Alignment.Center)
                         .clip(RoundedCornerShape(32.dp)),
                     contentScale = ContentScale.FillWidth,
-                    error = painterResource(k.itindr.R.drawable.mock_portrait_4),
-                    placeholder = painterResource(k.itindr.R.drawable.mock_portrait_4),
-                    fallback = painterResource(k.itindr.R.drawable.mock_portrait_4),
+                    error = painterResource(R.drawable.mock_portrait_4),
+                    placeholder = painterResource(R.drawable.mock_portrait_4),
+                    fallback = painterResource(R.drawable.mock_portrait_4),
                 )
                 Text(
                     text = state.profile?.name?.ifBlank { stringResource(CoreUiR.string.no_name) }
@@ -149,14 +160,72 @@ private fun PeopleDetailUi(
             }
 
             Text(
-                text = state.profile?.aboutMyself?.ifBlank { stringResource(k.itindr.R.string.empty_description) }
-                    ?: stringResource(k.itindr.R.string.empty_description),
+                text = state.profile?.aboutMyself?.ifBlank { stringResource(R.string.empty_description) }
+                    ?: stringResource(R.string.empty_description),
                 color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier,
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 5,
             )
+
+            // TODO("remove")
+            Button(
+                onClick = {
+                    onNavigateToMatch(requireNotNull(state.profile?.id))
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Open match screen")
+            }
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = {
+                        viewModel.dislikePerson()
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = RedColor,
+                        contentColor = WhiteColor,
+                    ),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(56.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_close),
+                        contentDescription = "Close icon",
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+                Button(
+                    onClick = {
+                        viewModel.likePerson()
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = GreenColor,
+                        contentColor = WhiteColor,
+                    ),
+                    shape = CircleShape,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(56.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_heart),
+                        contentDescription = "Like icon",
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+            }
         }
     }
 }

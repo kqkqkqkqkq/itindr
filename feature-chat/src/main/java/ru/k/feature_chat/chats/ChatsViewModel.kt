@@ -19,17 +19,12 @@ class ChatsViewModel @Inject constructor(
     val state = _state.asStateFlow()
 
     fun load() {
-        Log.e("ChatsViewModel", "init")
         viewModelScope.launch {
-            runSuspendCatching {
-                _state.update { it.copy(errorMessage = null, isLoading = true) }
-                Log.e("ChatsViewModel", "call get chats")
-                repository.getChats()
-            }.onSuccess { chats ->
-                Log.e("ChatsViewModel", "success")
-//                _state.update { it.copy(chats = chats, errorMessage = null, isLoading = false) }
+            _state.update { it.copy(errorMessage = null, isLoading = true) }
+            repository.getChats().onSuccess { chats ->
+                _state.update { it.copy(chats = chats, errorMessage = null, isLoading = false) }
             }.onFailure { e ->
-                Log.e("ChatsViewModel", "${e}")
+                Log.e("ChatsViewModel", "$e")
                 _state.update { it.copy(errorMessage = e.message, isLoading = false) }
             }
         }

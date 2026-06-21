@@ -50,5 +50,5 @@ data class ChatWithLastMessageDto(
     @SerialName("chat")
     val chat: ChatDto,
     @SerialName("lastMessage")
-    val lastMessage: MessageInfoDto
+    val lastMessage: MessageInfoDto?,
 )
