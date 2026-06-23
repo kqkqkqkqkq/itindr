@@ -40,7 +40,7 @@ class MatchViewModel @Inject constructor(
     fun loadProfileById(id: String) {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true) }
-            getPersonsUseCase(limit = 30, offset = 0).onSuccess { feed ->
+            getPersonsUseCase(limit = 200, offset = 0).onSuccess { feed ->
                 val profile = feed.firstOrNull { person -> person.userId == id }
                 Log.d("Profile", "$profile")
                 _state.update {
