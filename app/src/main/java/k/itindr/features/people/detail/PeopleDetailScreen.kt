@@ -172,16 +172,6 @@ private fun PeopleDetailUi(
                 maxLines = 10,
             )
 
-            // TODO("remove")
-            Button(
-                onClick = {
-                    onNavigateToMatch(requireNotNull(state.profile?.id))
-                },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text("Open match screen")
-            }
-
             Spacer(modifier = Modifier.weight(1f))
 
             Row(

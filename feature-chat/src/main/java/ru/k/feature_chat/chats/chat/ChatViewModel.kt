@@ -55,15 +55,21 @@ class ChatViewModel @Inject constructor(
 
     fun sendMessage(chatId: String) {
         viewModelScope.launch {
-            sendMessageToChatUseCase(chatId).onSuccess { messageInfo ->
-
+            sendMessageToChatUseCase(chatId, _state.value.messageText, _state.value.attachments).onSuccess { messageInfo ->
+                _state.update { it.copy(messages = it.messages + messageInfo, messageText = "", attachments = emptyList()) }
+                Log.d("Messsage send successfully", messageInfo.toString())
             }.onFailure { e ->
-
+                Log.e("ChatViewModel", "${e}")
+                _state.update { it.copy(errorMessage = e.message, isLoading = false) }
             }
         }
     }
 
     fun updateMessage(newMessage: String) {
-        _state.update { it.copy(newMessageText = newMessage) }
+        _state.update { it.copy(messageText = newMessage) }
+    }
+
+    companion object {
+        const val MESSAGES_LIMIT = 20
     }
 }

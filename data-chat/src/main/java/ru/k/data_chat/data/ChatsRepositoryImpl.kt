@@ -1,6 +1,10 @@
 package ru.k.data_chat.data
 
 import android.util.Log
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import ru.k.common_kotlin_ext.runSuspendCatching
 import ru.k.core_network.model.handleErrorResponse
 import ru.k.data_chat.api.ChatApi
@@ -13,6 +17,7 @@ import ru.k.domain_chat.ChatsRepository
 import ru.k.domain_chat.model.Chat
 import ru.k.domain_chat.model.ChatWithLastMessage
 import ru.k.domain_chat.model.MessageInfo
+import java.io.File
 import javax.inject.Inject
 
 class ChatsRepositoryImpl @Inject constructor(
@@ -50,14 +55,28 @@ class ChatsRepositoryImpl @Inject constructor(
         )?.map { it.toMessageInfo() }.orEmpty()
     }
 
-    override suspend fun sendMessageToChat(chatId: String): Result<MessageInfo> =
-        runSuspendCatching {
-            requireNotNull(
-                api.sendMessage(chatId).handleErrorResponse(
-                    onError = {},
-                    onSuccess = {}
-                )?.toMessageInfo()
-            )
+    override suspend fun sendMessageToChat(
+        chatId: String,
+        messageText: String,
+        files: List<File>?,
+    ): Result<MessageInfo> = runSuspendCatching {
+        val textBody = messageText.toRequestBody("text/plain".toMediaTypeOrNull())
+
+        val fileParts = files?.map { file ->
+            val fileRequestBody = file.asRequestBody("application/octet-stream".toMediaTypeOrNull())
+            MultipartBody.Part.createFormData("attachments", file.name, fileRequestBody)
         }
+
+        requireNotNull(
+            api.sendMessage(
+                chatId = chatId,
+                messageText = textBody,
+                attachments = fileParts
+            ).handleErrorResponse(
+                onError = {},
+                onSuccess = {}
+            )?.toMessageInfo()
+        )
+    }
 }
 
