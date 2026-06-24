@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import ru.k.domain_chat.usecase.GetMessagesForChatUseCase
 import ru.k.domain_chat.usecase.SendMessageToChatUseCase
 import ru.k.feature_chat.chats.models.UserUio
+import java.io.File
 import javax.inject.Inject
 
 fun interface CurrentUserProvider {
@@ -56,7 +57,7 @@ class ChatViewModel @Inject constructor(
     fun sendMessage(chatId: String) {
         viewModelScope.launch {
             sendMessageToChatUseCase(chatId, _state.value.messageText, _state.value.attachments).onSuccess { messageInfo ->
-                _state.update { it.copy(messages = it.messages + messageInfo, messageText = "", attachments = emptyList()) }
+                _state.update { it.copy(messages = listOf(messageInfo) + it.messages, messageText = "", attachments = emptyList()) }
                 Log.d("Messsage send successfully", messageInfo.toString())
             }.onFailure { e ->
                 Log.e("ChatViewModel", "${e}")
@@ -67,6 +68,24 @@ class ChatViewModel @Inject constructor(
 
     fun updateMessage(newMessage: String) {
         _state.update { it.copy(messageText = newMessage) }
+    }
+
+    fun addAttachments(files: List<File>) {
+        _state.update { currentState ->
+            currentState.copy(
+                attachments = currentState.attachments + files
+            )
+        }
+        println(_state.value)
+    }
+
+    fun removeAttachment(file: File) {
+        _state.update { currentState ->
+            currentState.copy(
+                attachments = currentState.attachments - file
+            )
+        }
+        println(_state.value)
     }
 
     companion object {

@@ -24,7 +24,7 @@ data class MessageInfoDto(
     @SerialName("id")
     val id: String,
     @SerialName("text")
-    val text: String,
+    val text: String? = null,
     @SerialName("createdAt")
     val createdAt: String,
     @SerialName("user")

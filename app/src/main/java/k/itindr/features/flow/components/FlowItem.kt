@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import k.itindr.R
+import ru.k.core_ui.R as CoreUiR
 import k.itindr.shared.ui.components.card.SwipeCard
 import ru.k.core_navigation.navigation.PersonUio
 import ru.k.core_ui.components.chip.InterestChip
@@ -185,7 +186,7 @@ internal fun FlowItem(
                         .height(56.dp),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_close),
+                        painter = painterResource(CoreUiR.drawable.ic_close),
                         contentDescription = "Close icon",
                         modifier = Modifier.size(24.dp),
                     )

@@ -1,0 +1,25 @@
+package ru.k.feature_chat.util
+
+import android.content.Context
+import android.net.Uri
+import java.io.File
+
+fun Uri.copyUriToTempFile(context: Context): File? {
+    return try {
+        val contentResolver = context.contentResolver
+
+        val extension = contentResolver.getType(this)?.substringAfterLast("/") ?: "jpg"
+
+        val tempFile = File.createTempFile("upload_", ".$extension", context.cacheDir)
+
+        contentResolver.openInputStream(this)?.use { inputStream ->
+            tempFile.outputStream().use { outputStream ->
+                inputStream.copyTo(outputStream)
+            }
+        }
+        tempFile
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}

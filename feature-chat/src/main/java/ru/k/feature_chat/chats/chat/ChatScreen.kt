@@ -1,16 +1,11 @@
 package ru.k.feature_chat.chats.chat
 
-import android.content.Intent
-import android.util.Log
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -27,13 +22,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.toCoilUri
 import ru.k.core_ui.R
 import ru.k.feature_chat.chats.chat.components.ChatHeader
 import ru.k.feature_chat.chats.chat.components.MessageInputBar
 import ru.k.feature_chat.chats.chat.components.MessageItem
+import ru.k.feature_chat.util.copyUriToTempFile
 
 @Composable
 fun ChatScreen(
@@ -56,33 +50,11 @@ private fun ChatScreenUi(
     onNavigateBack: () -> Unit,
 ) {
 
-    val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarActionText = stringResource(R.string.snackbar_action_text)
-
-    val pickMedia = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickVisualMedia()
-    ) { uri ->
-        if (uri != null) {
-            context.contentResolver.takePersistableUriPermission(
-                uri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION
-            )
-
-            val androidUri = uri.toString().toUri()
-            val contentResolver = context.contentResolver
-            val mimeType = contentResolver.getType(androidUri) ?: "image/jpeg"
-
-//            viewModel.editPhoto(
-//                photoUri = uri.toCoilUri(),
-//                imageStreamProvider = { contentResolver.openInputStream(androidUri) },
-//                mimeType = mimeType,
-//            )
-        } else {
-            Log.d("PhotoPicker", "No media selected")
-        }
-    }
 
     LaunchedEffect(state.errorMessage) {
         val errorMessage = state.errorMessage
@@ -100,7 +72,6 @@ private fun ChatScreenUi(
     ) { padding ->
         Column(
             modifier = Modifier
-                .imePadding()
                 .fillMaxSize()
                 .padding(
                     top = padding.calculateTopPadding() + 8.dp,
@@ -133,7 +104,8 @@ private fun ChatScreenUi(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.Bottom),
+                    reverseLayout = true,
                 ) {
                     items(state.messages) { message ->
                         MessageItem(message, requireNotNull(state.currentUser))
@@ -145,9 +117,21 @@ private fun ChatScreenUi(
 
             MessageInputBar(
                 text = state.messageText,
+                attachments = state.attachments,
                 onSend = { viewModel.sendMessage(id) },
-                onChooseImage = {},
-                onEditText = { viewModel.updateMessage(it) }
+                onEditText = { viewModel.updateMessage(it) },
+                onImagesPicked = { imagesList ->
+                    val files = imagesList.mapNotNull { (uri, _) ->
+                        uri.copyUriToTempFile(context)
+                    }
+
+                    if (files.isNotEmpty()) {
+                        viewModel.addAttachments(files)
+                    }
+                },
+                onRemoveAttachment = {
+                    viewModel.removeAttachment(it)
+                }
             )
         }
     }

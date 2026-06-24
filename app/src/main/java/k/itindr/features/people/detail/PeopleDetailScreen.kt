@@ -194,7 +194,7 @@ private fun PeopleDetailUi(
                         .height(56.dp),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_close),
+                        painter = painterResource(CoreUiR.drawable.ic_close),
                         contentDescription = "Close icon",
                         modifier = Modifier.size(24.dp),
                     )
