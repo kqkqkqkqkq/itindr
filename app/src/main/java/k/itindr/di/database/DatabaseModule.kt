@@ -1,9 +1,9 @@
 package k.itindr.di.database
 
-import ru.k.database.ItindrDatabase
 import android.content.Context
 import dagger.Module
 import dagger.Provides
+import ru.k.database.ItindrDatabase
 import ru.k.database.dao.chat.ChatDao
 import javax.inject.Singleton
 

@@ -1,5 +1,6 @@
 package k.itindr.api.user.schema.response
 
+import k.itindr.api.topic.schemas.response.TopicResponse
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -8,12 +9,5 @@ data class UserResponse(
     val name: String,
     val aboutMyself: String?,
     val avatar: String?,
-    val topics: List<Topic>,
-) {
-
-    @Serializable
-    data class Topic(
-        val id: String,
-        val title: String,
-    )
-}
+    val topics: List<TopicResponse>,
+)

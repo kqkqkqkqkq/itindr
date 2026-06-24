@@ -17,7 +17,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import k.itindr.shared.ui.components.skeleton.shimmerLoading
+import k.itindr.shared.ui.components.navbar.NAVIGATION_BAR_HEIGHT
+import k.itindr.shared.ui.components.navbar.NAVIGATION_BAR_PADDING
+import ru.k.core_ui.components.skeleton.shimmerLoading
 
 @Composable
 internal fun FlowScreenInitial() {
@@ -28,7 +30,7 @@ internal fun FlowScreenInitial() {
             modifier = Modifier
                 .padding(
                     top = padding.calculateTopPadding(),
-                    bottom = 24.dp,
+                    bottom = 24.dp + NAVIGATION_BAR_HEIGHT + NAVIGATION_BAR_PADDING,
                     start = 24.dp,
                     end = 24.dp,
                 )

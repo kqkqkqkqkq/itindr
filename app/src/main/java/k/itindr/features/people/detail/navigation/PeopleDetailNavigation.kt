@@ -6,10 +6,15 @@ import androidx.navigation.toRoute
 import k.itindr.features.people.detail.PeopleDetailScreen
 import ru.k.core_navigation.navigation.Screen
 
-fun NavGraphBuilder.peopleDetailScreen(navigateBack: () -> Unit) {
+fun NavGraphBuilder.peopleDetailScreen(
+    navigateBack: () -> Unit,
+    navigateToMatch: (String) -> Unit,
+) {
     composable<Screen.PeopleDetails> {
-        PeopleDetailScreen(it.toRoute<Screen.PeopleDetails>().id) {
-            navigateBack()
-        }
+        PeopleDetailScreen(
+            id = it.toRoute<Screen.PeopleDetails>().id,
+            onNavigateBack = navigateBack,
+            onNavigateToMatch = navigateToMatch,
+        )
     }
 }

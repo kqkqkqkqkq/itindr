@@ -6,5 +6,4 @@ data class ChatUio(
     val messages: List<MessageUio>,
     val users: List<UserUio>,
     val pictureResId: Int? = null,
-    val title: String? = null, // TODO("feat: add title to chat")
 )

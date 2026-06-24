@@ -7,26 +7,41 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import ru.k.common_kotlin_ext.runSuspendCatching
-import ru.k.domain_chat.ChatsRepository
+import ru.k.domain_chat.usecase.GetMessagesForChatUseCase
+import ru.k.domain_chat.usecase.SendMessageToChatUseCase
+import ru.k.feature_chat.chats.models.UserUio
 import javax.inject.Inject
 
+fun interface CurrentUserProvider {
+    suspend fun getUser(): Result<UserUio>
+}
+
 class ChatViewModel @Inject constructor(
-    private val repository: ChatsRepository,
+    private val getMessagesForChatUseCase: GetMessagesForChatUseCase,
+    private val sendMessageToChatUseCase: SendMessageToChatUseCase,
+    private val currentUserProvider: CurrentUserProvider,
 ) : ViewModel() {
 
     private var _state = MutableStateFlow(ChatState())
     val state = _state.asStateFlow()
 
+    init {
+        viewModelScope.launch {
+            currentUserProvider.getUser().onSuccess { profile ->
+                _state.update { it.copy(currentUser = profile) }
+            }.onFailure { e ->
+                _state.update { it.copy(errorMessage = e.message, isLoading = false) }
+            }
+        }
+    }
+
     fun load(chatId: String) {
         viewModelScope.launch {
-            runSuspendCatching {
-                _state.update { it.copy(errorMessage = null, isLoading = true) }
-                repository.getMessagesForChat(chatId, 10, 0)
-            }.onSuccess { messagesList ->
+            _state.update { it.copy(errorMessage = null, isLoading = true) }
+            getMessagesForChatUseCase(chatId, 10, 0).onSuccess { messagesList ->
                 _state.update {
                     it.copy(
-                        messages = emptyList(),//messagesList.messages,
+                        messages = messagesList,
                         errorMessage = null,
                         isLoading = false,
                     )
@@ -38,7 +53,23 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    fun sendMessage() {
+    fun sendMessage(chatId: String) {
+        viewModelScope.launch {
+            sendMessageToChatUseCase(chatId, _state.value.messageText, _state.value.attachments).onSuccess { messageInfo ->
+                _state.update { it.copy(messages = it.messages + messageInfo, messageText = "", attachments = emptyList()) }
+                Log.d("Messsage send successfully", messageInfo.toString())
+            }.onFailure { e ->
+                Log.e("ChatViewModel", "${e}")
+                _state.update { it.copy(errorMessage = e.message, isLoading = false) }
+            }
+        }
+    }
 
+    fun updateMessage(newMessage: String) {
+        _state.update { it.copy(messageText = newMessage) }
+    }
+
+    companion object {
+        const val MESSAGES_LIMIT = 20
     }
 }

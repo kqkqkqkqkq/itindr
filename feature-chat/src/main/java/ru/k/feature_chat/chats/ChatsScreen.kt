@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color.Companion.Transparent
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.flow.collectLatest
 import ru.k.feature_chat.chats.components.ChatItem
 
 @Composable
@@ -31,7 +30,7 @@ fun ChatsScreen(
     onNavigateToChat: (String) -> Unit,
 ) {
     LaunchedEffect(Unit) {
-        viewModel.load()
+        viewModel.loadChats()
     }
 
     ChatScreenUi(viewModel, onNavigateToChat)
@@ -103,7 +102,7 @@ private fun ChatScreenUi(
                         style = MaterialTheme.typography.headlineLarge,
                     )
                 }
-                items(state.value.chats.chats) { chat ->
+                items(state.value.chats) { chat ->
                     ChatItem(
                         chat = chat,
                         onChatClick = { chat ->

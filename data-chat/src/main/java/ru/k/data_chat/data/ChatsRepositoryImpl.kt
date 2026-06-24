@@ -1,18 +1,23 @@
 package ru.k.data_chat.data
 
 import android.util.Log
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import ru.k.common_kotlin_ext.runSuspendCatching
-import ru.k.database.dao.chat.ChatDao
+import ru.k.core_network.model.handleErrorResponse
 import ru.k.data_chat.api.ChatApi
 import ru.k.data_chat.api.schemas.CreateChatBodyDto
+import ru.k.data_chat.mapper.toChat
 import ru.k.data_chat.mapper.toChatWithLastMessage
 import ru.k.data_chat.mapper.toMessageInfo
+import ru.k.database.dao.chat.ChatDao
 import ru.k.domain_chat.ChatsRepository
 import ru.k.domain_chat.model.Chat
-import ru.k.domain_chat.model.ChatWithLastMessageList
-import ru.k.domain_chat.model.CreateChatBody
+import ru.k.domain_chat.model.ChatWithLastMessage
 import ru.k.domain_chat.model.MessageInfo
-import ru.k.domain_chat.model.MessageList
+import java.io.File
 import javax.inject.Inject
 
 class ChatsRepositoryImpl @Inject constructor(
@@ -20,71 +25,22 @@ class ChatsRepositoryImpl @Inject constructor(
     private val dao: ChatDao,
 ) : ChatsRepository {
 
-
-    //    override suspend fun getChats(): ChatWithLastMessageList {
-//        val response = api.getChats()
-//        Log.e("ChatsRepositoryImpl", "call")
-//        return if (response.isSuccessful) {
-//            Log.e("ChatsRepositoryImpl", "${response.body()}")
-//            val messages = response.body()?.map { it.toChatWithLastMessage() }
-//                ?: emptyList()
-//            ChatWithLastMessageList(messages)
-//        } else {
-//            Log.e("ChatsRepositoryImpl", "getChats error")
-//            ChatWithLastMessageList(emptyList())
-////            val errorResponse =
-////                json.decodeFromString<ErrorResponse>(response.errorBody()?.string().orEmpty())
-////            throw Exception(errorResponse.message)
-//        }
-//    }
-//
-//    override suspend fun createNewChat(userId: String): Chat {
-//        TODO("Not yet implemented")
-//    }
-//
-//    override suspend fun getMessagesForChat(
-//        chatId: String,
-//        limit: Int,
-//        offset: Int,
-//    ): MessageList {
-//        val response = api.getMessages(chatId, limit, offset)
-//        return if (response.isSuccessful) {
-//            Log.e("ChatsRepositoryImpl", "${response.body()}")
-//            MessageList(response.body()?.map { it.toMessageInfo() }.orEmpty())
-//        } else {
-//            Log.e("ChatsRepositoryImpl", "$response")
-////            when (response.code()) {
-////                400,
-////                401,
-////                403,
-////                404,
-////                500,
-////                    -> {
-//////                    val errorResponse = json.decodeFromString<ErrorResponse>(
-//////                        response.errorBody()?.string().orEmpty(),
-//////                    )
-//////                    throw Exception(errorResponse.message)
-////                }
-////
-////                else -> MessageList(emptyList()) // dao.getAllChats()
-////            }
-//            MessageList(emptyList())
-//        }
-//    }
-//
-//    override suspend fun sendMessageToChat(chatId: String): MessageInfo {
-//        TODO("Not yet implemented")
-//    }
-
-
-    override suspend fun getChats(): Result<ChatWithLastMessageList> {
-        TODO("Not yet implemented")
+    override suspend fun getChats(): Result<List<ChatWithLastMessage>> = runSuspendCatching {
+        api.getChats().handleErrorResponse(
+            onSuccess = {},
+            onError = {},
+        )?.map { it.toChatWithLastMessage() }.orEmpty()
     }
 
     override suspend fun createNewChat(userId: String): Result<Chat> {
         return runSuspendCatching {
-            val chatDto = api.createChat(CreateChatBodyDto(userId))
-            TODO()
+            val chatDto = api.createChat(CreateChatBodyDto(userId)).handleErrorResponse(
+                onSuccess = {},
+                onError = { e ->
+                    Log.e("CreateNewChatRepo", e)
+                }
+            )
+            requireNotNull(chatDto?.toChat())
         }
     }
 
@@ -92,12 +48,35 @@ class ChatsRepositoryImpl @Inject constructor(
         chatId: String,
         limit: Int,
         offset: Int
-    ): Result<MessageList> {
-        TODO("Not yet implemented")
+    ): Result<List<MessageInfo>> = runSuspendCatching {
+        api.getMessages(chatId, limit, offset).handleErrorResponse(
+            onSuccess = {},
+            onError = {},
+        )?.map { it.toMessageInfo() }.orEmpty()
     }
 
-    override suspend fun sendMessageToChat(chatId: String): Result<MessageInfo> {
-        TODO("Not yet implemented")
+    override suspend fun sendMessageToChat(
+        chatId: String,
+        messageText: String,
+        files: List<File>?,
+    ): Result<MessageInfo> = runSuspendCatching {
+        val textBody = messageText.toRequestBody("text/plain".toMediaTypeOrNull())
+
+        val fileParts = files?.map { file ->
+            val fileRequestBody = file.asRequestBody("application/octet-stream".toMediaTypeOrNull())
+            MultipartBody.Part.createFormData("attachments", file.name, fileRequestBody)
+        }
+
+        requireNotNull(
+            api.sendMessage(
+                chatId = chatId,
+                messageText = textBody,
+                attachments = fileParts
+            ).handleErrorResponse(
+                onError = {},
+                onSuccess = {}
+            )?.toMessageInfo()
+        )
     }
 }
 

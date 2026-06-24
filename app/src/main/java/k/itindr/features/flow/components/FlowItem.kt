@@ -40,9 +40,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import k.itindr.R
-import ru.k.core_navigation.navigation.PersonUio
 import k.itindr.shared.ui.components.card.SwipeCard
-import k.itindr.shared.ui.components.chip.InterestChip
+import ru.k.core_navigation.navigation.PersonUio
+import ru.k.core_ui.components.chip.InterestChip
 import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.GreenColor
 import ru.k.core_ui.theme.RedColor
@@ -100,6 +100,9 @@ internal fun FlowItem(
                     contentDescription = "User portrait picture",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
+                    error = painterResource(R.drawable.mock_portrait_4),
+                    placeholder = painterResource(R.drawable.mock_portrait_4),
+                    fallback = painterResource(R.drawable.mock_portrait_4),
                 )
             }
             Box(
@@ -150,7 +153,7 @@ internal fun FlowItem(
                     itemVerticalAlignment = Alignment.Top,
                 ) {
                     currentUser.topics.forEach { interest ->
-//                        InterestChip(interest)
+                        InterestChip(interest.title)
                     }
                 }
                 AnimatedVisibility(verticalSwipeProgress > swipeTarget) {

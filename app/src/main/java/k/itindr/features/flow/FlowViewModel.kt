@@ -32,7 +32,7 @@ class FlowViewModel @Inject constructor(
         }
     }
 
-    private fun onLike(person: PersonUio, navigateToMatch: (String, String) -> Unit) {
+    private fun onLike(person: PersonUio, navigateToMatch: (String) -> Unit) {
         viewModelScope.launch(dispatcherProvider.default) {
             val currentContent = _state.value.getContent()
             likePersonUseCase(person.id).onSuccess { isMatch ->
@@ -44,17 +44,10 @@ class FlowViewModel @Inject constructor(
                         ),
                     ),
                 )
-                // TODO("get current user")
-                val currentPerson = PersonUio(
-                    id = "",
-                    name = "",
-                    aboutMyself = "",
-                    avatar = "",
-                    topics = emptyList(),
-                )
-                if (true) { //isMatch) {
+
+                if (isMatch) {
                     withContext(dispatcherProvider.main) {
-                        navigateToMatch(currentPerson.id, person.id)
+                        navigateToMatch(person.id)
                     }
                 }
             }.onFailure { e ->
