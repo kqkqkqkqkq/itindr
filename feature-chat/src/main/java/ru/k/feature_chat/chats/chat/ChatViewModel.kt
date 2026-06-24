@@ -39,17 +39,39 @@ class ChatViewModel @Inject constructor(
     fun load(chatId: String) {
         viewModelScope.launch {
             _state.update { it.copy(errorMessage = null, isLoading = true) }
-            getMessagesForChatUseCase(chatId, 10, 0).onSuccess { messagesList ->
+            getMessagesForChatUseCase(chatId, MESSAGES_LIMIT, 0).onSuccess { messagesList ->
                 _state.update {
                     it.copy(
                         messages = messagesList,
                         errorMessage = null,
                         isLoading = false,
+                        endReached = messagesList.size < MESSAGES_LIMIT,
                     )
                 }
             }.onFailure { e ->
                 Log.e("ChatViewModel", "${e}")
                 _state.update { it.copy(errorMessage = e.message, isLoading = false) }
+            }
+        }
+    }
+
+    fun loadNextMessages(chatId: String) {
+        val currentState = _state.value
+        if (currentState.isLoading || currentState.endReached) return
+
+        viewModelScope.launch {
+            val currentOffset = currentState.messages.size
+
+            _state.update { it.copy(errorMessage = null) }
+
+            getMessagesForChatUseCase(chatId, MESSAGES_LIMIT, currentOffset).onSuccess { nextMessages ->
+                _state.update { it.copy(
+                    messages = it.messages + nextMessages,
+                    endReached = nextMessages.size < MESSAGES_LIMIT
+                )}
+            }.onFailure { e ->
+                Log.e("ChatViewModel", "Pagination error: $e")
+                _state.update { it.copy(errorMessage = e.message) }
             }
         }
     }
@@ -89,6 +111,6 @@ class ChatViewModel @Inject constructor(
     }
 
     companion object {
-        const val MESSAGES_LIMIT = 20
+        const val MESSAGES_LIMIT = 5
     }
 }

@@ -14,4 +14,5 @@ data class ChatState(
     val currentUser: UserUio? = null,
     val limit: Int = MESSAGES_LIMIT,
     val offset: Int = 0,
+    val endReached: Boolean = false,
 )
