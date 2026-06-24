@@ -40,7 +40,6 @@ class AuthInterceptor @Inject constructor(
             }
 
             if (result.isSuccessful) {
-
                 val newTokenDso = result.body()?.toTokenDso()
 
                 runBlocking {

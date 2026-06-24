@@ -1,4 +1,4 @@
-package k.itindr.shared.ui.components.skeleton
+package ru.k.core_ui.components.skeleton
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.Color
 /**
  * [Source](https://stackoverflow.com/a/79277890)
  */
-
 @Composable
 fun Modifier.shimmerLoading(
     target: Float = 500f,

@@ -52,7 +52,7 @@ class FlowViewModel @Inject constructor(
                     avatar = "",
                     topics = emptyList(),
                 )
-                if (true) { //isMatch) {
+                if (true) { // isMatch) {
                     withContext(dispatcherProvider.main) {
                         navigateToMatch(currentPerson.id, person.id)
                     }

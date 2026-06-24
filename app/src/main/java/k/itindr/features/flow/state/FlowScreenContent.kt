@@ -30,7 +30,6 @@ internal fun FlowScreenContent(
     onLike: (PersonUio) -> Unit,
     onDislike: (PersonUio) -> Unit,
 ) {
-
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(content.snackbarMessage) {

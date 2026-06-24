@@ -8,8 +8,13 @@ internal fun UserResponse.toPersonDto() = PersonDto(
     id = userId,
     avatar = avatar,
     name = name,
-    topics = topics.map { topic -> PersonDto.TopicDto(topic.id, topic.title) },
+    topics = topics.map { it.toTopicDto() },
     aboutMyself = aboutMyself,
+)
+
+internal fun UserResponse.Topic.toTopicDto() = PersonDto.TopicDto(
+    id = id,
+    title = title,
 )
 
 internal fun Person.toPersonDto() = PersonDto(

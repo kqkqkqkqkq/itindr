@@ -13,4 +13,3 @@ data class Profile(
         val title: String,
     )
 }
-

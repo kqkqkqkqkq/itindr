@@ -15,14 +15,17 @@ inline fun <T> Response<T>.handleErrorResponse(
 ): T? {
     return if (isSuccessful) {
         val data = body()
+        println("Success $data")
         onSuccess(data)
         data
     } else {
         val errorMessage = try {
             val errorResponse =
                 itindrJson.decodeFromString<ErrorResponse>(errorBody()?.string().orEmpty())
+            println("Error $errorResponse")
             errorResponse.message
         } catch (e: Exception) {
+            println("Error ${e.message}")
             "Unknown error: ${e.message}"
         }
         onError(errorMessage)
