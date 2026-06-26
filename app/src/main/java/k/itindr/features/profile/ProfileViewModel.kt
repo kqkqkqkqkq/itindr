@@ -1,6 +1,5 @@
 package k.itindr.features.profile
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import k.itindr.domain.auth.usecase.LogoutUseCase
@@ -23,7 +22,6 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             getProfileUseCase().onSuccess { profile ->
                 _state.update { it.copy(profile = profile, error = null, isLoading = false) }
-                Log.d("State", "${_state.value}")
             }.onFailure { e ->
                 _state.update { it.copy(error = e.message, isLoading = false) }
             }
@@ -32,8 +30,9 @@ class ProfileViewModel @Inject constructor(
 
     fun logout(onLogout: () -> Unit) {
         viewModelScope.launch {
-            logoutUseCase()
-            onLogout()
+            logoutUseCase().onSuccess {
+                onLogout()
+            }
         }
     }
 }

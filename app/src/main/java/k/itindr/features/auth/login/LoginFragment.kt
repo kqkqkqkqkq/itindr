@@ -3,7 +3,6 @@ package k.itindr.features.auth.login
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.core.content.ContextCompat
@@ -56,8 +55,8 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
                     when (state) {
                         is LoginState.Content -> onContent(state.content)
                         is LoginState.Error -> onError(state.error)
-                        LoginState.Initial -> Log.i(TAG, "Initial State")
-                        LoginState.Loading -> Log.i(TAG, "Loading State")
+                        LoginState.Initial -> {}
+                        LoginState.Loading -> {}
                     }
                 }
             }

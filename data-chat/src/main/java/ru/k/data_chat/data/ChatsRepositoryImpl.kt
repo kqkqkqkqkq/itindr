@@ -34,12 +34,7 @@ class ChatsRepositoryImpl @Inject constructor(
 
     override suspend fun createNewChat(userId: String): Result<Chat> {
         return runSuspendCatching {
-            val chatDto = api.createChat(CreateChatBodyDto(userId)).handleErrorResponse(
-                onSuccess = {},
-                onError = { e ->
-                    Log.e("CreateNewChatRepo", e)
-                }
-            )
+            val chatDto = api.createChat(CreateChatBodyDto(userId)).handleErrorResponse()
             requireNotNull(chatDto?.toChat())
         }
     }
@@ -49,10 +44,7 @@ class ChatsRepositoryImpl @Inject constructor(
         limit: Int,
         offset: Int
     ): Result<List<MessageInfo>> = runSuspendCatching {
-        api.getMessages(chatId, limit, offset).handleErrorResponse(
-            onSuccess = {},
-            onError = {},
-        )?.map { it.toMessageInfo() }.orEmpty()
+        api.getMessages(chatId, limit, offset).handleErrorResponse()?.map { it.toMessageInfo() }.orEmpty()
     }
 
     override suspend fun sendMessageToChat(

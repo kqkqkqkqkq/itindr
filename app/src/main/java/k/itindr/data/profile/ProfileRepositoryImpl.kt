@@ -1,6 +1,5 @@
 package k.itindr.data.profile
 
-import android.util.Log
 import com.example.datastore.ItindrStore
 import k.itindr.api.profile.ProfileApi
 import k.itindr.data.profile.mapper.toCurrentUserProfileDso
@@ -35,16 +34,12 @@ class ProfileRepositoryImpl @Inject constructor(
         ).handleErrorResponse(
             onSuccess = { response ->
                 val profileDso = response?.toCurrentUserProfileDso()
-                println("Profile to store $profileDso")
                 withContext(NonCancellable) {
                     dataStore.itindrStore.updateData {
                         it.copy(currentUserProfile = profileDso)
                     }
                 }
             },
-            onError = { e ->
-                Log.e("Update profile", e)
-            }
         )
         requireNotNull(userResponse?.toProfile()) {
             "Server returned an empty profile body"
@@ -55,9 +50,8 @@ class ProfileRepositoryImpl @Inject constructor(
         imageStreamProvider: () -> InputStream?,
         mimeType: String,
     ): Result<Unit> = runSuspendCatching {
-        val bytes = imageStreamProvider()?.use { input ->
-            input.readBytes()
-        } ?: throw IllegalArgumentException("Cannot open stream")
+        val bytes = imageStreamProvider()?.use { input -> input.readBytes() }
+            ?: throw IllegalArgumentException("Cannot open stream")
 
         val mediaType = mimeType.toMediaTypeOrNull()
         val requestBody = bytes.toRequestBody(mediaType)
@@ -67,9 +61,6 @@ class ProfileRepositoryImpl @Inject constructor(
         profileApi.uploadAvatar(body).handleErrorResponse(
             onSuccess = {
                 profileApi.getProfile().handleErrorResponse(
-                    onError = { e ->
-                        Log.e("Upload avatar", e)
-                    },
                     onSuccess = { profileFromApi ->
                         withContext(NonCancellable) {
                             dataStore.itindrStore.updateData {
@@ -78,21 +69,11 @@ class ProfileRepositoryImpl @Inject constructor(
                         }
                     }
                 )
-            },
-            onError = { e ->
-                Log.e("Upload avatar", e)
             }
         )
     }
 
     override suspend fun deleteAvatar(): Result<Unit> = runSuspendCatching {
-        profileApi.deleteAvatar().handleErrorResponse(
-            onSuccess = {
-                Log.e("Delete avatar", "Success")
-            },
-            onError = { e ->
-                Log.e("Delete avatar", e)
-            }
-        )
+        profileApi.deleteAvatar().handleErrorResponse()
     }
 }

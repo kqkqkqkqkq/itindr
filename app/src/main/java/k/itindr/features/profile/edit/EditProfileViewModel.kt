@@ -1,6 +1,5 @@
 package k.itindr.features.profile.edit
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import coil3.Uri
@@ -72,11 +71,8 @@ class EditProfileViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             uploadAvatarUseCase(imageStreamProvider, mimeType).onSuccess {
-                Log.d("UploadAvatar", "success")
                 _state.update { it.copy(photoUri = photoUri) }
-                Log.d("UploadAvatar", "Avatar ${_state.value.profile?.avatar}")
             }.onFailure { error ->
-                Log.e("UploadAvatar", error.message.orEmpty())
                 _state.update { it.copy(error = error.message) }
             }
         }
@@ -85,10 +81,8 @@ class EditProfileViewModel @Inject constructor(
     fun removePhoto() {
         viewModelScope.launch {
             deleteAvatarUseCase().onSuccess {
-                Log.d("DeleteAvatar", "success")
                 _state.update { it.copy(photoUri = null, profile = it.profile?.copy(avatar = null)) }
             }.onFailure { e ->
-                Log.d("DeleteAvatar", e.message.orEmpty())
                 _state.update { it.copy(error = e.message) }
             }
         }
@@ -101,8 +95,8 @@ class EditProfileViewModel @Inject constructor(
         viewModelScope.launch {
             updateProfileUseCase(updatedProfile).onSuccess {
                 onSuccess()
-            }.onFailure {
-                Log.d("EditViewModel", "Error")
+            }.onFailure { e ->
+                _state.update { it.copy(error = e.message) }
             }
         }
     }

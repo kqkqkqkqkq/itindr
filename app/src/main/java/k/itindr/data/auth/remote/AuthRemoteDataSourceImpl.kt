@@ -1,6 +1,5 @@
 package k.itindr.data.auth.remote
 
-import android.util.Log
 import com.example.datastore.ItindrStore
 import k.itindr.api.auth.AuthApi
 import k.itindr.api.profile.ProfileApi
@@ -20,18 +19,12 @@ class AuthRemoteDataSourceImpl @Inject constructor(
 ) : AuthRemoteDataSource {
     override suspend fun login(loginRequest: LoginRequest) {
         authApi.login(loginRequest.toLoginRequestDto()).handleErrorResponse(
-            onError = { message ->
-                Log.e("login", message)
-            },
             onSuccess = { tokensResponseDto ->
                 val tokenDso = tokensResponseDto?.toTokenDso()
                 itindrStore.itindrStore.updateData {
                     it.copy(token = tokenDso)
                 }
                 profileApi.getProfile().handleErrorResponse(
-                    onError = { message ->
-                        Log.e("token", message)
-                    },
                     onSuccess = { profile ->
                         itindrStore.itindrStore.updateData {
                             it.copy(currentUserProfile = profile?.toCurrentUserProfileDso())
@@ -44,18 +37,12 @@ class AuthRemoteDataSourceImpl @Inject constructor(
 
     override suspend fun register(registerRequest: RegisterRequest) {
         authApi.register(registerRequest.toRegisterRequestDto()).handleErrorResponse(
-            onError = { message ->
-                Log.e("register", message)
-            },
             onSuccess = { tokensResponseDto ->
                 val tokenDso = tokensResponseDto?.toTokenDso()
                 itindrStore.itindrStore.updateData {
                     it.copy(token = tokenDso)
                 }
                 profileApi.getProfile().handleErrorResponse(
-                    onError = { message ->
-                        Log.e("token", message)
-                    },
                     onSuccess = { profile ->
                         itindrStore.itindrStore.updateData {
                             it.copy(currentUserProfile = profile?.toCurrentUserProfileDso())
@@ -68,9 +55,6 @@ class AuthRemoteDataSourceImpl @Inject constructor(
 
     override suspend fun logout() {
         authApi.logout().handleErrorResponse(
-            onError = { message ->
-                Log.e("logout", message)
-            },
             onSuccess = {
                 itindrStore.itindrStore.updateData {
                     it.copy(token = null, currentUserProfile = null)

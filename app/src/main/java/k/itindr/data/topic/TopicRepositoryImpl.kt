@@ -1,6 +1,5 @@
 package k.itindr.data.topic
 
-import android.util.Log
 import k.itindr.api.topic.TopicApi
 import k.itindr.data.topic.mapper.toTopic
 import k.itindr.domain.topic.TopicRepository
@@ -15,9 +14,6 @@ class TopicRepositoryImpl @Inject constructor(
     override suspend fun getTopics(): Result<List<Topic>> = runSuspendCatching {
         requireNotNull(
             api.getTopics().handleErrorResponse(
-                onError = { e ->
-                    Log.e("Topic", e)
-                },
                 onSuccess = { topics ->
                     topics?.map { it.toTopic() }
                 },

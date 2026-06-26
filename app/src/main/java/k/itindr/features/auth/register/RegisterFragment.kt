@@ -3,7 +3,6 @@ package k.itindr.features.auth.register
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.core.content.ContextCompat
@@ -56,8 +55,8 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
                     when (state) {
                         is RegisterState.Content -> onContent(state.content)
                         is RegisterState.Error -> onError(state.error)
-                        RegisterState.Initial -> Log.i(TAG, "Initial State")
-                        RegisterState.Loading -> Log.i(TAG, "Loading State")
+                        RegisterState.Initial -> {}
+                        RegisterState.Loading -> {}
                     }
                 }
             }
@@ -87,7 +86,12 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
             .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
             .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
             .setAction(getString(CoreUiR.string.snackbar_action_text)) { }
-            .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+            .setActionTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.on_background_light
+                )
+            )
             .setAnchorView(binding.backButton)
             .show()
     }
@@ -135,7 +139,10 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         }
     }
 
-    private fun setupRepeatPasswordEditText(repeatPassword: String?, onEditRepeatPassword: (String) -> Unit) {
+    private fun setupRepeatPasswordEditText(
+        repeatPassword: String?,
+        onEditRepeatPassword: (String) -> Unit
+    ) {
         binding.repeatPasswordEditText.setText(repeatPassword.orEmpty())
         binding.repeatPasswordEditText.addTextChangedListener { repeatPassword ->
             onEditRepeatPassword(repeatPassword.toString())

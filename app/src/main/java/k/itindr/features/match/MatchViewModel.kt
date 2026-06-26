@@ -1,6 +1,5 @@
 package k.itindr.features.match
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import k.itindr.domain.flow.usecase.GetPersonsUseCase
@@ -28,11 +27,9 @@ class MatchViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             createNewChatUseCase(matchedUserId).onSuccess { chat ->
-                Log.d("CreateNewChat", "Success")
                 navigateToNewChat(chat.id)
             }.onFailure { e ->
                 _state.update { it.copy(errorMessage = e.message) }
-                Log.e("CreateNewChat", e.message.orEmpty())
             }
         }
     }
@@ -42,7 +39,6 @@ class MatchViewModel @Inject constructor(
             _state.update { it.copy(isLoading = true) }
             getPersonsUseCase(limit = 200, offset = 0).onSuccess { feed ->
                 val profile = feed.firstOrNull { person -> person.userId == id }
-                Log.d("Profile", "$profile")
                 _state.update {
                     it.copy(matchedProfile = profile?.toPersonUio(), isLoading = false)
                 }

@@ -51,7 +51,6 @@ class ChatViewModel @Inject constructor(
                     )
                 }
             }.onFailure { e ->
-                Log.e("ChatViewModel", "${e}")
                 _state.update { it.copy(errorMessage = e.message, isLoading = false) }
             }
         }
@@ -72,7 +71,6 @@ class ChatViewModel @Inject constructor(
                     endReached = nextMessages.size < MESSAGES_LIMIT
                 )}
             }.onFailure { e ->
-                Log.e("ChatViewModel", "Pagination error: $e")
                 _state.update { it.copy(errorMessage = e.message) }
             }
         }
@@ -89,13 +87,10 @@ class ChatViewModel @Inject constructor(
                             attachments = emptyList()
                         )
                     }
-                    Log.d("Messsage send successfully", messageInfo.toString())
                 }.onFailure { e ->
-                    Log.e("ChatViewModel", "${e}")
                     _state.update { it.copy(errorMessage = e.message, isLoading = false) }
                 }
             }.onFailure { e ->
-                Log.e("ChatViewModel", "${e}")
                 _state.update { it.copy(errorMessage = e.message, isLoading = false) }
             }
         }
@@ -111,7 +106,6 @@ class ChatViewModel @Inject constructor(
                 attachments = currentState.attachments + files
             )
         }
-        println(_state.value)
     }
 
     fun removeAttachment(file: File) {
@@ -120,7 +114,6 @@ class ChatViewModel @Inject constructor(
                 attachments = currentState.attachments - file
             )
         }
-        println(_state.value)
     }
 
     companion object {
