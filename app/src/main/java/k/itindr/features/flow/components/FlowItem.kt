@@ -40,7 +40,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import k.itindr.R
-import ru.k.core_ui.R as CoreUiR
 import k.itindr.shared.ui.components.card.SwipeCard
 import ru.k.core_navigation.navigation.PersonUio
 import ru.k.core_ui.components.chip.InterestChip
@@ -48,6 +47,7 @@ import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.GreenColor
 import ru.k.core_ui.theme.RedColor
 import ru.k.core_ui.theme.WhiteColor
+import ru.k.core_ui.R as CoreUiR
 
 @Composable
 internal fun FlowItem(

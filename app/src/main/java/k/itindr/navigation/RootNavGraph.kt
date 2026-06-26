@@ -45,11 +45,6 @@ fun RootNavGraph(
 
         peopleDetailScreen(
             navigateBack = { navController.navigateUp() },
-            navigateToMatch = { matchedUserId ->
-                navController.navigate(Screen.Match(matchedUserId)) {
-                    launchSingleTop = true
-                }
-            },
         )
 
         bottomNavigationGraph(navController)

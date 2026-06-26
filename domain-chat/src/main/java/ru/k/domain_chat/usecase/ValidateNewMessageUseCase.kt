@@ -1,8 +1,11 @@
 package ru.k.domain_chat.usecase
 
-class ValidateNewMessageUseCase {
+import ru.k.common_kotlin_ext.runSuspendCatching
+import javax.inject.Inject
 
-    operator fun invoke(message: String): String {
+class ValidateNewMessageUseCase @Inject constructor() {
+
+    suspend operator fun invoke(message: String): Result<String> = runSuspendCatching {
         val newMessage = message.trim()
 
         require(newMessage.isNotEmpty()) { "Message cannot be empty" }
@@ -11,7 +14,7 @@ class ValidateNewMessageUseCase {
         require(!hasConsecutiveSameCharacters(newMessage)) { "Message contains too many repeating characters" }
         require(!hasHtml(newMessage)) { "Message cannot contain HTML tags" }
 
-        return newMessage
+        newMessage
     }
 
     private fun hasValidLineCount(message: String): Boolean {

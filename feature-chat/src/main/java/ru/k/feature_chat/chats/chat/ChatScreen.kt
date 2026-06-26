@@ -12,6 +12,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -56,7 +58,6 @@ private fun ChatScreenUi(
 
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val snackbarActionText = stringResource(R.string.snackbar_action_text)
 
     val listState = rememberLazyListState()
 
@@ -81,14 +82,14 @@ private fun ChatScreenUi(
         if (!errorMessage.isNullOrEmpty()) {
             snackbarHostState.showSnackbar(
                 message = errorMessage,
-                actionLabel = snackbarActionText,
-                withDismissAction = true
+                duration = SnackbarDuration.Short,
             )
         }
     }
 
     Scaffold(
         containerColor = Color.Transparent,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(
             modifier = Modifier
@@ -103,7 +104,7 @@ private fun ChatScreenUi(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             ChatHeader(
-                title = state.messages.firstOrNull()?.user?.name
+                title = state.messages.firstOrNull { it.user.userId != state.currentUser?.id }?.user?.name
                     ?: stringResource(R.string.no_name),
                 onNavigateBack = onNavigateBack,
             )

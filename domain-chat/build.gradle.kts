@@ -20,4 +20,6 @@ dependencies {
     testImplementation(libs.kotest.runner.junit5)
     // DI
     implementation(libs.javax.inject)
+    // Modules
+    implementation(projects.commonKotlinExt)
 }

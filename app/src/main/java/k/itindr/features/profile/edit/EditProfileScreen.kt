@@ -34,8 +34,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -80,28 +84,40 @@ private fun EditProfileScreenUi(
     val context = LocalContext.current
     val scrollState = rememberScrollState()
 
+    val snackbarHostState = remember { SnackbarHostState() }
+    val unknownErrorMessage = stringResource(R.string.error_unknown)
+
+    LaunchedEffect(state.error) {
+        if (!state.error.isNullOrEmpty()) {
+            snackbarHostState.showSnackbar(
+                message = state.error ?: unknownErrorMessage,
+                duration = SnackbarDuration.Short,
+            )
+        }
+    }
+
     val pickMedia = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri ->
-            if (uri != null) {
-                context.contentResolver.takePersistableUriPermission(
-                    uri,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION
-                )
+        if (uri != null) {
+            context.contentResolver.takePersistableUriPermission(
+                uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION
+            )
 
-                val androidUri = uri.toString().toUri()
-                val contentResolver = context.contentResolver
-                val mimeType = contentResolver.getType(androidUri) ?: "image/jpeg"
+            val androidUri = uri.toString().toUri()
+            val contentResolver = context.contentResolver
+            val mimeType = contentResolver.getType(androidUri) ?: "image/jpeg"
 
-                viewModel.editPhoto(
-                    photoUri = uri.toCoilUri(),
-                    imageStreamProvider = { contentResolver.openInputStream(androidUri) },
-                    mimeType = mimeType,
-                )
-            } else {
-                Log.d("PhotoPicker", "No media selected")
-            }
+            viewModel.editPhoto(
+                photoUri = uri.toCoilUri(),
+                imageStreamProvider = { contentResolver.openInputStream(androidUri) },
+                mimeType = mimeType,
+            )
+        } else {
+            Log.d("PhotoPicker", "No media selected")
         }
+    }
 
     var cameraImageUri by remember { mutableStateOf<Uri?>(null) }
 
@@ -126,6 +142,7 @@ private fun EditProfileScreenUi(
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = Color.Transparent,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(
             modifier = Modifier
@@ -184,7 +201,6 @@ private fun EditProfileScreenUi(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                         ) {
-
                         }
                         .background(
                             color = MaterialTheme.colorScheme.onBackground.copy(0.2f),

@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.k.domain_chat.usecase.GetMessagesForChatUseCase
 import ru.k.domain_chat.usecase.SendMessageToChatUseCase
+import ru.k.domain_chat.usecase.ValidateNewMessageUseCase
 import ru.k.feature_chat.chats.models.UserUio
 import java.io.File
 import javax.inject.Inject
@@ -20,6 +21,7 @@ fun interface CurrentUserProvider {
 class ChatViewModel @Inject constructor(
     private val getMessagesForChatUseCase: GetMessagesForChatUseCase,
     private val sendMessageToChatUseCase: SendMessageToChatUseCase,
+    private val validateNewMessageUseCase: ValidateNewMessageUseCase,
     private val currentUserProvider: CurrentUserProvider,
 ) : ViewModel() {
 
@@ -78,9 +80,20 @@ class ChatViewModel @Inject constructor(
 
     fun sendMessage(chatId: String) {
         viewModelScope.launch {
-            sendMessageToChatUseCase(chatId, _state.value.messageText, _state.value.attachments).onSuccess { messageInfo ->
-                _state.update { it.copy(messages = listOf(messageInfo) + it.messages, messageText = "", attachments = emptyList()) }
-                Log.d("Messsage send successfully", messageInfo.toString())
+            validateNewMessageUseCase(_state.value.messageText).onSuccess { message ->
+                sendMessageToChatUseCase(chatId, message, _state.value.attachments).onSuccess { messageInfo ->
+                    _state.update {
+                        it.copy(
+                            messages = listOf(messageInfo) + it.messages,
+                            messageText = "",
+                            attachments = emptyList()
+                        )
+                    }
+                    Log.d("Messsage send successfully", messageInfo.toString())
+                }.onFailure { e ->
+                    Log.e("ChatViewModel", "${e}")
+                    _state.update { it.copy(errorMessage = e.message, isLoading = false) }
+                }
             }.onFailure { e ->
                 Log.e("ChatViewModel", "${e}")
                 _state.update { it.copy(errorMessage = e.message, isLoading = false) }
