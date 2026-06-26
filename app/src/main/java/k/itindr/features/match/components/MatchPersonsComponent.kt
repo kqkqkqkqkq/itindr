@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.match.components
 
 import androidx.compose.foundation.background

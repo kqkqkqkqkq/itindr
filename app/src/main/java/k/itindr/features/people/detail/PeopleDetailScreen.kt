@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.people.detail
 
 import androidx.compose.foundation.layout.Arrangement

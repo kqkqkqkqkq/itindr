@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.profile
 
 import android.content.Intent
@@ -163,7 +164,8 @@ private fun ProfileScreenUi(
                     fallback = painterResource(R.drawable.mock_portrait_4),
                 )
                 Text(
-                    text = state.profile?.name?.ifBlank { stringResource(CoreUiR.string.no_name) } ?: stringResource(CoreUiR.string.no_name),
+                    text = state.profile?.name?.ifBlank { stringResource(CoreUiR.string.no_name) }
+                        ?: stringResource(CoreUiR.string.no_name),
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier

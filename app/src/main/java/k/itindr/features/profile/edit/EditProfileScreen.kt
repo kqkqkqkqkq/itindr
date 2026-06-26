@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.profile.edit
 
 import android.content.Intent

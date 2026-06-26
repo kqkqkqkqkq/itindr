@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.flow.state
 
 import androidx.compose.foundation.layout.Arrangement
