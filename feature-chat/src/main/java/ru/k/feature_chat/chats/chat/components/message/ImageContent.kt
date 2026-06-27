@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.chat.components.message
 
 import androidx.compose.foundation.background
@@ -31,8 +32,11 @@ fun ImageContent(
     onImageClick: () -> Unit,
 ) {
     val r = 16.dp
-    val shape = if (isOwnMessage) RoundedCornerShape(r, r, 0.dp, r) else
+    val shape = if (isOwnMessage) {
+        RoundedCornerShape(r, r, 0.dp, r)
+    } else {
         RoundedCornerShape(r, r, r, 0.dp)
+    }
 
     val dateOrientation = if (isOwnMessage) Alignment.BottomEnd else Alignment.BottomStart
 

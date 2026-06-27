@@ -26,5 +26,6 @@ dependencies {
     implementation(libs.javax.inject)
     // Detekt
     detektPlugins(libs.detekt.formatting)
+    detekt(libs.detekt.rules.compose)
     detekt(libs.detekt.cli)
 }

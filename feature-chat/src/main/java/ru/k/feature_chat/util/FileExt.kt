@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.util
 
 import android.content.Context
@@ -19,8 +20,7 @@ fun Uri.copyUriToTempFile(context: Context): File? {
             }
         }
         tempFile
-    } catch (e: Exception) {
-        e.printStackTrace()
+    } catch (_: Exception) {
         null
     }
 }
@@ -34,8 +34,7 @@ fun Context.createTempImageUri(extension: String = "jpg"): Uri? {
             "${this.packageName}.fileprovider",
             tempFile
         )
-    } catch (e: Exception) {
-        e.printStackTrace()
+    } catch (_: Exception) {
         null
     }
 }

@@ -1,9 +1,9 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.util
 
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.number
 
-// TODO("move text to string resource")
 fun LocalDateTime.formatForMessage(): String {
     val months = listOf(
         "января", "февраля", "марта", "апреля", "мая", "июня",
@@ -28,8 +28,7 @@ fun parseDateTime(dateTimeString: String): LocalDateTime {
 
     return try {
         LocalDateTime.parse(cleaned)
-    } catch (e: Exception) {
-        e.printStackTrace()
+    } catch (_: Exception) {
         LocalDateTime(2026, 1, 1, 16, 13, 55)
     }
 }

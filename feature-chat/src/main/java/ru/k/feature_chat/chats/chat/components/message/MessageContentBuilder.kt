@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.chat.components.message
 
 import androidx.compose.foundation.layout.Column

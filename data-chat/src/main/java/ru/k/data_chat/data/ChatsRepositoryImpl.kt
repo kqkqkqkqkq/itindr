@@ -1,6 +1,6 @@
+@file:Suppress("PackageName")
 package ru.k.data_chat.data
 
-import android.util.Log
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -12,7 +12,6 @@ import ru.k.data_chat.api.schemas.CreateChatBodyDto
 import ru.k.data_chat.mapper.toChat
 import ru.k.data_chat.mapper.toChatWithLastMessage
 import ru.k.data_chat.mapper.toMessageInfo
-import ru.k.database.dao.chat.ChatDao
 import ru.k.domain_chat.ChatsRepository
 import ru.k.domain_chat.model.Chat
 import ru.k.domain_chat.model.ChatWithLastMessage
@@ -22,7 +21,7 @@ import javax.inject.Inject
 
 class ChatsRepositoryImpl @Inject constructor(
     private val api: ChatApi,
-    private val dao: ChatDao,
+//    private val dao: ChatDao,
 ) : ChatsRepository {
 
     override suspend fun getChats(): Result<List<ChatWithLastMessage>> = runSuspendCatching {
@@ -71,4 +70,3 @@ class ChatsRepositoryImpl @Inject constructor(
         )
     }
 }
-

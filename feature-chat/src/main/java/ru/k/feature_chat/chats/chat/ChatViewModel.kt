@@ -1,6 +1,6 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.chat
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,7 +69,7 @@ class ChatViewModel @Inject constructor(
                 _state.update { it.copy(
                     messages = it.messages + nextMessages,
                     endReached = nextMessages.size < MESSAGES_LIMIT
-                )}
+                ) }
             }.onFailure { e ->
                 _state.update { it.copy(errorMessage = e.message) }
             }

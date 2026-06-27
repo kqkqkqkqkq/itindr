@@ -19,7 +19,6 @@ import k.itindr.MainActivity
 import k.itindr.R
 import k.itindr.appComponent
 import k.itindr.databinding.FragmentRegisterBinding
-import k.itindr.features.about.AboutFragment
 import k.itindr.features.auth.model.RegisterFormUio
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 import k.itindr.utils.ui.doOnApplyWindowInset
@@ -149,19 +148,19 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         }
     }
 
-    private fun navigateTo(fragment: Fragment, tag: String) {
-        parentFragmentManager
-            .beginTransaction()
-            .setCustomAnimations(
-                R.anim.slide_in_right,
-                R.anim.slide_out_left,
-                R.anim.slide_in_left,
-                R.anim.slide_out_right,
-            )
-            .add(R.id.fragment_container, AboutFragment.newInstance())
-            .addToBackStack(AboutFragment.TAG)
-            .commit()
-    }
+//    private fun navigateTo(fragment: Fragment, tag: String) {
+//        parentFragmentManager
+//            .beginTransaction()
+//            .setCustomAnimations(
+//                R.anim.slide_in_right,
+//                R.anim.slide_out_left,
+//                R.anim.slide_in_left,
+//                R.anim.slide_out_right,
+//            )
+//            .add(R.id.fragment_container, AboutFragment.newInstance())
+//            .addToBackStack(AboutFragment.TAG)
+//            .commit()
+//    }
 
     private fun navigateToMainActivity() {
         val intent = Intent(requireContext(), MainActivity::class.java).apply {

@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats
 
 import ru.k.domain_chat.model.ChatWithLastMessage

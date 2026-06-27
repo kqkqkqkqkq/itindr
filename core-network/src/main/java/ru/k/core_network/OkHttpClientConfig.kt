@@ -1,3 +1,4 @@
+@file:Suppress("PackageName")
 package ru.k.core_network
 
 import okhttp3.Interceptor
@@ -5,7 +6,7 @@ import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
-class OkHttpClientConfig @Inject constructor (
+class OkHttpClientConfig @Inject constructor(
     private val interceptors: List<Interceptor>,
 ) {
 

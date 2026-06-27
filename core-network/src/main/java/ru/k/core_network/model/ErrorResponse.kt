@@ -1,3 +1,4 @@
+@file:Suppress("PackageName")
 package ru.k.core_network.model
 
 import kotlinx.serialization.Serializable
@@ -9,6 +10,7 @@ data class ErrorResponse(
     val message: String,
 )
 
+@Suppress("TooGenericExceptionCaught", "TooGenericExceptionThrown")
 inline fun <T> Response<T>.handleErrorResponse(
     onError: (String) -> Unit = {},
     onSuccess: (T?) -> Unit = {},

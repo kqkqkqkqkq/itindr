@@ -1,3 +1,4 @@
+@file:Suppress("PackageName")
 package ru.k.data_chat.mapper
 
 import ru.k.data_chat.api.schemas.ChatDto

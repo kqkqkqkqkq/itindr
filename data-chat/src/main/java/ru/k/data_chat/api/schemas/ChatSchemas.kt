@@ -1,3 +1,4 @@
+@file:Suppress("PackageName")
 package ru.k.data_chat.api.schemas
 
 import kotlinx.serialization.SerialName

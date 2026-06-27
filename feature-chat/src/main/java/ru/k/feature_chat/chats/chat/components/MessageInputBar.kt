@@ -1,6 +1,6 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.chat.components
 
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
@@ -15,11 +15,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -47,8 +44,8 @@ import coil3.compose.AsyncImage
 import ru.k.core_ui.R
 import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.GrayColor
-import ru.k.feature_chat.R as FeatureChatR
 import java.io.File
+import ru.k.feature_chat.R as FeatureChatR
 
 @Composable
 fun MessageInputBar(
@@ -56,10 +53,9 @@ fun MessageInputBar(
     attachments: List<File>,
     onSend: () -> Unit,
     onEditText: (String) -> Unit,
-    onImagesPicked: (images: List<Pair<Uri, String>>) -> Unit,
+    onImagesPick: (images: List<Pair<Uri, String>>) -> Unit,
     onRemoveAttachment: (File) -> Unit,
 ) {
-
     val context = LocalContext.current
 
     val pickMultipleMedia = rememberLauncherForActivityResult(
@@ -76,7 +72,7 @@ fun MessageInputBar(
                 val mimeType = contentResolver.getType(androidUri) ?: "image/jpeg"
                 Pair(androidUri, mimeType)
             }
-            onImagesPicked(pickedImages)
+            onImagesPick(pickedImages)
         } else {
             Log.d("PhotoPicker", "No media selected")
         }
@@ -85,7 +81,6 @@ fun MessageInputBar(
     Column(
         modifier = Modifier.fillMaxWidth()
     ) {
-
         AttachmentsRow(
             attachments = attachments,
             onRemoveAttachment = onRemoveAttachment

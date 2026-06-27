@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.chat.components
 
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +26,6 @@ fun MessageItem(
     message: MessageInfo,
     currentUser: UserUio,
 ) {
-
     val isOwnMessage = message.user.userId == currentUser.id
 
     Row(

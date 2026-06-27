@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     // Detekt
     detektPlugins(libs.detekt.formatting)
+    detekt(libs.detekt.rules.compose)
     detekt(libs.detekt.cli)
     // DI
     implementation(libs.javax.inject)

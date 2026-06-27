@@ -1,5 +1,8 @@
+@file:Suppress("PackageName")
 package ru.k.data_chat.api
 
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -8,8 +11,6 @@ import retrofit2.http.POST
 import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
-import okhttp3.MultipartBody
-import okhttp3.RequestBody
 import ru.k.data_chat.api.schemas.ChatDto
 import ru.k.data_chat.api.schemas.ChatWithLastMessageDto
 import ru.k.data_chat.api.schemas.CreateChatBodyDto

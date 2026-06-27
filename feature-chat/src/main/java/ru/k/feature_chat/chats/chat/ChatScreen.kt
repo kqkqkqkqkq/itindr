@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.chat
 
 import androidx.compose.foundation.layout.Arrangement
@@ -39,7 +40,6 @@ fun ChatScreen(
     viewModel: ChatViewModel,
     onNavigateBack: () -> Unit,
 ) {
-
     LaunchedEffect(Unit) {
         viewModel.load(id)
     }
@@ -53,7 +53,6 @@ private fun ChatScreenUi(
     viewModel: ChatViewModel,
     onNavigateBack: () -> Unit,
 ) {
-
     val context = LocalContext.current
 
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -142,7 +141,7 @@ private fun ChatScreenUi(
                 attachments = state.attachments,
                 onSend = { viewModel.sendMessage(id) },
                 onEditText = { viewModel.updateMessage(it) },
-                onImagesPicked = { imagesList ->
+                onImagesPick = { imagesList ->
                     val files = imagesList.mapNotNull { (uri, _) ->
                         uri.copyUriToTempFile(context)
                     }

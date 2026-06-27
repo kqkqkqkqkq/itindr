@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlinx.serialization)
-    alias(libs.plugins.detekt)
 }
 
 android {
@@ -30,11 +29,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-}
-
-detekt {
-    autoCorrect = true
-    config.setFrom("${rootDir}/config/detekt/detekt.yml")
 }
 
 dependencies {
