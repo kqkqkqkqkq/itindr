@@ -42,6 +42,8 @@
     <string name="empty_topics">Нет топиков</string>
     <string name="about_user">О себе</string>
     <string name="change_photo">Изменить фото</string>
+    <string name="from_camera">Камера</string>
+    <string name="from_photo">Фото</string>
     <string name="delete_photo">Удалить фото</string>
     <string name="input_name">Имя</string>
     <string name="inut_about">О себе</string>

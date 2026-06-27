@@ -43,6 +43,8 @@
     <string name="empty_topics">Empty topic</string>
     <string name="about_user">About you</string>
     <string name="change_photo">Change photo</string>
+    <string name="from_camera">Camera</string>
+    <string name="from_photo">Photo</string>
     <string name="delete_photo">Delete photo</string>
     <string name="input_name">Name</string>
     <string name="inut_about">About you</string>

@@ -1,9 +1,9 @@
 @file:Suppress("MagicNumber")
+
 package k.itindr.features.profile.edit
 
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,6 +29,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -56,6 +59,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -65,6 +69,7 @@ import k.itindr.di.daggerViewModel
 import ru.k.core_ui.components.chip.InterestChip
 import ru.k.core_ui.theme.BlackColor
 import ru.k.core_ui.theme.WhiteColor
+import ru.k.feature_chat.util.createTempImageUri
 import ru.k.core_ui.R as CoreUiR
 
 @Composable
@@ -84,6 +89,8 @@ private fun EditProfileScreenUi(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scrollState = rememberScrollState()
+
+    var showDialog by remember { mutableStateOf(false) }
 
     val snackbarHostState = remember { SnackbarHostState() }
     val unknownErrorMessage = stringResource(R.string.error_unknown)
@@ -115,8 +122,6 @@ private fun EditProfileScreenUi(
                 imageStreamProvider = { contentResolver.openInputStream(androidUri) },
                 mimeType = mimeType,
             )
-        } else {
-            Log.d("PhotoPicker", "No media selected")
         }
     }
 
@@ -135,8 +140,6 @@ private fun EditProfileScreenUi(
                 imageStreamProvider = { contentResolver.openInputStream(currentUri) },
                 mimeType = mimeType,
             )
-        } else {
-            Log.d("CameraCapture", "Photo capture failed or canceled")
         }
     }
 
@@ -225,9 +228,7 @@ private fun EditProfileScreenUi(
                     horizontalAlignment = Alignment.Start,
                 ) {
                     Button(
-                        onClick = {
-                            pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        },
+                        onClick = { showDialog = true },
                         modifier = Modifier,
                         shape = MaterialTheme.shapes.medium,
                         colors = ButtonDefaults.buttonColors(
@@ -419,6 +420,71 @@ private fun EditProfileScreenUi(
                     color = BlackColor,
                     style = MaterialTheme.typography.titleSmall,
                 )
+            }
+        }
+    }
+
+    if (showDialog) {
+        Dialog(onDismissRequest = { showDialog = false }) {
+            Card(
+                modifier = Modifier
+                    .padding(8.dp)
+                    .fillMaxHeight(0.3f)
+                    .fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                ),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.change_photo),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    Row(
+                        modifier = Modifier,
+                    ) {
+                        Button(
+                            onClick = {
+                                pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                showDialog = false
+                            },
+                        ) {
+                            Text(
+                                text = stringResource(R.string.from_photo),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onBackground,
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.weight(1f))
+
+                        Button(
+                            onClick = {
+                                context.createTempImageUri()?.let { uri ->
+                                    cameraImageUri = uri
+                                    takePhotoLauncher.launch(uri)
+                                }
+                                showDialog = false
+                            },
+                        ) {
+                            Text(
+                                text = stringResource(R.string.from_camera),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onBackground,
+                            )
+                        }
+                    }
+                }
             }
         }
     }

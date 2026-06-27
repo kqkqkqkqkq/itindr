@@ -2,6 +2,7 @@ package ru.k.feature_chat.util
 
 import android.content.Context
 import android.net.Uri
+import androidx.core.content.FileProvider
 import java.io.File
 
 fun Uri.copyUriToTempFile(context: Context): File? {
@@ -18,6 +19,21 @@ fun Uri.copyUriToTempFile(context: Context): File? {
             }
         }
         tempFile
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+fun Context.createTempImageUri(extension: String = "jpg"): Uri? {
+    return try {
+        val tempFile = File.createTempFile("upload_", ".$extension", this.cacheDir)
+
+        FileProvider.getUriForFile(
+            this,
+            "${this.packageName}.fileprovider",
+            tempFile
+        )
     } catch (e: Exception) {
         e.printStackTrace()
         null
