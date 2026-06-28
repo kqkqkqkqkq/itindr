@@ -23,7 +23,7 @@ class PeopleDetailViewModel @Inject constructor(
 
     fun loadDetails(id: String) {
         viewModelScope.launch {
-            getPersonsUseCase(limit = 200, offset = 0).onSuccess { feed ->
+            getPersonsUseCase(limit = 400, offset = 0).onSuccess { feed ->
                 val profile = feed.firstOrNull { person -> person.userId == id }?.toPersonUio()
                 _state.update {
                     it.copy(profile = profile, errorMessage = null)
