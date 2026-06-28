@@ -3,10 +3,8 @@ package k.itindr.features.auth.register
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.view.animation.AnimationUtils
-import androidx.compose.runtime.snapshots.Snapshot.Companion.observe
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -21,12 +19,12 @@ import k.itindr.MainActivity
 import k.itindr.R
 import k.itindr.appComponent
 import k.itindr.databinding.FragmentRegisterBinding
-import k.itindr.features.about.AboutFragment
 import k.itindr.features.auth.model.RegisterFormUio
 import k.itindr.utils.ui.FragmentViewBindingDelegate
 import k.itindr.utils.ui.doOnApplyWindowInset
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import ru.k.core_ui.R as CoreUiR
 
 class RegisterFragment : Fragment(R.layout.fragment_register) {
     private val binding by FragmentViewBindingDelegate(FragmentRegisterBinding::bind)
@@ -56,8 +54,8 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
                     when (state) {
                         is RegisterState.Content -> onContent(state.content)
                         is RegisterState.Error -> onError(state.error)
-                        RegisterState.Initial -> Log.i(TAG, "Initial State")
-                        RegisterState.Loading -> Log.i(TAG, "Loading State")
+                        RegisterState.Initial -> {}
+                        RegisterState.Loading -> {}
                     }
                 }
             }
@@ -86,8 +84,13 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         )
             .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.background_light))
             .setTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
-            .setAction(getString(R.string.snackbar_action_text)) { }
-            .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.on_background_light))
+            .setAction(getString(CoreUiR.string.snackbar_action_text)) { }
+            .setActionTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    R.color.on_background_light
+                )
+            )
             .setAnchorView(binding.backButton)
             .show()
     }
@@ -135,26 +138,29 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
         }
     }
 
-    private fun setupRepeatPasswordEditText(repeatPassword: String?, onEditRepeatPassword: (String) -> Unit) {
+    private fun setupRepeatPasswordEditText(
+        repeatPassword: String?,
+        onEditRepeatPassword: (String) -> Unit
+    ) {
         binding.repeatPasswordEditText.setText(repeatPassword.orEmpty())
         binding.repeatPasswordEditText.addTextChangedListener { repeatPassword ->
             onEditRepeatPassword(repeatPassword.toString())
         }
     }
 
-    private fun navigateTo(fragment: Fragment, tag: String) {
-        parentFragmentManager
-            .beginTransaction()
-            .setCustomAnimations(
-                R.anim.slide_in_right,
-                R.anim.slide_out_left,
-                R.anim.slide_in_left,
-                R.anim.slide_out_right,
-            )
-            .add(R.id.fragment_container, AboutFragment.newInstance())
-            .addToBackStack(AboutFragment.TAG)
-            .commit()
-    }
+//    private fun navigateTo(fragment: Fragment, tag: String) {
+//        parentFragmentManager
+//            .beginTransaction()
+//            .setCustomAnimations(
+//                R.anim.slide_in_right,
+//                R.anim.slide_out_left,
+//                R.anim.slide_in_left,
+//                R.anim.slide_out_right,
+//            )
+//            .add(R.id.fragment_container, AboutFragment.newInstance())
+//            .addToBackStack(AboutFragment.TAG)
+//            .commit()
+//    }
 
     private fun navigateToMainActivity() {
         val intent = Intent(requireContext(), MainActivity::class.java).apply {

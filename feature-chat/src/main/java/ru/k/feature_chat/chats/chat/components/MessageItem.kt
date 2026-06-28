@@ -1,12 +1,9 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.chat.components
 
-import android.R.id.message
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,7 +19,6 @@ import coil3.compose.AsyncImage
 import ru.k.domain_chat.model.MessageInfo
 import ru.k.feature_chat.R
 import ru.k.feature_chat.chats.chat.components.message.MessageContentBuilder
-import ru.k.feature_chat.chats.models.MessageUio
 import ru.k.feature_chat.chats.models.UserUio
 
 @Composable
@@ -30,8 +26,7 @@ fun MessageItem(
     message: MessageInfo,
     currentUser: UserUio,
 ) {
-
-    val isOwnMessage = message.user.userId == "currentUser.id"
+    val isOwnMessage = message.user.userId == currentUser.id
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -72,18 +67,4 @@ fun MessageItem(
             )
         }
     }
-}
-
-@Composable
-private fun MessageItemAvatar(
-    @DrawableRes authorAvatarResId: Int,
-) {
-    Image(
-        painter = painterResource(authorAvatarResId),
-        contentDescription = "Person avatar",
-        modifier = Modifier
-            .size(40.dp)
-            .clip(CircleShape),
-        contentScale = ContentScale.Crop,
-    )
 }

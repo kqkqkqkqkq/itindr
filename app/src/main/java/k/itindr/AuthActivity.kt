@@ -8,8 +8,8 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import k.itindr.databinding.ActivityAuthBinding
 import com.example.datastore.ItindrStore
+import k.itindr.databinding.ActivityAuthBinding
 import k.itindr.features.auth.start.StartFragment
 import kotlinx.coroutines.launch
 import javax.inject.Inject

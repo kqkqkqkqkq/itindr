@@ -1,3 +1,4 @@
+@file:Suppress("PackageName")
 package ru.k.core_network
 
 import kotlinx.serialization.json.Json

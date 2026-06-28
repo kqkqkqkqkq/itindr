@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.chat.components.message
 
 import androidx.compose.foundation.background
@@ -12,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.number
 import ru.k.feature_chat.util.formatForMessage
 
 @Composable
@@ -21,15 +21,23 @@ fun TextContent(
     date: LocalDateTime,
     isOwnMessage: Boolean,
 ) {
-
     val r = 16.dp
-    val shape = if (isOwnMessage) RoundedCornerShape(r, r, 0.dp, r) else
-            RoundedCornerShape(r, r, r, 0.dp)
+    val shape = if (isOwnMessage) {
+        RoundedCornerShape(r, r, 0.dp, r)
+    } else {
+        RoundedCornerShape(r, r, r, 0.dp)
+    }
 
-    val backgroundColor = if (isOwnMessage) MaterialTheme.colorScheme.primary
-    else MaterialTheme.colorScheme.surface
-    val textColor = if (isOwnMessage) MaterialTheme.colorScheme.onPrimary
-    else MaterialTheme.colorScheme.onSurface
+    val backgroundColor = if (isOwnMessage) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.surface
+    }
+    val textColor = if (isOwnMessage) {
+        MaterialTheme.colorScheme.onPrimary
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
     val dateOrientation = if (isOwnMessage) Alignment.End else Alignment.Start
 
     val dateText = date.formatForMessage()

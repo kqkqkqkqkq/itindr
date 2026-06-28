@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber")
 package k.itindr.features.match.components
 
 import androidx.compose.foundation.background
@@ -25,7 +26,7 @@ internal fun MatchPersonsComponent(
     currentUser: PersonUio,
     matchedPerson: PersonUio,
 ) {
-    Row (
+    Row(
         modifier = Modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,

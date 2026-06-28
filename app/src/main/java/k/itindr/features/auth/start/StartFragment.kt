@@ -94,13 +94,11 @@ class StartFragment : Fragment(R.layout.fragment_start) {
                 R.anim.slide_out_right,
             )
             .add(R.id.fragment_container, fragment)
-//            .replace(R.id.fragment_container, fragment)
             .addToBackStack(tag)
             .commit()
     }
 
     companion object {
-        const val TAG = "START"
         fun newInstance() = StartFragment()
     }
 }

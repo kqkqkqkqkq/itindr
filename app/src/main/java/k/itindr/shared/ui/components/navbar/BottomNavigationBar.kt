@@ -17,6 +17,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import ru.k.core_navigation.navigation.Screen
 
+val NAVIGATION_BAR_HEIGHT = 64.dp
+val NAVIGATION_BAR_PADDING = 24.dp
+
 @Composable
 fun BottomNavigationBar(navController: NavHostController) {
     val screens = listOf(
@@ -31,8 +34,8 @@ fun BottomNavigationBar(navController: NavHostController) {
 
     Row(
         modifier = Modifier
-            .padding(start = 64.dp, end = 64.dp, bottom = 24.dp)
-            .height(64.dp)
+            .padding(start = 64.dp, end = 64.dp, bottom = NAVIGATION_BAR_PADDING)
+            .height(NAVIGATION_BAR_HEIGHT)
             .background(MaterialTheme.colorScheme.surface, CircleShape)
             .fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly,

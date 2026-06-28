@@ -7,7 +7,7 @@ import ru.k.core_navigation.R
 sealed class Screen {
 
     @Serializable
-    data class PeopleDetails(val id: Int) : Screen()
+    data class PeopleDetails(val id: String) : Screen()
 
     @Serializable
     data class Chat(val id: String) : Screen()
@@ -16,10 +16,7 @@ sealed class Screen {
     data object EditProfile : Screen()
 
     @Serializable
-    data class Match(
-        val currentPerson: String,
-        val matchedPerson: String,
-    ) : Screen()
+    data class Match(val matchedPerson: String) : Screen()
 
     @Serializable
     data object Flow : Screen(), BottomNavigationScreen {

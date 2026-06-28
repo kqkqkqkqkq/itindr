@@ -5,6 +5,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -55,7 +59,6 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
-// TODO(fix: there are an ugly system navigation bar)
 @Composable
 fun MainUi() {
     val navController = rememberNavController()
@@ -82,15 +85,16 @@ fun MainUi() {
             .navigationBarsPadding()
             .fillMaxSize(),
         bottomBar = {
-            AnimatedVisibility(isBottomBarShow) {
-                BottomNavigationBar(navController)
-            }
+            AnimatedVisibility(
+                visible = isBottomBarShow,
+                enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                exit = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+            ) { BottomNavigationBar(navController) }
         },
         contentWindowInsets = WindowInsets(),
     ) { paddingValues ->
         Box(
-            modifier = Modifier
-                .padding(paddingValues),
+            modifier = Modifier.padding(top = paddingValues.calculateTopPadding()),
         ) {
             Image(
                 painter = painterResource(R.drawable.background),

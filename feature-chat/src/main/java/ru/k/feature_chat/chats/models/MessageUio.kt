@@ -1,3 +1,4 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats.models
 
 import kotlinx.datetime.LocalDateTime

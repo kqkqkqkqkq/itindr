@@ -24,7 +24,6 @@
     <string name="login_button_start_content_description">login button start screen</string>
     
     <string name="snackbar_max_interests">Cannot select more than %d interests</string>
-    <string name="snackbar_action_text">Ok</string>
 
     <string name="flow_screen_name">Flow</string>
     <string name="people_screen_name">People</string>
@@ -39,4 +38,17 @@
     <string name="match">Your interfaces fit together</string>
 
     <string name="error_unknown">Unknown error</string>
+
+    <string name="empty_description">Empty description</string>
+    <string name="empty_topics">Empty topic</string>
+    <string name="about_user">About you</string>
+    <string name="change_photo">Change photo</string>
+    <string name="from_camera">Camera</string>
+    <string name="from_photo">Photo</string>
+    <string name="delete_photo">Delete photo</string>
+    <string name="input_name">Name</string>
+    <string name="inut_about">About you</string>
+    <string name="input_interests">Select interests</string>
+    <string name="placeholder_name">Your name</string>
+    <string name="placeholder_about_you">Describe yourself</string>
 </resources>

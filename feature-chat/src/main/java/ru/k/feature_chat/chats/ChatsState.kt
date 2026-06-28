@@ -1,9 +1,10 @@
+@file:Suppress("MagicNumber", "PackageNaming", "PackageName")
 package ru.k.feature_chat.chats
 
-import ru.k.domain_chat.model.ChatWithLastMessageList
+import ru.k.domain_chat.model.ChatWithLastMessage
 
 data class ChatsState(
-    val chats: ChatWithLastMessageList = ChatWithLastMessageList(emptyList()),
+    val chats: List<ChatWithLastMessage> = emptyList(),
     val errorMessage: String? = null,
     val isLoading: Boolean = false,
 )

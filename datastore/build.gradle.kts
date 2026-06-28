@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlinx.serialization)
-    alias(libs.plugins.detekt)
 }
 
 android {
@@ -32,15 +31,10 @@ android {
     }
 }
 
-detekt {
-    autoCorrect = true
-    config.setFrom("${rootDir}/config/detekt/detekt.yml")
-}
-
 dependencies {
     implementation(libs.androidx.core.ktx)
     // DataStore
-    implementation(libs.datastore.preferences)
+    api(libs.datastore.preferences)
     // Coroutines
     implementation(libs.kotlinx.coroutines.core)
     // DI

@@ -22,6 +22,8 @@ import k.itindr.R
 import k.itindr.features.flow.FlowContent
 import k.itindr.features.flow.components.EmptyFlowStack
 import k.itindr.features.flow.components.FlowStack
+import k.itindr.shared.ui.components.navbar.NAVIGATION_BAR_HEIGHT
+import k.itindr.shared.ui.components.navbar.NAVIGATION_BAR_PADDING
 import ru.k.core_navigation.navigation.PersonUio
 
 @Composable
@@ -30,7 +32,6 @@ internal fun FlowScreenContent(
     onLike: (PersonUio) -> Unit,
     onDislike: (PersonUio) -> Unit,
 ) {
-
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(content.snackbarMessage) {
@@ -44,13 +45,18 @@ internal fun FlowScreenContent(
 
     Scaffold(
         containerColor = Color.Transparent,
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = {
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.padding(bottom = 24.dp + NAVIGATION_BAR_HEIGHT + NAVIGATION_BAR_PADDING)
+            )
+        },
     ) { padding ->
         Column(
             modifier = Modifier
                 .padding(
                     top = padding.calculateTopPadding() + 8.dp,
-                    bottom = 24.dp,
+                    bottom = 24.dp + NAVIGATION_BAR_HEIGHT + NAVIGATION_BAR_PADDING,
                 )
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,

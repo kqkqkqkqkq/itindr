@@ -1,6 +1,5 @@
 package k.itindr.navigation
 
-import android.util.Log.i
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -13,7 +12,6 @@ import k.itindr.features.profile.edit.navigation.editProfileScreen
 import ru.k.core_navigation.navigation.Screen
 import ru.k.feature_chat.chats.chat.ChatScreen
 import ru.k.feature_chat.chats.chat.ChatViewModel
-import ru.k.feature_chat.chats.chat.navigation.chatScreen
 
 @Composable
 fun RootNavGraph(
@@ -45,9 +43,9 @@ fun RootNavGraph(
             navController.navigateUp()
         }
 
-        peopleDetailScreen {
-            navController.navigateUp()
-        }
+        peopleDetailScreen(
+            navigateBack = { navController.navigateUp() },
+        )
 
         bottomNavigationGraph(navController)
     }

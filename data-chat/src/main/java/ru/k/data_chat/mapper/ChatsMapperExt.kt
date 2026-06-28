@@ -1,3 +1,4 @@
+@file:Suppress("PackageName")
 package ru.k.data_chat.mapper
 
 import ru.k.data_chat.api.schemas.ChatDto
@@ -6,14 +7,12 @@ import ru.k.data_chat.api.schemas.MessageInfoDto
 import ru.k.data_chat.api.schemas.ProfileDto
 import ru.k.domain_chat.model.Chat
 import ru.k.domain_chat.model.ChatWithLastMessage
-import ru.k.domain_chat.model.ChatWithLastMessageList
 import ru.k.domain_chat.model.MessageInfo
-import ru.k.domain_chat.model.MessageList
-import ru.k.domain_chat.model.Profile
+import ru.k.domain_chat.model.ProfileChat
 
 internal fun ChatWithLastMessageDto.toChatWithLastMessage() = ChatWithLastMessage(
     chat = chat.toChat(),
-    lastMessage = lastMessage.toMessageInfo(),
+    lastMessage = lastMessage?.toMessageInfo(),
 )
 
 internal fun ChatDto.toChat() = Chat(
@@ -30,7 +29,7 @@ internal fun MessageInfoDto.toMessageInfo() = MessageInfo(
     attachments = attachments,
 )
 
-internal fun ProfileDto.toProfile() = Profile(
+internal fun ProfileDto.toProfile() = ProfileChat(
     userId = userId,
     name = name,
     aboutMyself = aboutMyself,

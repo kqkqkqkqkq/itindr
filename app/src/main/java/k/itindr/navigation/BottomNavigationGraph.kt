@@ -14,8 +14,8 @@ import ru.k.feature_chat.chats.ChatsViewModel
 fun NavGraphBuilder.bottomNavigationGraph(
     navController: NavHostController,
 ) {
-    flowNavigation { currentUser, matchedUser ->
-        navController.navigate(Screen.Match(currentUser, matchedUser)) {
+    flowNavigation { matchedUserId ->
+        navController.navigate(Screen.Match(matchedUserId)) {
             launchSingleTop = true
         }
     }

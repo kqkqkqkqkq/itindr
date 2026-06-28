@@ -1,3 +1,4 @@
+@file:Suppress("PackageName")
 package ru.k.data_chat.api.schemas
 
 import kotlinx.serialization.SerialName
@@ -24,7 +25,7 @@ data class MessageInfoDto(
     @SerialName("id")
     val id: String,
     @SerialName("text")
-    val text: String,
+    val text: String? = null,
     @SerialName("createdAt")
     val createdAt: String,
     @SerialName("user")
@@ -50,5 +51,5 @@ data class ChatWithLastMessageDto(
     @SerialName("chat")
     val chat: ChatDto,
     @SerialName("lastMessage")
-    val lastMessage: MessageInfoDto
+    val lastMessage: MessageInfoDto?,
 )

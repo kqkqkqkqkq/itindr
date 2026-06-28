@@ -1,3 +1,4 @@
+@file:Suppress("PackageName")
 package ru.k.core_network
 
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
